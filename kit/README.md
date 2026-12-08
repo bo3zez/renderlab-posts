@@ -1,0 +1,11 @@
+# Render Lab carousel kit
+
+Builds Instagram carousel slides (1080x1350 JPEG) in the Render Lab template.
+
+    cd kit
+    mkdir -p font && (cd font && npm pack @fontsource/tajawal --silent && tar xzf fontsource-tajawal-*.tgz)
+    python3 build.py content/<file>.json /tmp/out
+
+`content/` holds one JSON per ready carousel, named by its posting date, with its caption.
+The builder refuses text that overflows the frame and any contact call-to-action.
+Post images are never stored on this branch.
