@@ -20,6 +20,9 @@ The reel must read as cinematic motion graphics close to his reference reel, nev
 - Words arrive with blur and rise; key words are gold, larger, and get an underline that draws in.
 - A cream section wipes in from the side for the positive middle part and wipes back out.
 
+## No repeated key word (from Saud, 2026-12-09)
+Do not repeat the topic word through the script. "الإعلان" (or whatever the reel is about) is said once or twice at most; after that use هو, a pronoun, or a different exact word (التصوير, العرض, طريقة عرضه). Read the script once before voicing it and count repeated words.
+
 ## No counters (from Saud, 2026-12-09)
 Nothing in the reel shows a view count, like count, follower count or any other counting number, real or invented. The views icon is an eye and a cart only.
 

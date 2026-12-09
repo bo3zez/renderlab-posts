@@ -1,6 +1,6 @@
 {
- "duration": 28.0,
- "audio_end": 25.47,
+ "duration": 28.5,
+ "audio_end": 26.04,
  "scenes": [
   {
    "icon": "coin",
@@ -107,7 +107,10 @@
       17,
       18
      ],
-     "size": "m"
+     "size": "m",
+     "gold": [
+      17
+     ]
     },
     {
      "w": [
