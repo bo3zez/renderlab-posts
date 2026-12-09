@@ -9,3 +9,5 @@ Builds Instagram carousel slides (1080x1350 JPEG) in the Render Lab template.
 `content/` holds one JSON per ready carousel, named by its posting date, with its caption.
 The builder refuses text that overflows the frame and any contact call-to-action.
 Post images are never stored on this branch.
+
+Before writing any new text, read `STYLE.md` and follow it: all copy is in Saud's own Kuwaiti dialect.
