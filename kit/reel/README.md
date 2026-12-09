@@ -10,6 +10,7 @@ A 9:16 kinetic-typography reel in the Render Lab look (dark #181818, cream #ece6
 5. `python3 build_html.py` then capture a few frames and look at them before `python3 render.py` (writes silent.mp4, 1080x1920, 30 fps).
 6. Push silent.mp4 on the post branch, then in the sandbox: curl it, mux with the audio (`-c:v copy -af apad -c:a aac -shortest`), and PUT the result to a media_upload URL. media_confirm, then remove silent.mp4 from the branch.
 7. The finished file is at the media_upload read URL.
+8. Cover: `python3 cover.py '<short first line>' '<gold key phrase>' cover.jpg` (2 to 3 words per line, taken from the reel's main sentence), open it and check it, push it on the post branch, and pass its raw.githubusercontent.com URL as cover_url when publishing. Remove it from the branch after the publish. Every reel is published with a cover; never leave the first frame as the cover.
 
 ## Motion rules (from Saud, 2026-12-09)
 The reel must read as cinematic motion graphics close to his reference reel, never a static icon with captions:
@@ -18,6 +19,9 @@ The reel must read as cinematic motion graphics close to his reference reel, nev
 - The camera pushes in slowly through each scene and punches in on every cut; scenes leave with a short blur and slide.
 - Words arrive with blur and rise; key words are gold, larger, and get an underline that draws in.
 - A cream section wipes in from the side for the positive middle part and wipes back out.
+
+## No counters (from Saud, 2026-12-09)
+Nothing in the reel shows a view count, like count, follower count or any other counting number, real or invented. The views icon is an eye and a cart only.
 
 Icons in build_html.py (each has an entry in ICON and an animation in ANIM): coin, seller, phonead, feed, focus, cart, weak, compare, views, graph, bar3. In scenes.json a line may carry "gold", "dim" and "ul" (underline) word lists. A new idea gets a new icon: add its SVG to ICON with pathLength="1" on every stroke and write its ANIM function in the same style, with at least one continuous motion and one cue-driven event.
 

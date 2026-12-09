@@ -1,6 +1,6 @@
 import json, os
 HERE=os.path.dirname(os.path.abspath(__file__))
-FONT=os.environ.get("RL_FONT", os.path.join(HERE, "..", "font", "package", "files"))
+FONT=os.environ.get("RL_FONT", "/home/claude/carousel/font/package/files")
 W=json.load(open('words.json')); S=json.load(open('scenes.json'))
 ff="".join(f"@font-face{{font-family:Tajawal;font-weight:{w};src:url('file://{FONT}/tajawal-{k}-{w}-normal.woff2')}}" for w in (500,700,800) for k in ("arabic","latin"))
 html=r'''<!doctype html><html lang="ar"><head><meta charset="utf-8"><style>
@@ -48,7 +48,7 @@ const ICON={
  cart:`<g id="a"><g class="seq"><path ${P} class="i" d="M40 90 H95 L135 280 H315 L350 140 H110"/><circle ${P} class="i" cx="155" cy="335" r="24"/><circle ${P} class="i" cx="295" cy="335" r="24"/></g><g id="b">`+bottle('bz',225,170,0.42,'i')+`</g><path id="x1" ${P} class="g" style="stroke-width:13" d="M300 40 L330 70 L390 5"/></g>`,
  weak:bottle('a',200,205,1.0,'i')+`<g id="b">`+brackets('w')+`</g>`,
  compare:`<g id="l">`+bottle('bl',200,205,0.95,'i')+`</g><g id="r">`+bottle('br',200,205,0.95,'i')+`<g transform="translate(200,205) scale(0.62) translate(-200,-205)">`+brackets('k')+`</g></g>`,
- views:`<g id="a" class="seq"><path ${P} class="i" d="M60 150 Q150 60 240 150 Q150 240 60 150 Z"/><circle ${P} class="g" cx="150" cy="150" r="30"/></g><text id="n1" class="t" x="150" y="290" text-anchor="middle">0</text><g id="b" class="seq"><path ${P} class="d" d="M260 110 H285 L302 200 H372 L386 140 H292"/><circle ${P} class="d" cx="310" cy="228" r="10"/><circle ${P} class="d" cx="364" cy="228" r="10"/><path ${P} class="g" d="M262 240 L392 96"/></g><text class="t" x="330" y="290" text-anchor="middle">0</text>`,
+ views:`<g id="a" class="seq"><path ${P} class="i" d="M60 150 Q150 60 240 150 Q150 240 60 150 Z"/><circle ${P} class="g" cx="150" cy="150" r="30"/></g><g id="b" class="seq"><path ${P} class="d" d="M260 110 H285 L302 200 H372 L386 140 H292"/><circle ${P} class="d" cx="310" cy="228" r="10"/><circle ${P} class="d" cx="364" cy="228" r="10"/><path ${P} class="g" d="M262 240 L392 96"/></g>`,
  graph:`<g class="seq"><path ${P} class="i" d="M50 40 V350 H370"/></g><path id="x1" ${P} class="g" style="stroke-width:9" d="M60 330 C180 325 260 250 360 70"/><circle id="dot" class="fg" r="14" cx="60" cy="330"/>`,
  bar3:`<rect class="d" x="40" y="180" width="320" height="34" rx="6" style="stroke-width:5"/><rect id="fill" class="fg" x="40" y="180" width="0" height="34" rx="6"/><path ${P} class="i" d="M104 160 V234"/><text class="t" x="40" y="270" style="font-size:28px">0s</text><text class="t" x="92" y="270" style="font-size:28px">3s</text><text class="t" x="322" y="270" style="font-size:28px">15s</text>`
 };
@@ -81,7 +81,7 @@ const ANIM={
  weak(t,sc,c){const p=t-sc.start;seq(sc.q('#a .seq'),ease(p/0.6));['#wc1','#wc2','#wc3','#wc4'].forEach(id=>dr(sc.q(id),ease((p-0.3)/0.4)));const k=eio((t-c(38))/0.9);tf(sc.q('#b'),{y:k*120,r:k*14,o:1-k});tf(sc.q('#a'),{s:1-0.16*k,o:1-0.68*k,r:-3*k});},
  compare(t,sc,c){const p=t-sc.start;seq(sc.q('#bl .seq'),ease(p/0.6));seq(sc.q('#br .seq'),ease(p/0.6));const sp=eio((t-c(42))/0.6),hi=c(43);tf(sc.q('#l'),{x:-sp*105,s:1-0.2*ease((t-hi)/0.5),o:1-0.68*ease((t-hi)/0.5)});tf(sc.q('#r'),{x:sp*105,s:1+0.1*back((t-hi)/0.45)});
    [['#kc1',-1,-1],['#kc2',1,-1],['#kc3',1,1],['#kc4',-1,1]].forEach(([id,dx,dy],i)=>{const k=back((t-hi-0.1-i*0.04)/0.4);dr(sc.q(id),t>=hi+0.1?1:0);tf(sc.q(id),{x:dx*(1-k)*60,y:dy*(1-k)*60,o:t>=hi+0.1?1:0});});},
- views(t,sc,c){const p=t-sc.start;allseq(sc.el.querySelector('svg'),ease(p/0.8));sc.q('#n1').textContent=Math.floor(Math.pow(Math.max(0,p),1.7)*2400).toLocaleString('en-US');},
+ views(t,sc,c){const p=t-sc.start;allseq(sc.el.querySelector('svg'),ease(p/0.8));},
  graph(t,sc,c){const p=t-sc.start;allseq(sc.el.querySelector('svg'),ease(p/0.5));const k=eio((p-0.3)/(sc.end-sc.start-0.5));const pa=sc.q('#x1');dr(pa,k);const L=pa.getTotalLength(),pt=pa.getPointAtLength(L*k);sc.q('#dot').setAttribute('cx',pt.x);sc.q('#dot').setAttribute('cy',pt.y);},
  bar3(t,sc,c){const p=t-sc.start;allseq(sc.el.querySelector('svg'),ease(p/0.4));sc.q('#fill').setAttribute('width',String(64*eio(p/1.2)));}
 };
