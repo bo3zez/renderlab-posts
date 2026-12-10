@@ -5,3 +5,4 @@ One line per published post: date (Asia/Kuwait), type, topic, Instagram media id
 - 2026-12-08, carousel (trial), قبل وبعد, 18123361696993516
 - 2026-12-09 | narrated motion reel | الإعلان مو مصروف، هو أول موظف مبيعات عندك | media 18112449283949099 | posted manually at Saud's request (morning)
 - 2026-12-10 | carousel أخطاء شائعة | 3 أخطاء تخلي المشاهد يتجاوز إعلان الحلويات | media 18123002051322991 | posted at Saud's request (morning)
+- 2026-12-10 | carousel أخطاء شائعة (corrected, general) | 3 أخطاء تخلي المشاهد يتجاوز إعلانك | media 18114813203348846 | reposted at Saud's request
