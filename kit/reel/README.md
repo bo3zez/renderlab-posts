@@ -33,3 +33,9 @@ Topics are in TOPICS.md: take the first unused one and move it to the used list 
 
 ## Short reel scenes (added 2026-12-11)
 Three more icons in build_html.py: timer (phone, video card, gold ring that drains), skip (card swiped up out of the phone, feed runs), hook (strong shot pops into the phone, ring pulses). Their animations are tied to word indexes in the script they were made for ("المشاهد يعطيك ثانيتين / إذا ما شديته يكمل سحب / ابدأ بأقوى لقطة عندك"); for another script, change the c(n) indexes inside ANIM or add new icons the same way.
+
+
+## Cues and ending (added 2026-12-11)
+- A scene may carry "cue": [word indexes]; the icons hook, weak, focus, intro, tail and stay read their animation moments from it, so they work with any script.
+- New icons: intro (logo mark and a slow bar inside the phone while a ring drains), tail (a mark sliding to the end of a timeline), stay (strong shot in the phone, bar under it fills to the end).
+- Set "no_logo": true in scenes.json: the reel ends on the last scene and fades, with no Render Lab logo card. Saud wants every reel this way, and 20 to 30 seconds long.
