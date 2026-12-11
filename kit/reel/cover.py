@@ -18,7 +18,7 @@ img{{position:absolute;left:390px;top:1300px;width:300px}}
 <svg viewBox="0 0 400 400"><path class="g" d="M40 110 V40 H110"/><path class="g" d="M290 40 H360 V110"/><path class="g" d="M360 290 V360 H290"/><path class="g" d="M110 360 H40 V290"/>
 <g transform="translate(200,215)"><rect class="i" x="-78" y="-84" width="156" height="234" rx="14"/><path class="i" d="M-22 -84 V-104 M22 -84 V-104"/><rect class="i" x="-34" y="-150" width="68" height="46" rx="6"/><rect class="g" x="-40" y="-6" width="80" height="62" rx="6"/><path class="g" d="M-20 16 H20 M-20 34 H20"/></g></svg>
 <div class="t"><span class="a">{l1}</span><span class="b">{l2}</span></div>
-<img src="file://{HERE}/logo.png"></div></body></html>'''
+</div></body></html>'''
 open("cover.html","w").write(html)
 async def main():
     async with async_playwright() as p:
