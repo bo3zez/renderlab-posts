@@ -29,3 +29,7 @@ Nothing in the reel shows a view count, like count, follower count or any other 
 Icons in build_html.py (each has an entry in ICON and an animation in ANIM): coin, seller, phonead, feed, focus, cart, weak, compare, views, graph, bar3. In scenes.json a line may carry "gold", "dim" and "ul" (underline) word lists. A new idea gets a new icon: add its SVG to ICON with pathLength="1" on every stroke and write its ANIM function in the same style, with at least one continuous motion and one cue-driven event.
 
 Topics are in TOPICS.md: take the first unused one and move it to the used list with the date.
+
+
+## Short reel scenes (added 2026-12-11)
+Three more icons in build_html.py: timer (phone, video card, gold ring that drains), skip (card swiped up out of the phone, feed runs), hook (strong shot pops into the phone, ring pulses). Their animations are tied to word indexes in the script they were made for ("المشاهد يعطيك ثانيتين / إذا ما شديته يكمل سحب / ابدأ بأقوى لقطة عندك"); for another script, change the c(n) indexes inside ANIM or add new icons the same way.
