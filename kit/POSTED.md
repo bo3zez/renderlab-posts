@@ -8,3 +8,4 @@ One line per published post: date (Asia/Kuwait), type, topic, Instagram media id
 - 2026-12-10 | carousel أخطاء شائعة (corrected, general) | 3 أخطاء تخلي المشاهد يتجاوز إعلانك | media 18114813203348846 | reposted at Saud's request
 - 2026-12-11 | short narrated motion reel | أول ثانيتين | media 18223987909345016 | posted at Saud's request (morning)
 - 2026-12-11 | narrated motion reel (Remotion, voice Ahmed Al-Nuaimi) | أول ثواني من إعلانك | media 18655350166062654 | posted at Saud's request
+- 2026-12-11 | narrated motion reel (Remotion, new rich look, voice Ahmed Al-Nuaimi) | أول ثواني من إعلانك | media 18132278440861397 | posted at Saud's request, replaces the two earlier versions (18223987909345016, 18655350166062654) which Saud deletes in the app
