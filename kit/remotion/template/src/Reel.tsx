@@ -3,9 +3,7 @@ import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing, dela
 import {dark, cream, sizes, Theme} from './theme';
 import type {ReelData, Scene, Word} from './types';
 import {ICONS} from './icons';
-
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const out3 = Easing.bezier(0.16, 1, 0.3, 1);
+import {Defs, clamp, out3, back, rnd} from './fx';
 
 // Scene time range: from its first word to the next scene's first word.
 const ranges = (words: Word[], data: ReelData) =>
@@ -16,63 +14,65 @@ const ranges = (words: Word[], data: ReelData) =>
     return {start, end};
   });
 
-const WordSpan: React.FC<{text: string; at: number; color: string; underline?: string; weight: number}> = ({text, at, color, underline, weight}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const t = frame / fps;
-  const p = interpolate(t, [at - 0.05, at + 0.18], [0, 1], {...clamp, easing: out3});
-  const u = interpolate(t, [at + 0.15, at + 0.55], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+// A word slams in: big, tilted and blurred, then settles. `hl` words sit on a highlight block.
+const WordSpan: React.FC<{text: string; at: number; t: number; th: Theme; gold: boolean; dim: boolean; hl: boolean; big: boolean}> = ({text, at, t, th, gold, dim, hl, big}) => {
+  const k = interpolate(t, [at - 0.04, at + 0.3], [0, 1], {...clamp, easing: back});
+  const o = interpolate(t, [at - 0.04, at + 0.1], [0, 1], clamp);
+  const s0 = big ? 1.9 : 1.45;
+  const u = interpolate(t, [at - 0.06, at + 0.24], [0, 1], {...clamp, easing: out3});
+  const color = hl ? th.bg : gold ? th.gold : dim ? th.dim : th.ink;
   return (
     <span
       style={{
         display: 'inline-block',
-        marginLeft: '0.28em',
-        fontWeight: weight,
+        position: 'relative',
+        isolation: 'isolate',
+        margin: '0 0.13em',
+        padding: hl ? '0 0.16em' : 0,
+        fontWeight: big ? 800 : 700,
         color,
-        opacity: p,
-        translate: `0 ${(1 - p) * 34}px`,
-        filter: p < 0.98 ? `blur(${(1 - p) * 9}px)` : 'none',
-        paddingBottom: 4,
-        backgroundImage: underline ? `linear-gradient(${underline},${underline})` : undefined,
-        backgroundRepeat: 'no-repeat',
-        backgroundPosition: 'right bottom',
-        backgroundSize: `${u * 100}% 7px`,
+        opacity: o,
+        transform: `translateY(${(1 - k) * 46}px) scale(${s0 + (1 - s0) * k}) rotate(${(1 - k) * (big ? -5 : -2)}deg)`,
+        filter: o < 0.99 ? `blur(${(1 - o) * 10}px)` : 'none',
+        textShadow: gold && !hl ? `0 0 36px ${th.glow}` : 'none',
       }}
     >
+      {hl ? <span style={{position: 'absolute', inset: '0.1em -0.02em 0.02em', background: th.hl, borderRadius: 18, transform: `scaleX(${u}) rotate(-1.2deg)`, transformOrigin: 'right center', zIndex: -1, boxShadow: `0 14px 44px ${th.glow}`}} /> : null}
       {text}
     </span>
   );
 };
 
-const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: number}> = ({scene, words, start, end}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const t = frame / fps;
-  if (t < start || t >= end) return null;
+const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: number; t: number; first: boolean; inMode: 'zoom' | 'up'}> = ({scene, words, start, end, t, first, inMode}) => {
+  if (t < start - 0.02 || t >= end) return null;
   const th: Theme = scene.theme === 'cream' ? cream : dark;
+  const a = first ? 1 : interpolate(t, [start, start + 0.45], [0, 1], {...clamp, easing: out3});
+  const b = interpolate(t, [end - 0.2, end], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   const k = (t - start) / (end - start);
-  const inn = interpolate(t, [start, start + 0.32], [0, 1], {...clamp, easing: out3});
-  const outp = interpolate(t, [end - 0.16, end], [1, 0], clamp);
-  const camS = (1 + 0.05 * k) * (1.07 - 0.07 * inn); // slow push-in plus a punch on the cut
-  const Icon = ICONS[scene.icon] ?? ICONS.focus;
+  let tr = inMode === 'up' ? `translateY(${(1 - a) * 700}px) ` : `scale(${0.84 + 0.16 * a}) `;
+  let op = Math.min(1, a * 3);
+  let blur = 0;
+  if ((scene.out ?? 'zoom') === 'up') {
+    tr += `translateY(${-b * 1100}px)`;
+    blur = b * 10;
+    op *= 1 - b * 0.6;
+  } else {
+    tr += `scale(${1 + 0.35 * b})`;
+    blur = b * 18;
+    op *= 1 - b;
+  }
+  const Icon = ICONS[scene.icon] ?? ICONS.timer;
   const cue = (i: number, fallback: number) => words[scene.cue?.[i] ?? fallback]?.s ?? start;
   return (
-    <AbsoluteFill style={{opacity: outp, translate: `0 ${-(1 - outp) * 46 - 10 * k}px`, scale: String(camS), transformOrigin: '540px 760px', filter: outp < 0.98 ? `blur(${(1 - outp) * 8}px)` : 'none'}}>
-      <div style={{position: 'absolute', left: 290, top: 250, width: 500, height: 500}}>
+    <AbsoluteFill style={{opacity: op, transform: tr, transformOrigin: '540px 800px', filter: blur > 0.2 ? `blur(${blur}px)` : 'none'}}>
+      <div style={{position: 'absolute', left: 0, top: 250, width: 1080, height: 800, transform: `scale(${1.06 * (1 + 0.045 * k)})`}}>
         <Icon t={t} start={start} end={end} theme={th} cue={cue} />
       </div>
-      <div dir="rtl" lang="ar" style={{position: 'absolute', right: 170, top: 840, width: 760, textAlign: 'right', fontFamily: 'Tajawal, sans-serif'}}>
+      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 110, top: 1095, width: 820, textAlign: 'center', fontFamily: 'Tajawal, sans-serif'}}>
         {scene.lines.map((ln, i) => (
           <span key={i} style={{display: 'block', lineHeight: 1.22, whiteSpace: 'nowrap', fontSize: sizes[ln.size]}}>
             {ln.w.map((wi) => (
-              <WordSpan
-                key={wi}
-                text={words[wi].w}
-                at={words[wi].s}
-                weight={ln.size === 'xl' ? 800 : 700}
-                color={ln.gold?.includes(wi) ? th.gold : ln.dim?.includes(wi) ? th.dim : th.ink}
-                underline={ln.ul?.includes(wi) ? th.gold : undefined}
-              />
+              <WordSpan key={wi} text={words[wi].w} at={words[wi].s} t={t} th={th} big={ln.size === 'xl'} gold={!!ln.gold?.includes(wi)} dim={!!ln.dim?.includes(wi)} hl={!!ln.ul?.includes(wi)} />
             ))}
           </span>
         ))}
@@ -80,6 +80,28 @@ const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: numb
     </AbsoluteFill>
   );
 };
+
+// Living background: drifting light, a dot grid and floating dust.
+const Decor: React.FC<{t: number; th: Theme}> = ({t, th}) => (
+  <AbsoluteFill>
+    <div style={{position: 'absolute', width: 1100, height: 1100, left: -260 + 90 * Math.sin(t * 0.5), top: -180 + 70 * Math.cos(t * 0.4), background: `radial-gradient(circle, ${th.blob}, transparent 62%)`}} />
+    <div style={{position: 'absolute', width: 1000, height: 1000, left: 380 + 80 * Math.cos(t * 0.45), top: 1050 + 60 * Math.sin(t * 0.6), background: `radial-gradient(circle, ${th.blob}, transparent 62%)`}} />
+    <AbsoluteFill style={{backgroundImage: `radial-gradient(circle, ${th.dot} 2px, transparent 3px)`, backgroundSize: '56px 56px', backgroundPosition: `${t * 10}px ${-t * 16}px`, opacity: 0.22, WebkitMaskImage: 'radial-gradient(circle at 50% 34%, #000 18%, transparent 72%)', maskImage: 'radial-gradient(circle at 50% 34%, #000 18%, transparent 72%)'}} />
+    {Array.from({length: 18}, (_, i) => {
+      const sp = 22 + 40 * rnd(i, 'ds');
+      const y = 1920 - ((t * sp + 1920 * rnd(i, 'dy')) % 2000);
+      const x = 1080 * rnd(i, 'dx') + 24 * Math.sin(t * 0.8 + i);
+      const r = 3 + 5 * rnd(i, 'dr');
+      return <div key={i} style={{position: 'absolute', left: x, top: y, width: r * 2, height: r * 2, borderRadius: '50%', background: th.gold, opacity: 0.18 + 0.3 * rnd(i, 'do')}} />;
+    })}
+  </AbsoluteFill>
+);
+
+const IRIS = {x: 540, y: 650, max: 2300};
+const IrisRing: React.FC<{R: number}> = ({R}) =>
+  R > 4 && R < IRIS.max - 60 ? (
+    <div style={{position: 'absolute', left: IRIS.x - R, top: IRIS.y - R, width: R * 2, height: R * 2, borderRadius: '50%', boxSizing: 'border-box', border: '16px solid #c9b47c', boxShadow: '0 0 60px rgba(201,180,124,.8), inset 0 0 60px rgba(201,180,124,.5)', opacity: 1 - R / IRIS.max}} />
+  ) : null;
 
 export const Reel: React.FC<{words: Word[]; data: ReelData}> = ({words, data}) => {
   const frame = useCurrentFrame();
@@ -90,30 +112,66 @@ export const Reel: React.FC<{words: Word[]; data: ReelData}> = ({words, data}) =
     document.fonts.ready.then(() => continueRender(handle));
   }, [handle]);
   const r = ranges(words, data);
-  // Cream wipe: opens on the first cream scene, closes when the next dark scene starts.
+
+  // Cream opens as a gold-edged circle from the centre of the stage and closes the same way.
   const creamIdx = data.scenes.map((s, i) => (s.theme === 'cream' ? i : -1)).filter((i) => i >= 0);
-  let creamW = 0;
-  let fromRight = true;
+  const eo = Easing.out(Easing.cubic);
+  let R1 = 0;
+  let R2 = 0;
   if (creamIdx.length) {
     const c0 = r[creamIdx[0]].start;
     const c1 = r[creamIdx[creamIdx.length - 1]].end;
-    const e = Easing.inOut(Easing.cubic);
-    if (t < c1) creamW = interpolate(t, [c0 - 0.05, c0 + 0.33], [0, 1080], {...clamp, easing: e});
-    else {
-      creamW = interpolate(t, [c1 - 0.05, c1 + 0.33], [1080, 0], {...clamp, easing: e});
-      fromRight = false;
-    }
+    R1 = interpolate(t, [c0 - 0.16, c0 + 0.5], [0, IRIS.max], {...clamp, easing: eo});
+    R2 = interpolate(t, [c1 - 0.16, c1 + 0.5], [0, IRIS.max], {...clamp, easing: eo});
   }
-  const edge = creamW > 2 && creamW < 1078 ? `8px solid ${dark.gold}` : 'none';
+  const clip = (R: number) => `circle(${R}px at ${IRIS.x}px ${IRIS.y}px)`;
+
+  // Camera punches on the words listed in each scene's `hit`.
+  let sx = 0;
+  let sy = 0;
+  let punch = 1;
+  let flash = 0;
+  for (const sc of data.scenes)
+    for (const i of sc.hit ?? []) {
+      const d = t - words[i].s;
+      if (d >= 0 && d < 0.45) {
+        const q = (1 - d / 0.45) ** 2;
+        sx += 14 * q * Math.sin(d * 75);
+        sy += 12 * q * Math.cos(d * 62);
+        punch += 0.045 * q;
+        flash = Math.max(flash, Math.max(0, 1 - d / 0.28) * 0.2);
+      }
+    }
   const endFade = interpolate(t, [data.duration - 0.5, data.duration - 0.1], [1, 0], clamp);
   return (
-    <AbsoluteFill style={{background: dark.bg}}>
-      <div style={{position: 'absolute', top: 0, height: 1920, width: creamW, background: cream.bg, boxSizing: 'border-box', ...(fromRight ? {right: 0, borderLeft: edge} : {left: 0, borderRight: edge})}} />
-      <AbsoluteFill style={{opacity: endFade}}>
+    <AbsoluteFill style={{background: dark.bg, overflow: 'hidden'}}>
+      <Defs />
+      <Decor t={t} th={dark} />
+      {R1 > 0 ? (
+        <AbsoluteFill style={{clipPath: clip(R1), background: cream.bg}}>
+          <Decor t={t} th={cream} />
+        </AbsoluteFill>
+      ) : null}
+      <IrisRing R={R1} />
+      {R2 > 0 ? (
+        <AbsoluteFill style={{clipPath: clip(R2), background: dark.bg}}>
+          <Decor t={t} th={dark} />
+        </AbsoluteFill>
+      ) : null}
+      <IrisRing R={R2} />
+      <AbsoluteFill style={{opacity: endFade, transform: `translate(${sx}px,${sy}px) scale(${punch})`}}>
         {data.scenes.map((sc, i) => (
-          <SceneView key={i} scene={sc} words={words} start={r[i].start} end={r[i].end} />
+          <SceneView key={i} scene={sc} words={words} start={r[i].start} end={r[i].end} t={t} first={i === 0} inMode={i > 0 ? data.scenes[i - 1].out ?? 'zoom' : 'zoom'} />
         ))}
       </AbsoluteFill>
+      {r.slice(1).map((x, i) => {
+        const d = t - x.start + 0.1;
+        if (d < 0 || d > 0.42) return null;
+        const k = d / 0.42;
+        return <div key={i} style={{position: 'absolute', top: -500, left: -800 + 2400 * k, width: 240, height: 3000, transform: 'rotate(18deg)', background: 'linear-gradient(90deg, transparent, rgba(243,227,180,.42), transparent)'}} />;
+      })}
+      {flash > 0 ? <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 32%, rgba(243,227,180,1), transparent 70%)', opacity: flash}} /> : null}
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(0,0,0,.32) 100%)'}} />
     </AbsoluteFill>
   );
 };

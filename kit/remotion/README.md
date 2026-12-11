@@ -41,19 +41,28 @@ bash render.sh          # writes out/silent.mp4
 
 - A scene runs from its first word to the next scene's first word. The last scene holds until `duration`, then fades.
 - `lines[].w` are word indexes; `size` is m, l or xl; `gold`, `dim`, `ul` (underline) list word indexes.
-- `cue` lists word indexes the icon reacts to (the moment something pops, locks or lands).
-- `theme` is dark or cream; consecutive cream scenes get one cream wipe with a gold edge.
+- `cue` lists word indexes the visual reacts to (the moment something pops, locks or lands).
+- `theme` is dark or cream; consecutive cream scenes open and close as one gold-edged circle.
+- `hit` lists word indexes that punch the camera (shake, flash): one per scene at most, on its strongest word.
+- `out` is how the scene leaves: omit it for a zoom-through, or set "up" when the sentence is about swiping away.
 
-## Icons (the motion itself)
+## Visuals (the motion itself)
 
-`src/icons.tsx` holds eight examples: `timer`, `skip`, `weak`, `intro`, `hook`, `focus`, `tail`, `stay` (the reel published on 2026-12-11). Each reel needs icons that act out ITS sentences, so write new ones for each script; do not reuse the same four for every reel.
+Saud rejected thin line icons as too simple (2026-12-11). Every scene now gets a full visual: filled shapes with gradients, depth, glow and shadows, built on a 1080x800 stage above the text. `src/icons.tsx` holds the eight visuals of the reel made on 2026-12-11 (`timer`, `decide`, `lost`, `intro`, `hook`, `detail`, `tail`, `stay`). Write new ones for each script, so each reel acts out ITS sentences; keep the same level of richness.
 
-Rules for an icon:
-- A 400x400 line drawing, stroke only, in the theme's ink and gold. It receives `t` (seconds), the scene's `start` and `end`, and `cue(i, fallback)`.
-- It must keep moving for the whole scene and show what the sentence says: something drains, pops, slides, locks, falls. A static drawing with captions is not acceptable.
-- All motion is computed from `t` with `interpolate()` and easing. CSS `transition`, CSS `animation` and Tailwind animation classes do not render in Remotion.
-- Lines draw on with `pathLength={1}` plus a dash offset. Do not put a CSS `transform`/`scale` on an element that also has an SVG `transform` attribute; wrap it in an outer `<g>`.
-- No counting numbers of any kind (views, likes, followers) and no logo.
+Build visuals from the parts in `src/fx.tsx` instead of drawing from nothing:
+- `Phone` (a phone with depth; its children fill the screen), `Can` (a neutral product; tone dark on cream scenes, light on dark scenes), `Eye` (the viewer: `open` 0..1, `look` -1..1; give each one its own `id`).
+- `Burst` (lines shooting out), `Rings` (shockwaves, optional repeat), `Sparkle`, `At` (place anything by its centre with scale and rotation).
+- `p(t, start, duration)` for 0..1 progress, `pop(t, start)` for an overshoot entrance, `lerp`, `rnd(i, salt)` for fixed randomness, and the gradients `url(#goldG)`, `url(#goldBand)`, `url(#areaG)`.
+
+Rules for a visual:
+- It receives `t` (seconds), the scene's `start` and `end`, the `theme` and `cue(i, fallbackWordIndex)`. Something must change on every cue word, and something must keep moving for the whole scene (a float, a spin, a pulse, a scroll).
+- Show the meaning with an object and an event: something drains, bursts out, gets swiped away, lands, lights up. One clear subject per scene, large (300 px or more), with a second supporting element at most.
+- Keep everything inside the 1080x800 stage and clear of the text under it; shockwaves may pass over the text only while fading.
+- All motion is computed from `t`. CSS `transition`, CSS `animation` and Tailwind animation classes do not render in Remotion.
+- Colours stay in the brand: dark #181818, cream #ece6d8, gold. No counting numbers of any kind, no logo, no women (the eye has no lashes or make-up), no hands.
+
+The engine (`src/Reel.tsx`) already does the rest: words slam in one by one, `ul` words sit on a highlight block, `gold` words glow, the background moves, cream scenes open as a gold-edged circle, cuts get a light sweep, and the camera punches on `hit` words.
 
 ## Saud's standing rules for these reels
 
@@ -69,8 +78,8 @@ Rules for an icon:
 
 1. Write the script (rules above) and show it to Saud before any voiceover, unless a scheduled task is running it.
 2. Voiceover once in ElevenLabs (eleven_v4, one take). Get word timings with faster-whisper in the Higgsfield sandbox, as the kit README describes.
-3. Write `words.json` and `scenes.json`. Write the icons for this script in `src/icons.tsx` and register them in `ICONS`.
-4. `bash render.sh`. Pull six or more frames from `out/silent.mp4` at the busiest moments (`ffmpeg -ss <t> -i out/silent.mp4 -frames:v 1`) and look at them: no text cut off at the left edge, no empty scene, icons in place. An xl line holds about ten Arabic letters; longer lines go to size l.
+3. Write `words.json` and `scenes.json`. Write the visuals for this script in `src/icons.tsx` from the parts in `src/fx.tsx` and register them in `ICONS`.
+4. `bash render.sh`. Pull six or more frames from `out/silent.mp4` at the busiest moments (`ffmpeg -ss <t> -i out/silent.mp4 -frames:v 1`) and look at them: no text cut off at the left edge, no empty scene, every visual large and clear, nothing crossing the text. An xl line holds about ten Arabic letters; longer lines go to size l.
 5. Add the audio and upload (kit README), make the cover, and publish only when Saud says so or a scheduled task's rules allow it.
 
 ## Licence
