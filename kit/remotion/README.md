@@ -75,4 +75,4 @@ Rules for an icon:
 
 ## Licence
 
-Remotion is free for individuals and companies of up to three people, including commercial work; a company of four or more needs a paid Company License (`references/remotion-license/SKILL.md`). Saud works alone, so the free licence applies. Tell him if that changes.
+Remotion is free for individuals and companies of up to three people, including commercial work; a company of four or more needs a paid Company License (`references/remotion-license/GUIDE.md`). Saud works alone, so the free licence applies. Tell him if that changes.
