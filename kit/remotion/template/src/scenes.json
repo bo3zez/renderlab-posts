@@ -31,7 +31,7 @@
    ]
   },
   {
-   "icon": "timer",
+   "icon": "skip",
    "theme": "dark",
    "lines": [
     {
@@ -51,10 +51,14 @@
       6
      ]
     }
+   ],
+   "cue": [
+    6,
+    5
    ]
   },
   {
-   "icon": "timer",
+   "icon": "weak",
    "theme": "dark",
    "cue": [
     9
@@ -86,7 +90,7 @@
    ]
   },
   {
-   "icon": "timer",
+   "icon": "intro",
    "theme": "dark",
    "cue": [
     14,
@@ -230,7 +234,7 @@
    ]
   },
   {
-   "icon": "hook",
+   "icon": "stay",
    "theme": "dark",
    "cue": [
     37,

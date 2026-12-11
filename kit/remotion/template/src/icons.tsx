@@ -123,4 +123,100 @@ const Tail: React.FC<IconProps> = ({t, start, theme, cue}) => {
   );
 };
 
-export const ICONS: Record<string, React.FC<IconProps>> = {timer: Timer, hook: Hook, focus: Focus, tail: Tail};
+// The dull video is swiped away and the feed runs on. cue[0] = the swipe word, cue[1] = a small shake before it.
+const Skip: React.FC<IconProps> = ({t, start, theme, cue}) => {
+  const k = p(t, start, 0.22);
+  const sk = cue(0, 0);
+  const fly = p(t, sk, 0.32);
+  const shake = t < sk ? Math.sin((t - start) * 26) * 2.2 * interpolate(t, [cue(1, 0), cue(1, 0) + 0.2], [0, 1], clamp) : 0;
+  const run = Math.max(0, t - sk);
+  return (
+    <svg viewBox="0 0 400 400" style={{overflow: 'visible', width: '100%', height: '100%'}}>
+      <defs>
+        <clipPath id="rl-skip-clip">
+          <rect x="118" y="62" width="164" height="300" rx="8" />
+        </clipPath>
+      </defs>
+      <Phone c={theme.ink} k={k} />
+      <g clipPath="url(#rl-skip-clip)">
+        <g opacity={t < sk ? 0 : 0.9} style={{translate: `0 ${(run * 520) % 92}px`, filter: run > 0 ? 'blur(5px)' : 'none'}}>
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <rect key={i} x="130" y={70 + i * 92 - 184} width="140" height="78" rx="10" stroke={theme.dim} {...S} />
+          ))}
+        </g>
+        <g stroke={theme.dim} {...S} opacity={1 - 0.85 * fly} style={{translate: `${shake}px ${-fly * 340}px`, filter: fly > 0.02 ? `blur(${fly * 9}px)` : 'none'}}>
+          <rect x="126" y="110" width="148" height="190" rx="12" {...draw(k)} />
+          <path d="M184 176 L224 203 L184 230 Z" {...draw(k)} />
+          <path d="M146 264 H254 M146 282 H214" {...draw(k)} />
+        </g>
+      </g>
+      <g style={{translate: `0 ${-run * 40}px`}}>
+        <path d="M340 300 V120 M306 154 L340 120 L374 154" stroke={theme.gold} {...S} strokeWidth={10} {...draw(p(t, sk, 0.3))} />
+      </g>
+    </svg>
+  );
+};
+
+// The product loses its frame and fades: the viewer is lost. cue[0] = the word where it falls apart.
+const Weak: React.FC<IconProps> = ({t, start, theme, cue}) => {
+  const k = p(t, start, 0.6);
+  const f = interpolate(t, [cue(0, 0), cue(0, 0) + 0.9], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return (
+    <svg viewBox="0 0 400 400" style={{overflow: 'visible', width: '100%', height: '100%'}}>
+      <g style={{transformOrigin: '200px 205px', scale: String(1 - 0.16 * f), rotate: `${-3 * f}deg`}} opacity={1 - 0.68 * f}>
+        <g transform="translate(200,205)">
+          <Bottle ink={theme.ink} gold={theme.gold} k={k} />
+        </g>
+      </g>
+      <g stroke={theme.gold} {...S} opacity={1 - f} style={{transformOrigin: '200px 200px', translate: `0 ${f * 120}px`, rotate: `${f * 14}deg`}}>
+        {['M40 110 V40 H110', 'M290 40 H360 V110', 'M360 290 V360 H290', 'M110 360 H40 V290'].map((d) => (
+          <path key={d} d={d} {...draw(p(t, start + 0.3, 0.4))} />
+        ))}
+      </g>
+    </svg>
+  );
+};
+
+// The video opens on a logo mark and a slow intro bar while the viewer's ring drains. cue[0] = logo, cue[1] = intro.
+const Intro: React.FC<IconProps> = ({t, start, end, theme, cue}) => {
+  const k = p(t, start, 0.4);
+  const c0 = cue(0, 0);
+  const c1 = cue(1, 0);
+  const slow = interpolate(t, [c1, end], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const drain = interpolate(t, [start + 0.35, end - 0.05], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const pop = t >= c0 ? interpolate(t, [c0, c0 + 0.4], [0.7, 1], {...clamp, easing: back}) : 1;
+  return (
+    <svg viewBox="0 0 400 400" style={{overflow: 'visible', width: '100%', height: '100%'}}>
+      <Phone c={theme.ink} k={k} />
+      <rect x="126" y="110" width="148" height="190" rx="12" stroke={theme.dim} {...S} {...draw(k)} opacity={1 - 0.4 * slow} />
+      <g stroke={theme.gold} {...S} style={{transformOrigin: '200px 182px', scale: String(pop)}}>
+        <circle cx="200" cy="182" r="36" {...draw(p(t, c0, 0.4))} />
+        <path d="M200 160 L222 182 L200 204 L178 182 Z" {...draw(p(t, c0 + 0.1, 0.4))} />
+      </g>
+      <rect x="146" y="254" width="108" height="12" rx="6" stroke={theme.dim} fill="none" strokeWidth={4} opacity={k} />
+      <rect x="146" y="254" width={108 * 0.42 * slow} height="12" rx="6" fill={theme.gold} />
+      <circle cx="338" cy="66" r="34" transform="rotate(-90 338 66)" stroke={theme.gold} fill="none" strokeWidth={9} strokeLinecap="round" {...draw(Math.min(p(t, start, 0.35), 1 - drain))} />
+    </svg>
+  );
+};
+
+// A strong shot holds the viewer and the bar under the phone runs to the end. cue[0] = hooked, cue[1] = keeps watching.
+const Stay: React.FC<IconProps> = ({t, start, theme, cue}) => {
+  const k = p(t, start, 0.4);
+  const hit = cue(0, 0);
+  const w = 190 * interpolate(t, [cue(1, 0), cue(1, 0) + 1.7], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  return (
+    <svg viewBox="0 0 400 400" style={{overflow: 'visible', width: '100%', height: '100%', scale: String(1 + (t >= hit ? 0.05 * p(t, hit, 0.4, back) : 0))}}>
+      <Phone c={theme.ink} k={k} />
+      <rect x="126" y="110" width="148" height="190" rx="12" stroke={theme.gold} fill={theme.bg} strokeWidth={7} opacity={k} />
+      <g transform="translate(200,210) scale(0.42)">
+        <Bottle ink={theme.ink} gold={theme.gold} k={p(t, start + 0.1, 0.5)} />
+      </g>
+      <Pulse t={t} from={hit + 0.05} cx={200} cy={205} c={theme.gold} />
+      <rect x="105" y="400" width="190" height="12" rx="6" stroke={theme.dim} fill="none" strokeWidth={4} opacity={k} />
+      <rect x={295 - w} y="400" width={w} height="12" rx="6" fill={theme.gold} />
+    </svg>
+  );
+};
+
+export const ICONS: Record<string, React.FC<IconProps>> = {timer: Timer, hook: Hook, focus: Focus, tail: Tail, skip: Skip, weak: Weak, intro: Intro, stay: Stay};

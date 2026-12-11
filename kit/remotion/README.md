@@ -46,7 +46,7 @@ bash render.sh          # writes out/silent.mp4
 
 ## Icons (the motion itself)
 
-`src/icons.tsx` holds four examples: `timer`, `hook`, `focus`, `tail`. Each reel needs icons that act out ITS sentences, so write new ones for each script; do not reuse the same four for every reel.
+`src/icons.tsx` holds eight examples: `timer`, `skip`, `weak`, `intro`, `hook`, `focus`, `tail`, `stay` (the reel published on 2026-12-11). Each reel needs icons that act out ITS sentences, so write new ones for each script; do not reuse the same four for every reel.
 
 Rules for an icon:
 - A 400x400 line drawing, stroke only, in the theme's ink and gold. It receives `t` (seconds), the scene's `start` and `end`, and `cue(i, fallback)`.
@@ -76,3 +76,8 @@ Rules for an icon:
 ## Licence
 
 Remotion is free for individuals and companies of up to three people, including commercial work; a company of four or more needs a paid Company License (`references/remotion-license/GUIDE.md`). Saud works alone, so the free licence applies. Tell him if that changes.
+
+
+## In this repository
+
+The project is in `kit/remotion/template`. From 2026-12-11 Saud wants every motion reel made with it; the older HTML engine in `kit/reel` is kept only for its README (voiceover, word timings, adding the audio, upload) and its TOPICS.md. `kit/remotion/cover_example.py` is the cover of the 2026-12-11 reel (no logo): copy it, change the two text lines and the drawing to fit the new reel.
