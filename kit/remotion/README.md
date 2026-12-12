@@ -61,6 +61,7 @@ Saud, 2026-12-12: "لا تعيد نفس فكره… ولا اشكال نفسها
 7. Draw every object fresh in `src/icons.tsx` for this reel. `src/fx.tsx` holds only timing helpers, placement, gradients and three small effects (`Burst`, `Rings`, `Sparkle`); use each of those effects in one scene at most, because they also become a repeated shape. `src/old_parts.tsx` (phone, can, eye) is there only to render old reels again: do not import it.
 8. People are shown only as dots or pins. No faces, no hands, no women.
 9. After posting, add the reel's block to USED.md (advice, objects, motion, look) and save its three source files under `kit/remotion/reels/<date>/`.
+10. After posting, mark the reel in the content schedule sheet (https://claude.ai/artifact/DV7zW2Krr98cbVaoPH4Acr, sheet "جدول النشر"; read the Claude Docs guide topic "topic.sheets" first): on today's row set the content (D) to the reel's topic and advice in one line, and the status (F) to "نزل". If today has no row, add one with type "ريلز موشن". The Friday and Saturday rows of that sheet carry this no-repeat rule in their content.
 
 What never changes: the colours (dark #181818, cream #ece6d8, gold), the Tajawal font, the richness of the drawing (filled shapes, gradients, depth, glow, shadow), 20 to 30 seconds, no logo, no counting numbers.
 
