@@ -1,6 +1,6 @@
 {
- "duration": 24.0,
- "audio_end": 21.47,
+ "duration": 34.0,
+ "audio_end": 31.71,
  "no_logo": true,
  "look": {
   "text": "slam",
@@ -14,7 +14,6 @@
   {
    "icon": "hook",
    "theme": "gold",
-   "full": true,
    "textY": 270,
    "text": "slam",
    "cue": [
@@ -47,12 +46,12 @@
       3
      ]
     }
-   ]
+   ],
+   "full": true
   },
   {
    "icon": "wall",
    "theme": "dark",
-   "full": true,
    "textY": 280,
    "text": "rise",
    "cue": [
@@ -89,207 +88,325 @@
       8
      ]
     }
-   ]
-  },
-  {
-   "icon": "swipe",
-   "theme": "dark",
-   "full": true,
-   "textY": 330,
-   "text": "slide",
-   "cue": [
-    14
    ],
-   "hit": [
-    14
-   ],
-   "out": "up",
-   "lines": [
-    {
-     "w": [
-      13
-     ],
-     "size": "l",
-     "dim": [
-      13
-     ]
-    },
-    {
-     "w": [
-      14
-     ],
-     "size": "xxl",
-     "ul": [
-      14
-     ]
-    }
-   ]
-  },
-  {
-   "icon": "product",
-   "theme": "cream",
-   "full": true,
-   "textY": 270,
-   "text": "flip",
-   "cue": [
-    18
-   ],
-   "hit": [
-    18
-   ],
-   "out": "spin",
-   "lines": [
-    {
-     "w": [
-      15,
-      16
-     ],
-     "size": "xl"
-    },
-    {
-     "w": [
-      18
-     ],
-     "size": "xxl",
-     "gold": [
-      18
-     ],
-     "ul": [
-      18
-     ]
-    }
-   ]
+   "full": true
   },
   {
    "icon": "magnet",
    "theme": "dark",
-   "full": true,
    "textY": 1170,
    "text": "slam",
    "cue": [
-    26
+    17
    ],
    "hit": [
-    26
+    17
    ],
    "out": "side",
    "lines": [
     {
      "w": [
-      22,
-      23,
-      24,
-      25
+      13,
+      14,
+      15
      ],
      "size": "l"
     },
     {
      "w": [
+      16,
+      17
+     ],
+     "size": "xl",
+     "gold": [
+      17
+     ],
+     "ul": [
+      17
+     ]
+    },
+    {
+     "w": [
+      18,
+      19
+     ],
+     "size": "m",
+     "dim": [
+      18,
+      19
+     ]
+    }
+   ],
+   "full": true
+  },
+  {
+   "icon": "product",
+   "theme": "cream",
+   "textY": 270,
+   "text": "flip",
+   "cue": [
+    26
+   ],
+   "hit": [
+    21
+   ],
+   "out": "spin",
+   "lines": [
+    {
+     "w": [
+      20,
+      21
+     ],
+     "size": "l"
+    },
+    {
+     "w": [
+      23,
+      24
+     ],
+     "size": "xl",
+     "gold": [
+      23
+     ]
+    },
+    {
+     "w": [
+      25,
       26
+     ],
+     "size": "m"
+    }
+   ],
+   "full": true
+  },
+  {
+   "icon": "puzzle",
+   "theme": "dark",
+   "textY": 300,
+   "text": "slide",
+   "cue": [
+    31
+   ],
+   "hit": [
+    31
+   ],
+   "lines": [
+    {
+     "w": [
+      27,
+      28,
+      29
+     ],
+     "size": "l"
+    },
+    {
+     "w": [
+      30,
+      31
+     ],
+     "size": "xxl",
+     "ul": [
+      30,
+      31
+     ]
+    }
+   ],
+   "full": true
+  },
+  {
+   "icon": "sunrise",
+   "theme": "cream",
+   "textY": 270,
+   "text": "rise",
+   "cue": [
+    36
+   ],
+   "hit": [
+    36
+   ],
+   "lines": [
+    {
+     "w": [
+      32,
+      33,
+      34
+     ],
+     "size": "m",
+     "dim": [
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "w": [
+      35,
+      36
+     ],
+     "size": "xl",
+     "gold": [
+      36
+     ],
+     "ul": [
+      36
+     ]
+    },
+    {
+     "w": [
+      37,
+      38,
+      39,
+      40
+     ],
+     "size": "m"
+    }
+   ],
+   "full": true
+  },
+  {
+   "icon": "next",
+   "theme": "dark",
+   "textY": 640,
+   "text": "slam",
+   "hit": [
+    42
+   ],
+   "out": "up",
+   "lines": [
+    {
+     "w": [
+      41
+     ],
+     "size": "l",
+     "dim": [
+      41
+     ]
+    },
+    {
+     "w": [
+      42,
+      43
      ],
      "size": "xxl",
      "gold": [
-      26
-     ],
-     "ul": [
-      26
+      42,
+      43
      ]
     }
-   ]
+   ],
+   "full": true
   },
   {
    "icon": "order",
    "theme": "cream",
-   "full": true,
    "textY": 270,
    "text": "rise",
    "cue": [
-    28,
-    29
+    55,
+    56,
+    58
    ],
    "hit": [
-    29
+    58
    ],
    "lines": [
     {
      "w": [
-      27
+      44,
+      45,
+      46,
+      47
      ],
-     "size": "l"
-    },
-    {
-     "w": [
-      28,
-      29
-     ],
-     "size": "xl",
+     "size": "l",
      "gold": [
-      29
+      46,
+      47
      ],
      "ul": [
-      29
+      47
      ]
     },
     {
      "w": [
-      33,
-      34,
-      35,
-      36
+      48,
+      49,
+      50
      ],
      "size": "m",
      "dim": [
-      33,
-      34,
-      35,
-      36
+      48,
+      49,
+      50
+     ]
+    },
+    {
+     "w": [
+      51,
+      52,
+      53,
+      54
+     ],
+     "size": "m"
+    },
+    {
+     "w": [
+      55,
+      56,
+      58
+     ],
+     "size": "m",
+     "gold": [
+      55,
+      56,
+      58
      ]
     }
-   ]
+   ],
+   "full": true
   },
   {
    "icon": "cta",
    "theme": "dark",
-   "full": true,
    "textY": 270,
    "text": "slide",
    "cue": [
-    39,
-    42
+    61,
+    64
    ],
    "lines": [
     {
      "w": [
-      37
+      59
      ],
      "size": "xxl",
      "gold": [
-      37
+      59
      ]
     },
     {
      "w": [
-      38,
-      39
+      60,
+      61
      ],
      "size": "l",
      "gold": [
-      39
+      61
      ],
      "ul": [
-      39
+      61
      ]
     },
     {
      "w": [
-      40,
-      41,
-      42,
-      43
+      62,
+      63,
+      64,
+      65
      ],
      "size": "m"
     }
-   ]
+   ],
+   "full": true
   }
  ]
 }

@@ -5,8 +5,9 @@ import {clamp, out3, back, io, p, pop, lerp, rnd} from './fx';
 
 // Reel of 2026-12-13, "لا تبدأ إعلانك باللوغو" (second version).
 // Saud: the first two seconds must be a strong hook, and no shape may repeat. So every scene here is a full frame
-// with its own background and its own main shape: a smashed emblem, a wall of marks, a whip-away, a cup with a
-// rising sun, a magnet, a path with three stops, and a follow button with a comment field.
+// with its own background and its own main shape: a smashed emblem, a wall of marks, a magnet, a big cup, two puzzle
+// pieces, a sunrise, falling arrows, a path with three stops, and a follow button with a comment field.
+// The script follows the eight blocks of kit/skills/reel-8-blocks (Hook, Lead, Body, Open Loop, Body, Open Loop, Body, CTA).
 export type IconProps = {t: number; start: number; end: number; theme: Theme; cue: (i: number, fallback: number) => number};
 const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
 const INK = '#181818';
@@ -138,24 +139,6 @@ const WallScene: React.FC<IconProps> = ({t, cue}) => {
   );
 };
 
-// 3. A beat of waiting, then on cue[0] the whole wall is whipped up and away.
-const Swipe: React.FC<IconProps> = ({t, start, cue}) => {
-  const go = cue(0, 14);
-  const d = Math.max(0, t - go);
-  return (
-    <Frame bg="url(#bgDark)">
-      <Wall t={t} grey={1} dy={-5200 * d * d} skew={-d * 26} o={1 - Math.min(1, d * 1.6)} />
-      {d === 0
-        ? [0, 1, 2].map((i) => <circle key={i} cx={640 - i * 100} cy={640} r={20 + 12 * Math.max(0, Math.sin((t - start) * 9 - i * 1.1))} fill={CREAM} opacity={0.9} />)
-        : Array.from({length: 9}, (_, i) => {
-            const x = 110 + i * 108;
-            const k = Math.min(1, d * 2.2 + rnd(i, 'sw') * 0.2);
-            return <line key={i} x1={x} y1={1700 - 1500 * k} x2={x} y2={1700 - 1500 * k + 520 * (1 - k * 0.5)} stroke={i % 3 === 0 ? '#c9b47c' : '#6f6a61'} strokeWidth={12} strokeLinecap="round" opacity={Math.max(0, 1 - d * 1.5)} />;
-          })}
-    </Frame>
-  );
-};
-
 // The product: a cup of coffee with rising steam.
 const Cup: React.FC<{x: number; y: number; s: number; sy?: number; t: number; steam: number}> = ({x, y, s, sy = 1, t, steam}) => (
   <g transform={`translate(${x} ${y}) scale(${s} ${s * sy})`}>
@@ -184,24 +167,74 @@ const Sun: React.FC<{x: number; y: number; r: number; t: number; rays: number}> 
   </g>
 );
 
-// 4. Start with the product itself: the cup lands big, and on cue[0] the benefit rises behind it like a sun.
+// The product alone: the cup lands big, and on cue[0] the camera comes closer ("clear and close").
 const Product: React.FC<IconProps> = ({t, start, cue}) => {
-  const sunT = cue(0, 18);
+  const closeT = cue(0, 26);
   const land = interpolate(t, [start + 0.05, start + 0.55], [0, 1], {...clamp, easing: back});
   const sq = t > start + 0.4 && t < start + 0.75 ? 1 - 0.08 * Math.sin(((t - start - 0.4) / 0.35) * Math.PI) : 1;
-  const sun = interpolate(t, [sunT - 0.05, sunT + 0.6], [0, 1], {...clamp, easing: out3});
+  const z = p(t, closeT - 0.15, 0.7, io);
   return (
     <Frame bg="url(#bgCream)">
-      <Sun x={540} y={lerp(1640, 1190, sun)} r={330} t={t} rays={p(t, sunT + 0.25, 0.6)} />
-      <rect x={0} y={1500} width={1080} height={420} fill="#ddd4bd" />
-      <rect x={0} y={1496} width={1080} height={8} fill="#b9a572" opacity={0.7} />
-      <ellipse cx={540} cy={1532} rx={420 * Math.min(1, land)} ry={34} fill="#000" opacity={0.16} />
-      <Cup x={540} y={lerp(2360, 1270, land)} s={1.8} sy={sq} t={t} steam={p(t, start + 0.8, 0.6)} />
+      <circle cx={540} cy={1200} r={560} fill="url(#sunG)" opacity={0.2 * Math.min(1, land)} />
+      <rect x={0} y={lerp(1500, 1640, z)} width={1080} height={420} fill="#ddd4bd" />
+      <rect x={0} y={lerp(1496, 1636, z)} width={1080} height={8} fill="#b9a572" opacity={0.7} />
+      <ellipse cx={540} cy={lerp(1532, 1660, z)} rx={lerp(420, 520, z) * Math.min(1, land)} ry={34} fill="#000" opacity={0.16} />
+      <Cup x={540} y={lerp(2360, lerp(1270, 1340, z), land)} s={lerp(1.8, 2.15, z)} sy={sq} t={t} steam={p(t, start + 0.8, 0.6) * lerp(1, 0.3, z)} />
     </Frame>
   );
 };
 
-// 5. Something he cares about pulls him in: a magnet drops in and the loose dots fly to it; on cue[0] they are stuck.
+// The product alone is not enough: one puzzle piece holds the cup, the piece beside it is empty; on cue[0] the gap pulses.
+const Puzzle: React.FC<IconProps> = ({t, start, cue}) => {
+  const no = cue(0, 31);
+  const inn = pop(t, start, 0.5);
+  const d = Math.max(0, t - no);
+  const shake = d > 0 && d < 0.5 ? 12 * Math.sin(d * 50) * (1 - d * 2) : 0;
+  const pulse = 0.5 + 0.5 * Math.sin(t * 8);
+  const grow = d > 0 ? 1 + 0.06 * Math.sin(Math.min(1, d * 2) * Math.PI) : 1;
+  return (
+    <Frame bg="url(#bgDark)">
+      <g transform="translate(540 1140) scale(1.28) translate(-540 -1140)">
+      <g transform={`translate(${560 + (1 - Math.min(1, inn)) * 600 + shake} 980)`}>
+        <path d="M0 0 H320 V320 H0 V205 C -24 216 -78 222 -78 160 C -78 98 -24 104 0 115 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={8} strokeLinejoin="round" />
+        <Cup x={168} y={172} s={0.6} t={t} steam={0} />
+      </g>
+      <g transform={`translate(${200 - (1 - Math.min(1, inn)) * 600 + 160} 1140) scale(${grow}) translate(-160 -160)`} opacity={0.45 + 0.5 * pulse}>
+        <path d="M0 0 H320 V115 C 296 104 242 98 242 160 C 242 222 296 216 320 205 V320 H0 Z" fill="rgba(236,230,216,.05)" stroke={CREAM} strokeWidth={9} strokeDasharray="22 18" strokeDashoffset={-t * 46} strokeLinejoin="round" />
+      </g>
+      </g>
+    </Frame>
+  );
+};
+
+// Show the benefit: a sun rises behind the small cup; on cue[0] its rays shoot out.
+const Sunrise: React.FC<IconProps> = ({t, start, cue}) => {
+  const benT = cue(0, 36);
+  const rise = interpolate(t, [start + 0.1, benT + 0.35], [0, 1], {...clamp, easing: out3});
+  return (
+    <Frame bg="url(#bgCream)">
+      <Sun x={540} y={lerp(1800, 1240, rise)} r={360} t={t} rays={p(t, benT, 0.6) * (0.9 + 0.1 * Math.sin(t * 5))} />
+      <rect x={0} y={1500} width={1080} height={420} fill="#ddd4bd" />
+      <rect x={0} y={1496} width={1080} height={8} fill="#b9a572" opacity={0.7} />
+      <ellipse cx={540} cy={1556} rx={210} ry={18} fill="#000" opacity={0.16} />
+      <Cup x={540} y={1438} s={0.9} t={t} steam={1} />
+    </Frame>
+  );
+};
+
+// The most important thing is still to come: arrows keep falling toward what is next.
+const Next: React.FC<IconProps> = ({t, start}) => (
+  <Frame bg="url(#bgDark)">
+    <circle cx={540} cy={1270} r={330} fill="none" stroke="#c9b47c" strokeWidth={6} strokeDasharray="14 22" transform={`rotate(${t * 40} 540 1270)`} opacity={0.5} />
+    {[0, 1, 2].map((i) => {
+      const ph = ((((t - start) * 1.7 - i * 0.22) % 1) + 1) % 1;
+      const y = 1090 + i * 120 + 44 * ph;
+      return <path key={i} d={`M400 ${y} L540 ${y + 110} L680 ${y}`} fill="none" stroke={i === 2 ? '#d9c58c' : '#8a8479'} strokeWidth={30} strokeLinecap="round" strokeLinejoin="round" opacity={0.35 + 0.65 * Math.sin(ph * Math.PI)} />;
+    })}
+  </Frame>
+);
+
+// A simple order keeps him to the end: a magnet drops in and the loose dots fly to it; on cue[0] they are stuck.
 const Magnet: React.FC<IconProps> = ({t, start, cue}) => {
   const stay = cue(0, 26);
   const drop = interpolate(t, [start, start + 0.5], [0, 1], {...clamp, easing: back});
@@ -243,30 +276,37 @@ const S2 = [240, 1120];
 const S3 = [640, 1400];
 const along = (g: number) => (g < 0.5 ? bez(S1, [600, 760], [300, 900], S2, g * 2) : bez(S2, [190, 1310], [430, 1430], S3, (g - 0.5) * 2));
 
-// 6. The order of an ad as a path with three stops: product, benefit, and the emblem only at the end. cue[1] = it lands.
+// The summary. A path with three empty stops; a dot keeps travelling it. cue[0] fills the first stop with the product,
+// cue[1] the second with the benefit, and on cue[2] the emblem lands on the last one.
 const Order: React.FC<IconProps> = ({t, start, cue}) => {
-  const land = cue(1, 29);
-  const g = p(t, start + 0.1, Math.max(0.5, land - start - 0.1), io);
+  const c1 = cue(0, 55);
+  const c2 = cue(1, 56);
+  const land = cue(2, 58);
+  const g = p(t, start + 0.1, 1.3, io);
   const np = Math.max(2, Math.round(70 * g) + 1);
   const pts = Array.from({length: np}, (_, i) => along((g * i) / (np - 1)).join(','));
-  const head = along(g);
   const done = t >= land;
   const d = Math.max(0, t - land);
   const k = pop(t, land, 0.5);
-  const orbit = done ? [S3[0] + Math.cos(d * 3.2 - 1.2) * 190, S3[1] + Math.sin(d * 3.2 - 1.2) * 190] : head;
+  const run = t < start + 1.4 ? g : (((t - start - 1.4) * 0.42) % 1 + 1) % 1;
+  const dot = done ? [S3[0] + Math.cos(d * 3.2 - 1.2) * 190, S3[1] + Math.sin(d * 3.2 - 1.2) * 190] : along(run);
   return (
     <Frame bg="url(#bgCream)">
       <polyline points={Array.from({length: 71}, (_, i) => along(i / 70).join(',')).join(' ')} fill="none" stroke="#b9a572" strokeWidth={10} strokeDasharray="4 26" strokeLinecap="round" opacity={0.8} />
       <polyline points={pts.join(' ')} fill="none" stroke={INK} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
-      <g transform={`translate(${S1[0]} ${S1[1]}) scale(${pop(t, start + 0.1, 0.45)})`}>
-        <circle r={104} fill="#fffaf0" stroke={INK} strokeWidth={12} />
-        <Cup x={-6} y={8} s={0.42} t={t} steam={0} />
+      <g transform={`translate(${S1[0]} ${S1[1]}) scale(${pop(t, start + 0.1, 0.45) * (t >= c1 ? 1 + 0.12 * (1 - p(t, c1, 0.4)) : 1)})`}>
+        <circle r={104} fill={t >= c1 ? '#fffaf0' : '#e4dcc8'} stroke={INK} strokeWidth={12} />
+        <g transform={`scale(${pop(t, c1, 0.4)})`}>
+          <Cup x={-6} y={8} s={0.42} t={t} steam={0} />
+        </g>
       </g>
-      <g transform={`translate(${S2[0]} ${S2[1]}) scale(${pop(t, start + 0.1 + (land - start - 0.1) * 0.5, 0.45)})`}>
-        <circle r={104} fill="#fffaf0" stroke={INK} strokeWidth={12} />
-        <Sun x={0} y={0} r={50} t={t} rays={0.16} />
+      <g transform={`translate(${S2[0]} ${S2[1]}) scale(${pop(t, start + 0.75, 0.45) * (t >= c2 ? 1 + 0.12 * (1 - p(t, c2, 0.4)) : 1)})`}>
+        <circle r={104} fill={t >= c2 ? '#fffaf0' : '#e4dcc8'} stroke={INK} strokeWidth={12} />
+        <g transform={`scale(${pop(t, c2, 0.4)})`}>
+          <Sun x={0} y={0} r={50} t={t} rays={0.16} />
+        </g>
       </g>
-      <circle cx={S3[0]} cy={S3[1]} r={132} fill="none" stroke={INK} strokeWidth={10} strokeDasharray="20 20" opacity={done ? 0 : 0.6} transform={`rotate(${t * 30} ${S3[0]} ${S3[1]})`} />
+      <circle cx={S3[0]} cy={S3[1]} r={132} fill="none" stroke={INK} strokeWidth={10} strokeDasharray="20 20" opacity={done ? 0 : 0.6 * p(t, start + 1.3, 0.3)} transform={`rotate(${t * 30} ${S3[0]} ${S3[1]})`} />
       {done ? (
         <g transform={`translate(${S3[0]} ${S3[1] - 600 * (1 - Math.min(1, k))}) scale(${Math.min(1.12, k) * (1 + 0.04 * Math.sin(d * 4))})`}>
           <circle r={150} fill={INK} />
@@ -274,7 +314,7 @@ const Order: React.FC<IconProps> = ({t, start, cue}) => {
           <Emblem x={0} y={0} s={0.82} c="#d9c58c" />
         </g>
       ) : null}
-      <circle cx={orbit[0]} cy={orbit[1]} r={26} fill="#c9b47c" stroke={INK} strokeWidth={9} />
+      <circle cx={dot[0]} cy={dot[1]} r={26} fill="#c9b47c" stroke={INK} strokeWidth={9} />
     </Frame>
   );
 };
@@ -330,4 +370,4 @@ const Cta: React.FC<IconProps> = ({t, start, cue}) => {
   );
 };
 
-export const ICONS: Record<string, React.FC<IconProps>> = {hook: Hook, wall: WallScene, swipe: Swipe, product: Product, magnet: Magnet, order: Order, cta: Cta, timer: Hook};
+export const ICONS: Record<string, React.FC<IconProps>> = {hook: Hook, wall: WallScene, magnet: Magnet, product: Product, puzzle: Puzzle, sunrise: Sunrise, next: Next, order: Order, cta: Cta, timer: Hook};
