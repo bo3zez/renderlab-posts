@@ -1,6 +1,6 @@
 {
- "duration": 35.4,
- "audio_end": 33.65,
+ "duration": 35.0,
+ "audio_end": 33.38,
  "no_logo": true,
  "look": {
   "text": "slide",
@@ -389,53 +389,32 @@
    "full": true
   },
   {
-   "icon": "comment",
-   "theme": "cream",
+   "icon": "follow",
+   "theme": "gold",
    "textY": 260,
    "text": "slam",
    "cue": [
-    60,
-    61
+    59,
+    64
    ],
    "hit": [
-    60
+    59,
+    64
    ],
    "lines": [
     {
      "w": [
       59
      ],
-     "size": "l"
+     "size": "xxl"
     },
     {
      "w": [
-      60
-     ],
-     "size": "xxl",
-     "gold": [
-      60
-     ]
-    },
-    {
-     "w": [
+      60,
       61
      ],
      "size": "l"
-    }
-   ],
-   "full": true
-  },
-  {
-   "icon": "reply",
-   "theme": "dark",
-   "textY": 260,
-   "cue": [
-    65
-   ],
-   "hit": [
-    65
-   ],
-   "lines": [
+    },
     {
      "w": [
       62,
@@ -447,15 +426,9 @@
      "w": [
       64
      ],
-     "size": "xl"
-    },
-    {
-     "w": [
-      65
-     ],
-     "size": "xl",
-     "gold": [
-      65
+     "size": "xxl",
+     "ul": [
+      64
      ]
     }
    ],

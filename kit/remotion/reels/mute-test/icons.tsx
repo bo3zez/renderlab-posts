@@ -4,9 +4,9 @@ import type {Theme} from './theme';
 import {clamp, out3, back, io, p, pop, lerp, rnd} from './fx';
 
 // Reel "سكّر الصوت… وشوف إعلانك" (the mute test), written on the eight blocks of reel-8-blocks.
-// Eleven full-frame scenes, each with its own background and its own main shape, none used in an earlier reel:
+// Ten full-frame scenes, each with its own background and its own main shape, none used in an earlier reel:
 // a muted speaker, volume sliders, a clipboard, a viewfinder with a jar, stairs, lines of type, a padlock,
-// a signpost, three bulbs, a comment being typed, and a reply with a bell.
+// a signpost, three bulbs, and a bell.
 export type IconProps = {t: number; start: number; end: number; theme: Theme; cue: (i: number, fallback: number) => number};
 const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
 const INK = '#181818';
@@ -325,59 +325,50 @@ const Bulbs: React.FC<IconProps> = ({t, cue}) => {
   );
 };
 
-// 10. Write the word in the comments: a comment bubble types it from cue[0], then a send arrow flies off on cue[1].
-const Comment: React.FC<IconProps> = ({t, start, cue}) => {
-  const typeT = cue(0, 60);
-  const sendT = cue(1, 61);
-  const word = 'إعلان';
-  const n = Math.max(0, Math.min(word.length, Math.floor((t - typeT) / 0.09) + 1));
-  const send = p(t, sendT, 0.6, out3);
+// 10. Follow me: a big bell swings in ringing on cue[0], its plus badge turns into a check, and on cue[1] it thumps with a burst of rays.
+const Follow: React.FC<IconProps> = ({t, start, cue}) => {
+  const ringT = cue(0, 59);
+  const strongT = cue(1, 64);
+  const inn = pop(t, start, 0.5);
+  const d = Math.max(0, t - ringT);
+  const ring = 20 * Math.sin(d * 19) * Math.max(0.12, 1 - d * 0.45);
+  const done = p(t, ringT + 0.75, 0.3, back);
+  const s2 = Math.max(0, t - strongT);
+  const thump = t > strongT ? 0.16 * Math.exp(-s2 * 5) * Math.cos(s2 * 16) : 0;
+  const burst = p(t, strongT, 0.6, out3);
+  const cx = 540;
+  const cy = 1330;
   return (
-    <Frame bg="cream">
-      <g transform={`translate(540 1150) scale(${pop(t, start + 0.05, 0.45)}) rotate(${-3 + 1.5 * Math.sin(t * 3)})`}>
-        <path d="M-360 -150 H360 Q420 -150 420 -90 V90 Q420 150 360 150 H290 L320 240 L200 150 H-360 Q-420 150 -420 90 V-90 Q-420 -150 -360 -150 Z" fill={INK} />
-        <text x={350} y={48} textAnchor="start" direction="rtl" fontFamily="Tajawal, sans-serif" fontWeight={800} fontSize={150} fill="#f3e3b4">
-          {t >= typeT ? word.slice(0, n) : ''}
-        </text>
-        {Math.sin(t * 9) > 0 ? <rect x={t >= typeT ? 330 - n * 76 : 330} y={-80} width={11} height={160} rx={5} fill="#d9c58c" /> : null}
+    <Frame bg="gold">
+      {[0, 1, 2].map((i) => {
+        const k = (d * 0.7 + i / 3) % 1;
+        return <circle key={i} cx={cx} cy={cy} r={230 + 260 * k} fill="none" stroke={INK} strokeWidth={9} opacity={(1 - k) * 0.35 * Math.min(1, d * 3)} />;
+      })}
+      {burst > 0 && burst < 1
+        ? Array.from({length: 12}, (_, j) => {
+            const a = (j / 12) * Math.PI * 2;
+            const r0 = 300 + 180 * burst;
+            const r1 = r0 + 90 * (1 - burst);
+            return <line key={j} x1={cx + Math.cos(a) * r0} y1={cy + Math.sin(a) * r0} x2={cx + Math.cos(a) * r1} y2={cy + Math.sin(a) * r1} stroke={CREAM} strokeWidth={16} strokeLinecap="round" opacity={1 - burst} />;
+          })
+        : null}
+      <g transform={`translate(${cx} ${cy}) scale(${inn * (1.7 + thump * 1.7)}) rotate(${ring} 0 -130)`}>
+        <path d="M0 -120 C 70 -120 96 -60 96 0 C 96 50 110 70 132 92 H-132 C -110 70 -96 50 -96 0 C -96 -60 -70 -120 0 -120 Z" fill={INK} />
+        <circle cx={0} cy={-128} r={18} fill={INK} />
+        <path d="M-34 100 A34 30 0 0 0 34 100 Z" fill={CREAM} stroke={INK} strokeWidth={8} />
+        <rect x={-70} y={-84} width={16} height={120} rx={8} fill="#fff" opacity={0.14} />
       </g>
-      <g transform={`translate(${lerp(230, -260, send)} ${lerp(1480, 1180, send)}) rotate(${-30 - 20 * send}) scale(${pop(t, start + 0.3, 0.4)})`} opacity={1 - send * 0.2}>
-        <path d="M-90 0 L90 -70 L50 0 L90 70 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={9} strokeLinejoin="round" />
-      </g>
-    </Frame>
-  );
-};
-
-// 11. I give you my opinion, and follow me: a reply bubble writes itself, and a bell swings in and rings on cue[0].
-const Reply: React.FC<IconProps> = ({t, start, cue}) => {
-  const bellT = cue(0, 65);
-  const rep = pop(t, start + 0.05, 0.5);
-  const bell = pop(t, bellT, 0.5);
-  const ring = t > bellT ? 18 * Math.sin((t - bellT) * 20) * Math.max(0.15, 1 - (t - bellT) * 0.5) : 0;
-  return (
-    <Frame bg="dark">
-      <g transform={`translate(470 950) scale(${rep})`}>
-        <path d="M-330 -130 H330 Q390 -130 390 -70 V70 Q390 130 330 130 H-200 L-300 210 L-270 130 H-330 Q-390 130 -390 70 V-70 Q-390 -130 -330 -130 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={8} strokeLinejoin="round" />
-        {[0, 1, 2].map((i) => {
-          const w = (i === 2 ? 320 : 620) * p(t, start + 0.3 + i * 0.2, 0.4);
-          return <rect key={i} x={310 - w} y={-72 + i * 56} width={w} height={26} rx={13} fill={INK} opacity={0.85} />;
-        })}
-      </g>
-      {bell > 0 ? (
-        <g transform={`translate(640 1420)`}>
-          {[0, 1].map((i) => {
-            const k = ((t - bellT) * 0.9 + i * 0.5) % 1;
-            return <circle key={i} r={140 + 150 * k} fill="none" stroke="#c9b47c" strokeWidth={7} opacity={(1 - k) * 0.6} />;
-          })}
-          <g transform={`scale(${bell * 1.4}) rotate(${ring} 0 -130)`}>
-            <path d="M0 -120 C 70 -120 96 -60 96 0 C 96 50 110 70 132 92 H-132 C -110 70 -96 50 -96 0 C -96 -60 -70 -120 0 -120 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={7} />
-            <circle cx={0} cy={-128} r={18} fill="#d9c58c" stroke="#0e0e0e" strokeWidth={6} />
-            <path d="M-34 100 A34 30 0 0 0 34 100 Z" fill={CREAM} stroke="#0e0e0e" strokeWidth={7} />
-          </g>
+      <g transform={`translate(${cx + 190} ${cy - 190}) scale(${pop(t, start + 0.25, 0.4)})`}>
+        <circle r={78} fill={CREAM} stroke={INK} strokeWidth={10} />
+        <g opacity={1 - Math.min(1, Math.max(0, done))} transform={`rotate(${90 * Math.max(0, done)})`}>
+          <path d="M-36 0 H36 M0 -36 V36" stroke={INK} strokeWidth={16} strokeLinecap="round" />
         </g>
-      ) : null}
+        <g opacity={Math.min(1, Math.max(0, done))} transform={`scale(${Math.max(0, done)})`}>
+          <path d="M-34 2 L-10 26 L36 -24" fill="none" stroke={INK} strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      </g>
     </Frame>
   );
 };
 
-export const ICONS: Record<string, React.FC<IconProps>> = {mute: Mute, sliders: Sliders, test: Test, focus: Focus, stairs: Stairs, type: Type, lock: Lock, sign: Sign, bulbs: Bulbs, comment: Comment, reply: Reply, timer: Mute};
+export const ICONS: Record<string, React.FC<IconProps>> = {mute: Mute, sliders: Sliders, test: Test, focus: Focus, stairs: Stairs, type: Type, lock: Lock, sign: Sign, bulbs: Bulbs, follow: Follow, timer: Mute};
