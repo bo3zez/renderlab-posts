@@ -21,7 +21,7 @@ His diagnosis: reach is not the problem; the problem is turning a viewer into a 
 
 ## What each reel needs
 
-1. A short script for a reel of 20 to 35 seconds, opening with the hook as written.
+1. A short script for a reel of 30 to 35 seconds, written on the eight blocks of `kit/skills/reel-8-blocks/SKILL.md` in order (Hook, Lead, Body, Open Loop, Body, Open Loop, Body as the summary, CTA): Saud adopted that skill on 2026-12-12. The Hook is the plan's hook as written, the CTA is the plan's CTA as written, and the summary delivers what the hook promised.
 2. Scenes by seconds: what is on screen in each.
 3. The on-screen text of each scene, short and clear.
 4. The spoken voiceover in simple Gulf Arabic.
