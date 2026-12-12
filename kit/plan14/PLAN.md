@@ -1,0 +1,40 @@
+# 14-day plan (given by Saud on 2026-12-12)
+
+Saud's own plan, in force from Sunday 2026-12-13 to Saturday 2026-12-26. He said: follow it, do not change its dates or its themes, do not invent numbers.
+It replaces the weekly plan in ../PLAN.md for these two weeks: four reels a week (Sunday, Tuesday, Thursday, Saturday), published at 7 PM Kuwait time. No Friday reel and no carousels in this period.
+
+Who he is, in his words: an ad designer from Kuwait; the service is CGI, motion and 3D product ads for brands, with no shooting and no studio; the audience is brand and business owners in all Gulf countries. Language: simple, direct Gulf Arabic, no exaggeration and no promise of results (never promise followers or sales).
+His diagnosis: reach is not the problem; the problem is turning a viewer into a profile visit and a follow. So every reel must give a brand owner a clear reason to follow, and must show his skill visually.
+
+## The eight reels (hook, idea and CTA are his words: keep them)
+
+| # | Date | Hook | Idea | CTA |
+|---|---|---|---|---|
+| 1 | Sun 2026-12-13 | لا تبدأ إعلانك باللوغو | أول لقطة للمنتج والفايدة، واللوغو بالنهاية. مثال بداية مملة مقابل بداية قوية. | تابعني، واكتب «إعلان» إذا تبي رأيي بإعلانك. |
+| 2 | Tue 2026-12-15 | صورة منتجك العادية تقدر تصير إعلان | صورة ثابتة تتحول إلى منتج متحرك بإضاءة سينمائية ولقطات قريبة. | تابعني لأمثلة قبل/بعد، واكتب «سعر» إذا عندك منتج. |
+| 3 | Thu 2026-12-17 | ليش هاللقطة تبيع؟ | إضاءة جانبية أو خلفية تبرز الخامة والتفاصيل، مقابل إضاءة علوية مسطحة. | احفظ الريل وتابعني للجزء الثاني. |
+| 4 | Sat 2026-12-19 | منتجك ثابت؟ المشاهد بيمل | 3 حركات بسيطة: فتح، دوران، واقتراب كاميرا، على نفس المنتج. | أي حركة عجبتك أكثر: 1، 2، ولا 3؟ |
+| 5 | Sun 2026-12-20 | حوّلت هالمنتج إلى إعلان بدون تصوير | إعادة تقديم عمل قديم قوي بهوك عربي جديد ومراحل تحول سريعة. (القهوة، مو العطر: العطور ممنوعة عنده.) | تابعني إذا عندك براند وتبي إعلانك يوقف السكرول. |
+| 6 | Tue 2026-12-22 | 3 لقطات لازم تكون بإعلان منتجك | لقطة بطل، لقطة تفاصيل، لقطة استخدام أو فايدة. | احفظها وشاركها صاحب براند يحتاجها. |
+| 7 | Thu 2026-12-24 | إعلان ناجح = 3 أشياء بس | أول ثانية تشد، فايدة واضحة، وطلب واحد بالنهاية. تفكيك مثال ثانية بثانية. | اكتب «تفكيك» وأفكك إعلان براند بالريل الجاي. |
+| 8 | Sat 2026-12-26 | تبي فيديو إعلاني لمنتجك؟ هذا اللي أحتاجه منك | صورة المنتج أو رابط الحساب، هدف الإعلان، والهوية البصرية، مع أمثلة سريعة من الشغل. | راسلني عالخاص بكلمة «سعر» وأجهز لك عرض سعر. |
+
+## What each reel needs
+
+1. A short script for a reel of 20 to 35 seconds, opening with the hook as written.
+2. Scenes by seconds: what is on screen in each.
+3. The on-screen text of each scene, short and clear.
+4. The spoken voiceover in simple Gulf Arabic.
+5. A caption ready to post, ending with the reel's one CTA as written, and nothing else asking for anything.
+6. Five hashtags at most, about brands, the Gulf and ad design.
+7. A story idea for the same day (a question, a poll or a simple interaction). Stories are posted by Saud himself: give him the idea in the report.
+
+A file `kit/plan14/<date>.md` holds the package of a reel once it is written. If today's file exists, use its script, on-screen text, caption and hashtags exactly as written. If it does not exist, write the package from the table above, save it as that file, and go on.
+
+## Rules of this plan
+
+- During these two weeks the plan's CTAs and hashtags are allowed in captions and in the reel's last scene, even though ../STYLE.md otherwise bans lines that ask people to message. Outside the plan's reels the ban stands.
+- The reel is still made with Remotion under the no-repeat rules in ../remotion/README.md ("Every reel is different") and ../remotion/USED.md: new visual world, new objects, new motion, same colours, no logo of Render Lab, no women, no perfume.
+- Reels 2, 5 and 8 speak about real work. Use only real material that Saud put in `kit/plan14/assets/<date>/`. If there is none, make the reel in motion graphics that explains the same idea with a drawn product, and never present a drawing as a finished client ad or as a real before/after.
+- No promise of results, no numbers without a named source.
+- The tasks never reply to comments or messages; Saud answers the people who write «إعلان», «سعر» or «تفكيك».
