@@ -1,40 +1,32 @@
 import React from 'react';
+import {interpolate, Easing} from 'remotion';
 import type {Theme} from './theme';
-import {out3, io, p, pop, lerp, rnd, Rings, Sparkle} from './fx';
+import {clamp, out3, back, io, p, pop, lerp, rnd} from './fx';
 
-// Reel of 2026-12-13, "لا تبدأ إعلانك باللوغو". One world: two street billboards and passers-by shown as pins.
-// The left board opens with an emblem and people walk past; the right board opens with the product and they stop.
+// Reel of 2026-12-13, "لا تبدأ إعلانك باللوغو" (second version).
+// Saud: the first two seconds must be a strong hook, and no shape may repeat. So every scene here is a full frame
+// with its own background and its own main shape: a smashed emblem, a wall of marks, a whip-away, a cup with a
+// rising sun, a magnet, a path with three stops, and a follow button with a comment field.
 export type IconProps = {t: number; start: number; end: number; theme: Theme; cue: (i: number, fallback: number) => number};
-const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible'};
-const LX = 290;
-const RX = 790;
-const GY = 730;
-// A light that stutters on.
-const flick = (t: number, at: number) => (t < at ? 0 : t - at < 0.3 ? (Math.sin((t - at) * 70) > 0 ? 1 : 0.3) : 1);
-
-const World: React.FC<{theme: Theme; cx: number; cy: number; s: number; children?: React.ReactNode}> = ({theme, cx, cy, s, children}) => (
-  <svg viewBox="0 0 1080 800" style={full}>
+const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
+const INK = '#181818';
+const CREAM = '#ece6d8';
+const Frame: React.FC<{bg: string; children?: React.ReactNode}> = ({bg, children}) => (
+  <svg viewBox="0 0 1080 1920" style={full}>
     <defs>
-      <radialGradient id="glowG">
-        <stop offset="0" stopColor="#f3e3b4" stopOpacity="0.55" />
-        <stop offset="1" stopColor="#f3e3b4" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#fff7dd" stopOpacity="0.8" />
-        <stop offset="1" stopColor="#fff7dd" stopOpacity="0" />
+      <linearGradient id="bgGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#f3e3b4" />
+        <stop offset="0.55" stopColor="#c9b47c" />
+        <stop offset="1" stopColor="#a8935a" />
       </linearGradient>
-      <linearGradient id="poleG" x1="0" x2="1">
-        <stop offset="0" stopColor="#5a5a5a" />
+      <radialGradient id="bgDark" cx="0.5" cy="0.55" r="0.75">
+        <stop offset="0" stopColor="#2a2721" />
         <stop offset="1" stopColor="#141414" />
-      </linearGradient>
-      <radialGradient id="bFaceD" cx="0.5" cy="0.4" r="0.7">
-        <stop offset="0" stopColor="#443c25" />
-        <stop offset="1" stopColor="#151515" />
       </radialGradient>
-      <linearGradient id="bFaceC" x1="0" y1="0" x2="0.3" y2="1">
+      <radialGradient id="bgCream" cx="0.5" cy="0.6" r="0.8">
         <stop offset="0" stopColor="#fffaf0" />
-        <stop offset="1" stopColor="#d6ccb3" />
-      </linearGradient>
+        <stop offset="1" stopColor="#ddd4bd" />
+      </radialGradient>
       <linearGradient id="cupG" x1="0" x2="1">
         <stop offset="0" stopColor="#070707" />
         <stop offset="0.2" stopColor="#4c4c4c" />
@@ -42,57 +34,131 @@ const World: React.FC<{theme: Theme; cx: number; cy: number; s: number; children
         <stop offset="0.8" stopColor="#111" />
         <stop offset="1" stopColor="#000" />
       </linearGradient>
+      <radialGradient id="sunG" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stopColor="#fff3cc" />
+        <stop offset="0.7" stopColor="#d9c58c" />
+        <stop offset="1" stopColor="#b9a572" />
+      </radialGradient>
+      <linearGradient id="fadeTop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#151515" />
+        <stop offset="1" stopColor="#151515" stopOpacity="0" />
+      </linearGradient>
     </defs>
-    <g transform={`translate(540 400) scale(${s}) translate(${-cx} ${-cy})`}>
-      {[[-260, 150, 330], [-80, 110, 210], [470, 130, 270], [560, 90, 180], [1010, 150, 300], [1190, 120, 220]].map(([x, w, h], i) => (
-        <rect key={i} x={x} y={GY - h} width={w} height={h} fill={theme.ink} opacity={0.055} />
-      ))}
-      <line x1={-600} y1={GY} x2={1700} y2={GY} stroke={theme.dim} strokeWidth={6} opacity={0.7} />
-      <line x1={-600} y1={GY + 26} x2={1700} y2={GY + 26} stroke={theme.dim} strokeWidth={4} strokeDasharray="40 46" opacity={0.35} />
-      {children}
-    </g>
+    <rect width={1080} height={1920} fill={bg} />
+    {children}
   </svg>
 );
 
-// A billboard on two legs with three lamps. lit 0..1; children are drawn on its face.
-const Board: React.FC<{x: number; lit: number; kind: 'dark' | 'cream'; children?: React.ReactNode}> = ({x, lit, kind, children}) => {
-  const fx = x - 200;
-  const fy = 80;
+// A generic emblem: it stands for "a logo" and is nobody's logo.
+const Emblem: React.FC<{x: number; y: number; s: number; r?: number; c: string; o?: number}> = ({x, y, s, r = 0, c, o = 1}) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} opacity={o}>
+    <rect x={-74} y={-74} width={148} height={148} rx={22} transform="rotate(45)" fill="none" stroke={c} strokeWidth={26} />
+    <circle r={30} fill={c} />
+  </g>
+);
+
+// 1. HOOK. A giant emblem is on screen from the first frame; a bar slams across it at once and on cue[0] it shatters.
+const Hook: React.FC<IconProps> = ({t, cue}) => {
+  const hit = cue(0, 3);
+  const bar = interpolate(t, [0.04, 0.2], [0, 1], {...clamp, easing: out3});
+  const d = Math.max(0, t - hit);
+  const cx = 540;
+  const cy = 1260;
+  const R = 330;
+  const wob = t < hit ? 1 + 0.035 * Math.sin(t * 22) * Math.max(0, 1 - t * 1.2) : 1;
   return (
-    <g>
-      {lit > 0 ? <ellipse cx={x} cy={330} rx={350} ry={380} fill="url(#glowG)" opacity={0.6 * lit} /> : null}
-      <rect x={x - 130} y={560} width={26} height={GY - 560} fill="url(#poleG)" />
-      <rect x={x + 104} y={560} width={26} height={GY - 560} fill="url(#poleG)" />
-      <rect x={fx - 16} y={fy - 16} width={432} height={512} rx={30} fill="#0b0b0b" stroke={lit > 0.5 ? 'url(#goldBand)' : '#4a4a4a'} strokeWidth={10} />
-      <rect x={fx + 8} y={fy + 8} width={384} height={464} rx={16} fill="#1b1b1b" />
-      <rect x={fx + 8} y={fy + 8} width={384} height={464} rx={16} fill={kind === 'cream' ? 'url(#bFaceC)' : 'url(#bFaceD)'} opacity={lit} />
-      <clipPath id={`face${x}`}>
-        <rect x={fx + 8} y={fy + 8} width={384} height={464} rx={16} />
-      </clipPath>
-      <g clipPath={`url(#face${x})`}>{children}</g>
-      {[-120, 0, 120].map((dx) => (
-        <g key={dx}>
-          <line x1={x + dx} y1={fy - 16} x2={x + dx} y2={fy - 44} stroke="#666" strokeWidth={6} />
-          <rect x={x + dx - 24} y={fy - 60} width={48} height={18} rx={7} fill="#2a2a2a" stroke="#777" strokeWidth={3} />
-          <circle cx={x + dx} cy={fy - 40} r={8} fill="#fff7dd" opacity={lit} />
-          {lit > 0 ? <polygon points={`${x + dx - 12},${fy - 38} ${x + dx + 12},${fy - 38} ${x + dx + 78},${fy + 320} ${x + dx - 78},${fy + 320}`} fill="url(#coneG)" opacity={0.32 * lit} /> : null}
-        </g>
-      ))}
+    <Frame bg="url(#bgGold)">
+      {Array.from({length: 14}, (_, i) => {
+        const a = (i / 14) * Math.PI * 2;
+        const len = 2400;
+        return <polygon key={i} points={`${cx},${cy} ${cx + Math.cos(a) * len},${cy + Math.sin(a) * len} ${cx + Math.cos(a + 0.11) * len},${cy + Math.sin(a + 0.11) * len}`} fill="#fff" opacity={0.1} transform={`rotate(${t * 14} ${cx} ${cy})`} />;
+      })}
+      {d === 0 ? (
+        <Emblem x={cx} y={cy} s={3.1 * wob} c={INK} />
+      ) : (
+        Array.from({length: 18}, (_, i) => {
+          const a = (i / 18) * Math.PI * 2 + 0.2;
+          const rr = R / (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)));
+          const v = 900 + 900 * rnd(i, 'hv');
+          const x = cx + Math.cos(a) * (rr + v * d);
+          const y = cy + Math.sin(a) * (rr + v * d) + 1500 * d * d;
+          const sz = 70 + 90 * rnd(i, 'hs');
+          return <polygon key={i} points={`${-sz},${sz * 0.5} ${sz * 0.7},${-sz * 0.6} ${sz * 0.3},${sz * 0.8}`} fill={INK} transform={`translate(${x} ${y}) rotate(${a * 57 + d * (300 + 500 * rnd(i, 'hr'))})`} opacity={Math.max(0, 1 - d * 0.9)} />;
+        })
+      )}
+      {d > 0 && d < 0.5 ? <circle cx={cx} cy={cy} r={120 + 1500 * d} fill="none" stroke={INK} strokeWidth={40 * (1 - d * 2)} opacity={1 - d * 2} /> : null}
+      <g transform={`translate(${cx} ${cy + 1700 * d * d}) rotate(${-33 + d * 60})`} opacity={Math.max(0, 1 - d * 1.2)}>
+        <rect x={-520 * bar} y={-52} width={1040 * bar} height={104} rx={18} fill={CREAM} stroke={INK} strokeWidth={12} />
+      </g>
+    </Frame>
+  );
+};
+
+const MARKS = 5;
+// One small mark of the wall. k picks its shape.
+const Mark: React.FC<{x: number; y: number; k: number; c: string; o: number}> = ({x, y, k, c, o}) => {
+  const st = {fill: 'none', stroke: c, strokeWidth: 10, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  return (
+    <g transform={`translate(${x} ${y})`} opacity={o}>
+      {k === 0 ? <circle r={44} {...st} /> : null}
+      {k === 1 ? <path d="M0 -48 L46 36 L-46 36 Z" {...st} /> : null}
+      {k === 2 ? <rect x={-40} y={-40} width={80} height={80} rx={12} {...st} /> : null}
+      {k === 3 ? <path d="M0 -46 V46 M-46 0 H46" {...st} /> : null}
+      {k === 4 ? <path d="M-46 20 C-20 -60 20 -60 46 20 M-30 34 H30" {...st} /> : null}
+    </g>
+  );
+};
+// A wall of other people's marks, scrolling slowly. dy shifts it, grey 0..1 turns "yours" into one of them.
+const Wall: React.FC<{t: number; grey: number; dy?: number; skew?: number; o?: number}> = ({t, grey, dy = 0, skew = 0, o = 1}) => {
+  const scroll = (t * 34) % 190;
+  return (
+    <g transform={`translate(0 ${dy}) skewX(${skew})`} opacity={o}>
+      {Array.from({length: 6}, (_, r) =>
+        Array.from({length: 5}, (_, c) => {
+          const x = 140 + c * 200;
+          const y = 800 + r * 190 - scroll;
+          if (Math.abs(x - 540) < 110 && Math.abs(y - 1180) < 150) return null;
+          const edge = Math.min(1, Math.max(0, (y - 720) / 120)) * Math.min(1, Math.max(0, (1640 - y) / 140));
+          return <Mark key={`${r}-${c}`} x={x} y={y} k={(c + r * 2) % MARKS} c="#6f6a61" o={edge * 0.9} />;
+        }),
+      )}
+      <circle cx={540} cy={1180} r={210} fill="#c9b47c" opacity={0.2 * (1 - grey)} />
+      <Emblem x={540} y={1180} s={lerp(1.45, 0.62, grey) * (1 + 0.05 * Math.sin(t * 5) * (1 - grey))} c={grey > 0.5 ? '#6f6a61' : '#d9c58c'} />
     </g>
   );
 };
 
-// A generic emblem (stands for "a logo"; it is nobody's logo). turn = angle of its slow spin.
-const Emblem: React.FC<{x: number; y: number; s: number; turn?: number; r?: number; o?: number; ink?: boolean}> = ({x, y, s, turn = 0, r = 0, o = 1, ink = false}) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s * Math.cos(turn)} ${s})`} opacity={o}>
-    <rect x={-74} y={-74} width={148} height={148} rx={24} transform="rotate(45)" fill="none" stroke={ink ? '#1b1b1b' : 'url(#goldG)'} strokeWidth={ink ? 24 : 18} />
-    <circle r={28} fill={ink ? '#1b1b1b' : 'url(#goldG)'} />
-  </g>
-);
+// 2. Your emblem among everyone else's: bright at first, and on cue[0] it becomes just another mark.
+const WallScene: React.FC<IconProps> = ({t, cue}) => {
+  const fade = p(t, cue(0, 8), 0.9, io);
+  return (
+    <Frame bg="url(#bgDark)">
+      <Wall t={t} grey={fade} />
+    </Frame>
+  );
+};
+
+// 3. A beat of waiting, then on cue[0] the whole wall is whipped up and away.
+const Swipe: React.FC<IconProps> = ({t, start, cue}) => {
+  const go = cue(0, 14);
+  const d = Math.max(0, t - go);
+  return (
+    <Frame bg="url(#bgDark)">
+      <Wall t={t} grey={1} dy={-5200 * d * d} skew={-d * 26} o={1 - Math.min(1, d * 1.6)} />
+      {d === 0
+        ? [0, 1, 2].map((i) => <circle key={i} cx={640 - i * 100} cy={640} r={20 + 12 * Math.max(0, Math.sin((t - start) * 9 - i * 1.1))} fill={CREAM} opacity={0.9} />)
+        : Array.from({length: 9}, (_, i) => {
+            const x = 110 + i * 108;
+            const k = Math.min(1, d * 2.2 + rnd(i, 'sw') * 0.2);
+            return <line key={i} x1={x} y1={1700 - 1500 * k} x2={x} y2={1700 - 1500 * k + 520 * (1 - k * 0.5)} stroke={i % 3 === 0 ? '#c9b47c' : '#6f6a61'} strokeWidth={12} strokeLinecap="round" opacity={Math.max(0, 1 - d * 1.5)} />;
+          })}
+    </Frame>
+  );
+};
 
 // The product: a cup of coffee with rising steam.
-const Cup: React.FC<{x: number; y: number; s: number; t: number; steam: number}> = ({x, y, s, t, steam}) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
+const Cup: React.FC<{x: number; y: number; s: number; sy?: number; t: number; steam: number}> = ({x, y, s, sy = 1, t, steam}) => (
+  <g transform={`translate(${x} ${y}) scale(${s} ${s * sy})`}>
     {[-52, 0, 52].map((dx, i) => {
       const ph = (((t * 0.55 + i * 0.33) % 1) + 1) % 1;
       return <path key={i} d={`M${dx} -104 c -26 -34 26 -58 0 -92 c -26 -34 26 -58 0 -92`} fill="none" stroke="#8f7a3e" strokeWidth={13} strokeLinecap="round" opacity={steam * Math.sin(ph * Math.PI) * 0.85} transform={`translate(${8 * Math.sin(t * 2 + i)} ${-ph * 50})`} />;
@@ -108,187 +174,160 @@ const Cup: React.FC<{x: number; y: number; s: number; t: number; steam: number}>
     <path d="M-98 -50 C -98 30 -84 80 -56 100" fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round" opacity={0.16} />
   </g>
 );
-
-// The benefit, as a tag hanging beside the product.
-const Tag: React.FC<{x: number; y: number; s: number; r: number}> = ({x, y, s, r}) => (
-  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
-    <path d="M-86 -40 L52 -40 L92 0 L52 40 L-86 40 Q-100 40 -100 26 L-100 -26 Q-100 -40 -86 -40 Z" fill="url(#goldG)" stroke="#1b1b1b" strokeWidth={6} strokeLinejoin="round" />
-    <circle cx={58} cy={0} r={9} fill="#1b1b1b" />
-    <Sparkle x={-30} y={0} s={26} fill="#1b1b1b" />
+const Sun: React.FC<{x: number; y: number; r: number; t: number; rays: number}> = ({x, y, r, t, rays}) => (
+  <g transform={`translate(${x} ${y})`}>
+    {Array.from({length: 16}, (_, i) => {
+      const a = (i / 16) * 360 + t * 10;
+      return <rect key={i} x={-16} y={-(r + 40 + 190 * rays)} width={32} height={150 * rays} rx={16} fill="#c9b47c" opacity={0.85 * rays} transform={`rotate(${a})`} />;
+    })}
+    <circle r={r} fill="url(#sunG)" />
   </g>
 );
 
-// A passer-by, as a pin. st stretches it when it rushes off.
-const Pin: React.FC<{x: number; y: number; c: string; o?: number; st?: number}> = ({x, y, c, o = 1, st = 1}) => (
-  <g transform={`translate(${x} ${y}) scale(${st} 1)`} opacity={o}>
-    <ellipse cx={0} cy={36} rx={20} ry={5} fill="#000" opacity={0.22} />
-    <rect x={-13} y={-4} width={26} height={38} rx={12} fill={c} />
-    <circle cx={0} cy={-19} r={13} fill={c} />
-  </g>
-);
-const pinC = (i: number, th: Theme) => (i % 4 === 1 ? th.gold : th.ink);
-const spot = (i: number) => ({x: 606 + i * 42, y: 688 + (i % 2) * 14});
-
-// 1. Two dark boards; on cue[0] the left one stutters on and shows only an emblem.
-const Hook: React.FC<IconProps> = ({t, start, theme, cue}) => {
-  const on = cue(0, 3);
-  const lit = flick(t, on);
-  const k = p(t, start, 2.2, io);
+// 4. Start with the product itself: the cup lands big, and on cue[0] the benefit rises behind it like a sun.
+const Product: React.FC<IconProps> = ({t, start, cue}) => {
+  const sunT = cue(0, 18);
+  const land = interpolate(t, [start + 0.05, start + 0.55], [0, 1], {...clamp, easing: back});
+  const sq = t > start + 0.4 && t < start + 0.75 ? 1 - 0.08 * Math.sin(((t - start - 0.4) / 0.35) * Math.PI) : 1;
+  const sun = interpolate(t, [sunT - 0.05, sunT + 0.6], [0, 1], {...clamp, easing: out3});
   return (
-    <World theme={theme} cx={lerp(540, 470, k)} cy={400} s={lerp(0.9, 1.04, k)}>
-      <Board x={RX} lit={0} kind="cream" />
-      <Board x={LX} lit={lit} kind="dark">
-        <Emblem x={LX} y={320} s={pop(t, on + 0.05, 0.5)} />
-      </Board>
-      {[0, 1, 2].map((i) => (
-        <Pin key={i} x={1180 - (t - start) * 190 - i * 260} y={690 + 5 * Math.sin(t * 9 + i)} c={pinC(i, theme)} />
-      ))}
-    </World>
+    <Frame bg="url(#bgCream)">
+      <Sun x={540} y={lerp(1640, 1190, sun)} r={330} t={t} rays={p(t, sunT + 0.25, 0.6)} />
+      <rect x={0} y={1500} width={1080} height={420} fill="#ddd4bd" />
+      <rect x={0} y={1496} width={1080} height={8} fill="#b9a572" opacity={0.7} />
+      <ellipse cx={540} cy={1532} rx={420 * Math.min(1, land)} ry={34} fill="#000" opacity={0.16} />
+      <Cup x={540} y={lerp(2360, 1270, land)} s={1.8} sy={sq} t={t} steam={p(t, start + 0.8, 0.6)} />
+    </Frame>
   );
 };
 
-// 2. The emblem turns on the left board and people walk straight past it.
-const Unknown: React.FC<IconProps> = ({t, start, theme}) => {
-  const k = (t - start) / 4.2;
+// 5. Something he cares about pulls him in: a magnet drops in and the loose dots fly to it; on cue[0] they are stuck.
+const Magnet: React.FC<IconProps> = ({t, start, cue}) => {
+  const stay = cue(0, 26);
+  const drop = interpolate(t, [start, start + 0.5], [0, 1], {...clamp, easing: back});
+  const my = lerp(-500, 0, drop) + (t > stay ? 10 * Math.sin((t - stay) * 30) * Math.max(0, 1 - (t - stay) * 2.5) : 0);
   return (
-    <World theme={theme} cx={lerp(400, 360, k)} cy={375} s={lerp(1.1, 1.16, k)}>
-      <Board x={RX} lit={0} kind="cream" />
-      <Board x={LX} lit={0.9 + 0.1 * Math.sin(t * 5)} kind="dark">
-        <Emblem x={LX} y={320} s={1} turn={(t - start) * 1.7} />
-      </Board>
-      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const x = 1250 - ((((t - start) * 210 + i * 200) % 1600) + 1600) % 1600;
-        return <Pin key={i} x={x} y={690 + (i % 2) * 12 + 5 * Math.sin(t * 9 + i)} c={pinC(i, theme)} />;
+    <Frame bg="url(#bgDark)">
+      {[0, 1, 2].map((i) => {
+        const h = 150 + i * 120;
+        const ph = (((t * 1.3 - i * 0.25) % 1) + 1) % 1;
+        return <path key={i} d={`M350 ${860 + my} C 350 ${860 + h + my} 730 ${860 + h + my} 730 ${860 + my}`} fill="none" stroke="#c9b47c" strokeWidth={7} strokeDasharray="18 22" strokeDashoffset={-ph * 80} opacity={0.5 * drop * (1 - i * 0.22)} />;
       })}
-    </World>
-  );
-};
-
-// 3. A moment's pause, then on cue[0] everyone rushes off and the board fades.
-const Swipe: React.FC<IconProps> = ({t, start, theme, cue}) => {
-  const go = cue(0, 14);
-  const tau = Math.min(0.6, t - start);
-  const walk = 210 * (tau - (tau * tau) / 1.2);
-  const d = Math.max(0, t - go);
-  const fade = p(t, go, 0.6);
-  return (
-    <World theme={theme} cx={360} cy={375} s={1.16 - 0.04 * fade}>
-      <Board x={RX} lit={0} kind="cream" />
-      <Board x={LX} lit={lerp(0.95, 0.2, fade) * (fade > 0 && fade < 1 ? (Math.sin(t * 60) > -0.3 ? 1 : 0.5) : 1)} kind="dark">
-        <Emblem x={LX} y={320} s={1} turn={(t - start) * 1.7 + 1} o={1 - 0.6 * fade} />
-      </Board>
-      {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-        <Pin key={i} x={860 - i * 125 - walk - 2800 * d * d * (1 + 0.15 * i)} y={690 + (i % 2) * 12} c={pinC(i, theme)} st={1 + Math.min(0.9, d * 5)} o={1 - Math.min(1, d * 1.3)} />
-      ))}
-      {d > 0
-        ? [0, 1, 2, 3, 4].map((i) => <line key={i} x1={900 - i * 150 - 600 * d} y1={640 + i * 22} x2={1100 - i * 150 - 300 * d} y2={640 + i * 22} stroke={theme.dim} strokeWidth={7} strokeLinecap="round" opacity={Math.max(0, 0.8 - d * 1.4)} />)
-        : null}
-    </World>
-  );
-};
-
-// 4. The right board opens with the product itself; the benefit tag lands on cue[0].
-const Product: React.FC<IconProps> = ({t, start, theme, cue}) => {
-  const tagT = cue(0, 18);
-  const lit = flick(t, start + 0.05);
-  const k = pop(t, start + 0.2, 0.65);
-  const kk = (t - start) / 3.4;
-  return (
-    <World theme={theme} cx={lerp(795, 780, kk)} cy={375} s={lerp(1.1, 1.16, kk)}>
-      <Board x={LX} lit={0.12} kind="dark">
-        <Emblem x={LX} y={320} s={1} o={0.25} />
-      </Board>
-      <Board x={RX} lit={lit} kind="cream">
-        <Cup x={RX - 22} y={400 + (1 - Math.min(1, k)) * 330} s={0.98 * (0.7 + 0.3 * k)} t={t} steam={p(t, start + 0.7, 0.6)} />
-      </Board>
-      <Tag x={RX + 150} y={150 - 60 * (1 - Math.min(1, pop(t, tagT, 0.5)))} s={pop(t, tagT, 0.5)} r={-10 + 4 * Math.sin(t * 3)} />
-      {[0, 1, 2].map((i) => (
-        <Pin key={i} x={1300 - (t - start) * 95 - i * 150} y={690 + (i % 2) * 12 + 4 * Math.sin(t * 8 + i)} c={pinC(i, theme)} />
-      ))}
-    </World>
-  );
-};
-
-// 5. People slow down, stop and gather under the right board; on cue[0] they are staying.
-const Stay: React.FC<IconProps> = ({t, start, theme, cue}) => {
-  const stayT = cue(0, 26);
-  const kk = (t - start) / 2.7;
-  return (
-    <World theme={theme} cx={775} cy={lerp(375, 385, kk)} s={lerp(1.08, 1.14, kk)}>
-      <Board x={LX} lit={0.1} kind="dark">
-        <Emblem x={LX} y={320} s={1} o={0.2} />
-      </Board>
-      <Board x={RX} lit={1} kind="cream">
-        <Cup x={RX - 22} y={400} s={0.98} t={t} steam={1} />
-      </Board>
-      <Tag x={RX + 150} y={150} s={1} r={-10 + 4 * Math.sin(t * 3)} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
-        const k = p(t, start + i * 0.09, 1.1, out3);
-        const from = i % 2 ? 1320 + i * 40 : 180 - i * 50;
-        const sp = spot(i);
-        const d = t - stayT;
-        const hop = d > 0 && d < 1.2 ? 18 * Math.max(0, Math.sin(d * 9 - i * 0.5)) * (1 - d / 1.2) : 0;
-        return <Pin key={i} x={lerp(from, sp.x, k)} y={sp.y - hop + (1 - k) * 4 * Math.sin(t * 9 + i)} c={pinC(i, theme)} />;
+      {Array.from({length: 30}, (_, i) => {
+        const x0 = 110 + 860 * rnd(i, 'mx');
+        const y0 = 930 + 190 * rnd(i, 'my');
+        const pole = i % 2;
+        const tx = (pole ? 730 : 350) + (rnd(i, 'tx') - 0.5) * 150;
+        const ty = 852 + 22 + rnd(i, 'ty') * 110;
+        const k = interpolate(t, [start + 0.45 + rnd(i, 'mk') * 0.7, start + 1.0 + rnd(i, 'mk') * 0.7], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
+        const fx = x0 + 14 * Math.sin(t * 2 + i);
+        const fy = y0 + 10 * Math.cos(t * 2.4 + i);
+        return <circle key={i} cx={lerp(fx, tx, k)} cy={lerp(fy, ty + my, k)} r={15 + 9 * rnd(i, 'mr')} fill={i % 3 === 0 ? '#d9c58c' : CREAM} opacity={0.95} />;
       })}
-    </World>
+      <g transform={`translate(0 ${my})`}>
+        <path d="M290 850 L290 570 A250 250 0 0 1 790 570 L790 850 L670 850 L670 570 A130 130 0 0 0 410 570 L410 850 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={8} strokeLinejoin="round" />
+        <rect x={290} y={770} width={120} height={80} fill={CREAM} stroke="#0e0e0e" strokeWidth={8} />
+        <rect x={670} y={770} width={120} height={80} fill={CREAM} stroke="#0e0e0e" strokeWidth={8} />
+        <path d="M330 590 A210 210 0 0 1 560 362" fill="none" stroke="#fff" strokeWidth={16} strokeLinecap="round" opacity={0.35} />
+      </g>
+    </Frame>
   );
 };
 
-// 6. The emblem leaves the left board and locks into the corner of the right one, after the product. cue[1] = the landing.
-const LogoEnd: React.FC<IconProps> = ({t, start, theme, cue}) => {
+const bez = (a: number[], b: number[], c: number[], d: number[], u: number) => {
+  const v = 1 - u;
+  return [v * v * v * a[0] + 3 * v * v * u * b[0] + 3 * v * u * u * c[0] + u * u * u * d[0], v * v * v * a[1] + 3 * v * v * u * b[1] + 3 * v * u * u * c[1] + u * u * u * d[1]];
+};
+const S1 = [850, 850];
+const S2 = [240, 1120];
+const S3 = [640, 1400];
+const along = (g: number) => (g < 0.5 ? bez(S1, [600, 760], [300, 900], S2, g * 2) : bez(S2, [190, 1310], [430, 1430], S3, (g - 0.5) * 2));
+
+// 6. The order of an ad as a path with three stops: product, benefit, and the emblem only at the end. cue[1] = it lands.
+const Order: React.FC<IconProps> = ({t, start, cue}) => {
   const land = cue(1, 29);
-  const k = p(t, land - 0.65, 0.65, io);
+  const g = p(t, start + 0.1, Math.max(0.5, land - start - 0.1), io);
+  const np = Math.max(2, Math.round(70 * g) + 1);
+  const pts = Array.from({length: np}, (_, i) => along((g * i) / (np - 1)).join(','));
+  const head = along(g);
   const done = t >= land;
-  const kk = (t - start) / 4;
-  const ex = lerp(LX, RX - 132, k);
-  const ey = lerp(320, 152, k) - 150 * Math.sin(k * Math.PI);
+  const d = Math.max(0, t - land);
+  const k = pop(t, land, 0.5);
+  const orbit = done ? [S3[0] + Math.cos(d * 3.2 - 1.2) * 190, S3[1] + Math.sin(d * 3.2 - 1.2) * 190] : head;
   return (
-    <World theme={theme} cx={lerp(540, 600, kk)} cy={400} s={lerp(0.96, 1.04, kk)}>
-      <Board x={LX} lit={lerp(0.3, 0.06, k)} kind="dark" />
-      <Board x={RX} lit={1} kind="cream">
-        <Cup x={RX - 22} y={400} s={0.98} t={t} steam={1} />
-      </Board>
-      <Tag x={RX + 150} y={150} s={1} r={-10 + 4 * Math.sin(t * 3)} />
-      <Emblem x={ex} y={ey} s={lerp(1, 0.3, k) * (done ? 1 + 0.25 * (1 - p(t, land, 0.4)) : 1)} r={k * 360} turn={k > 0 ? 0 : (t - start) * 1.2} o={k > 0 ? 1 : 0.55} ink={k > 0.7} />
-      <Rings t={t} from={land} x={RX - 132} y={152} c={theme.gold} r0={34} dr={120} n={2} dur={0.8} w={9} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
-        const sp = spot(i);
-        return <Pin key={i} x={sp.x} y={sp.y - 3 * Math.max(0, Math.sin(t * 3 + i))} c={pinC(i, theme)} />;
-      })}
-    </World>
+    <Frame bg="url(#bgCream)">
+      <polyline points={Array.from({length: 71}, (_, i) => along(i / 70).join(',')).join(' ')} fill="none" stroke="#b9a572" strokeWidth={10} strokeDasharray="4 26" strokeLinecap="round" opacity={0.8} />
+      <polyline points={pts.join(' ')} fill="none" stroke={INK} strokeWidth={18} strokeLinecap="round" strokeLinejoin="round" />
+      <g transform={`translate(${S1[0]} ${S1[1]}) scale(${pop(t, start + 0.1, 0.45)})`}>
+        <circle r={104} fill="#fffaf0" stroke={INK} strokeWidth={12} />
+        <Cup x={-6} y={8} s={0.42} t={t} steam={0} />
+      </g>
+      <g transform={`translate(${S2[0]} ${S2[1]}) scale(${pop(t, start + 0.1 + (land - start - 0.1) * 0.5, 0.45)})`}>
+        <circle r={104} fill="#fffaf0" stroke={INK} strokeWidth={12} />
+        <Sun x={0} y={0} r={50} t={t} rays={0.16} />
+      </g>
+      <circle cx={S3[0]} cy={S3[1]} r={132} fill="none" stroke={INK} strokeWidth={10} strokeDasharray="20 20" opacity={done ? 0 : 0.6} transform={`rotate(${t * 30} ${S3[0]} ${S3[1]})`} />
+      {done ? (
+        <g transform={`translate(${S3[0]} ${S3[1] - 600 * (1 - Math.min(1, k))}) scale(${Math.min(1.12, k) * (1 + 0.04 * Math.sin(d * 4))})`}>
+          <circle r={150} fill={INK} />
+          <circle r={150} fill="none" stroke="#c9b47c" strokeWidth={12} />
+          <Emblem x={0} y={0} s={0.82} c="#d9c58c" />
+        </g>
+      ) : null}
+      <circle cx={orbit[0]} cy={orbit[1]} r={26} fill="#c9b47c" stroke={INK} strokeWidth={9} />
+    </Frame>
   );
 };
 
-// 7. The crowd stays under the right board; on cue[0] one of them writes a comment.
-const Cta: React.FC<IconProps> = ({t, start, theme, cue}) => {
-  const say = cue(0, 39);
-  const kk = (t - start) / 6;
-  const b = pop(t, say, 0.45);
-  const d = t - start;
+// 7. Follow, then write the word: a follow button is pressed, then on cue[0] the comment is typed and on cue[1] a reply pops.
+const Cta: React.FC<IconProps> = ({t, start, cue}) => {
+  const press = start + 0.5;
+  const typeT = cue(0, 39);
+  const replyT = cue(1, 42);
+  const inn = pop(t, start + 0.05, 0.5);
+  const pk = p(t, press, 0.35);
+  const on = t >= press + 0.12;
+  const dip = t > press && t < press + 0.3 ? 1 - 0.07 * Math.sin(((t - press) / 0.3) * Math.PI) : 1;
+  const word = 'إعلان';
+  const n = Math.max(0, Math.min(word.length, Math.floor((t - typeT) / 0.09) + 1));
+  const typed = t >= typeT ? word.slice(0, n) : '';
+  const bar = pop(t, start + 0.9, 0.45);
+  const rep = pop(t, replyT, 0.5);
   return (
-    <World theme={theme} cx={lerp(700, 760, kk)} cy={385} s={lerp(1.0, 1.1, kk)}>
-      <Board x={LX} lit={0} kind="dark" />
-      <Board x={RX} lit={0.92 + 0.08 * Math.sin(t * 2.4)} kind="cream">
-        <Cup x={RX - 22} y={400} s={0.98} t={t} steam={1} />
-        <Emblem x={RX - 132} y={152} s={0.3} ink />
-      </Board>
-      <Tag x={RX + 150} y={150} s={1} r={-10 + 4 * Math.sin(t * 3)} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => {
-        const sp = i < 9 ? spot(i) : {x: 560 - (i - 9) * 46, y: 696};
-        const join = i < 9 ? 1 : p(t, start + 0.3 + (i - 9) * 0.35, 0.9, out3);
-        const hop = d < 1 ? 16 * Math.max(0, Math.sin(d * 10 - i * 0.45)) * (1 - d) : 3 * Math.max(0, Math.sin(t * 3 + i));
-        return <Pin key={i} x={lerp(sp.x - 700, sp.x, join)} y={sp.y - hop} c={pinC(i, theme)} />;
-      })}
-      {b > 0 ? (
-        <g transform={`translate(${spot(4).x + 10} ${spot(4).y - 92}) scale(${b})`}>
-          <path d="M-66 -70 H66 Q92 -70 92 -44 V-6 Q92 20 66 20 H10 L-8 46 L-12 20 H-66 Q-92 20 -92 -6 V-44 Q-92 -70 -66 -70 Z" fill="url(#goldG)" stroke="#1b1b1b" strokeWidth={5} strokeLinejoin="round" />
-          {[-38, 0, 38].map((dx, i) => (
-            <circle key={dx} cx={dx} cy={-25} r={9 + 3 * Math.max(0, Math.sin(t * 7 - i * 0.9))} fill="#1b1b1b" />
+    <Frame bg="url(#bgDark)">
+      {on ? <circle cx={540} cy={900} r={120 + 500 * pk} fill="none" stroke="#c9b47c" strokeWidth={10 * (1 - pk)} opacity={1 - pk} /> : null}
+      <g transform={`translate(540 900) scale(${inn * dip})`}>
+        <rect x={-330} y={-84} width={660} height={168} rx={84} fill={on ? '#1f1f1f' : 'url(#goldG)'} stroke="#c9b47c" strokeWidth={10} />
+        {on ? (
+          <path d="M-46 4 L-12 38 L52 -34" fill="none" stroke="#d9c58c" strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p(t, press + 0.12, 0.3)} />
+        ) : (
+          <>
+            <path d="M-190 0 H-130 M-160 -30 V30" stroke={INK} strokeWidth={18} strokeLinecap="round" />
+            <text x={30} y={26} textAnchor="middle" direction="rtl" fontFamily="Tajawal, sans-serif" fontWeight={800} fontSize={78} fill={INK}>
+              متابعة
+            </text>
+          </>
+        )}
+      </g>
+      <g transform={`translate(540 1170) scale(${bar})`}>
+        <rect x={-400} y={-70} width={800} height={140} rx={70} fill="#232323" stroke="#6f6a61" strokeWidth={7} />
+        <circle cx={-320} cy={0} r={46} fill={n >= word.length ? 'url(#goldG)' : '#3a3a3a'} />
+        <path d="M-300 0 H-340 M-326 -16 L-342 0 L-326 16" fill="none" stroke={n >= word.length ? INK : '#8a8479'} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+        <text x={340} y={24} textAnchor="start" direction="rtl" fontFamily="Tajawal, sans-serif" fontWeight={700} fontSize={70} fill={CREAM}>
+          {typed}
+        </text>
+        {Math.sin(t * 9) > 0 && t < replyT ? <rect x={330 - n * 37} y={-36} width={7} height={72} rx={3} fill="#d9c58c" /> : null}
+      </g>
+      {rep > 0 ? (
+        <g transform={`translate(400 1400) scale(${rep})`}>
+          <path d="M-250 -90 H250 Q290 -90 290 -50 V50 Q290 90 250 90 H-150 L-196 140 L-200 90 H-250 Q-290 90 -290 50 V-50 Q-290 -90 -250 -90 Z" fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={7} strokeLinejoin="round" />
+          {[0, 1, 2].map((i) => (
+            <rect key={i} x={i === 2 ? -30 : -220} y={-48 + i * 38} width={(i === 2 ? 250 : 440) * p(t, replyT + 0.2 + i * 0.14, 0.35)} height={18} rx={9} fill={INK} opacity={0.8} transform={i === 2 ? '' : ''} />
           ))}
         </g>
       ) : null}
-    </World>
+    </Frame>
   );
 };
 
-export const ICONS: Record<string, React.FC<IconProps>> = {hook: Hook, unknown: Unknown, swipe: Swipe, product: Product, stay: Stay, logoend: LogoEnd, cta: Cta, timer: Hook};
+export const ICONS: Record<string, React.FC<IconProps>> = {hook: Hook, wall: WallScene, swipe: Swipe, product: Product, magnet: Magnet, order: Order, cta: Cta, timer: Hook};

@@ -3,38 +3,46 @@
  "audio_end": 21.47,
  "no_logo": true,
  "look": {
-  "text": "flip",
-  "cut": "side",
-  "wipe": "diagonal",
-  "layout": "text-top"
+  "text": "slam",
+  "cut": "zoom",
+  "wipe": "rise",
+  "layout": "text-top",
+  "mark": "under",
+  "decor": false
  },
  "scenes": [
   {
    "icon": "hook",
-   "theme": "dark",
+   "theme": "gold",
+   "full": true,
+   "textY": 270,
+   "text": "slam",
    "cue": [
     3
    ],
    "hit": [
+    1,
     3
    ],
    "lines": [
     {
      "w": [
       0,
-      1,
+      1
+     ],
+     "size": "xxl"
+    },
+    {
+     "w": [
       2
      ],
-     "size": "l"
+     "size": "xl"
     },
     {
      "w": [
       3
      ],
-     "size": "xl",
-     "gold": [
-      3
-     ],
+     "size": "xxl",
      "ul": [
       3
      ]
@@ -42,8 +50,11 @@
    ]
   },
   {
-   "icon": "unknown",
+   "icon": "wall",
    "theme": "dark",
+   "full": true,
+   "textY": 280,
+   "text": "rise",
    "cue": [
     8
    ],
@@ -74,12 +85,8 @@
       12
      ],
      "size": "m",
-     "dim": [
-      8,
-      9,
-      10,
-      11,
-      12
+     "gold": [
+      8
      ]
     }
    ]
@@ -87,6 +94,9 @@
   {
    "icon": "swipe",
    "theme": "dark",
+   "full": true,
+   "textY": 330,
+   "text": "slide",
    "cue": [
     14
    ],
@@ -99,14 +109,17 @@
      "w": [
       13
      ],
-     "size": "l"
+     "size": "l",
+     "dim": [
+      13
+     ]
     },
     {
      "w": [
       14
      ],
-     "size": "xl",
-     "dim": [
+     "size": "xxl",
+     "ul": [
       14
      ]
     }
@@ -115,25 +128,29 @@
   {
    "icon": "product",
    "theme": "cream",
+   "full": true,
+   "textY": 270,
+   "text": "flip",
    "cue": [
     18
    ],
    "hit": [
     18
    ],
+   "out": "spin",
    "lines": [
     {
      "w": [
       15,
       16
      ],
-     "size": "l"
+     "size": "xl"
     },
     {
      "w": [
       18
      ],
-     "size": "xl",
+     "size": "xxl",
      "gold": [
       18
      ],
@@ -144,14 +161,18 @@
    ]
   },
   {
-   "icon": "stay",
-   "theme": "cream",
+   "icon": "magnet",
+   "theme": "dark",
+   "full": true,
+   "textY": 1170,
+   "text": "slam",
    "cue": [
     26
    ],
    "hit": [
     26
    ],
+   "out": "side",
    "lines": [
     {
      "w": [
@@ -166,7 +187,7 @@
      "w": [
       26
      ],
-     "size": "xl",
+     "size": "xxl",
      "gold": [
       26
      ],
@@ -177,8 +198,11 @@
    ]
   },
   {
-   "icon": "logoend",
+   "icon": "order",
    "theme": "cream",
+   "full": true,
+   "textY": 270,
+   "text": "rise",
    "cue": [
     28,
     29
@@ -200,6 +224,9 @@
      ],
      "size": "xl",
      "gold": [
+      29
+     ],
+     "ul": [
       29
      ]
     },
@@ -223,15 +250,19 @@
   {
    "icon": "cta",
    "theme": "dark",
+   "full": true,
+   "textY": 270,
+   "text": "slide",
    "cue": [
-    39
+    39,
+    42
    ],
    "lines": [
     {
      "w": [
       37
      ],
-     "size": "xl",
+     "size": "xxl",
      "gold": [
       37
      ]
