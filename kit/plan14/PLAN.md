@@ -38,3 +38,10 @@ A file `kit/plan14/<date>.md` holds the package of a reel once it is written. If
 - Reels 2, 5 and 8 speak about real work. Use only real material that Saud put in `kit/plan14/assets/<date>/`. If there is none, make the reel in motion graphics that explains the same idea with a drawn product, and never present a drawing as a finished client ad or as a real before/after.
 - No promise of results, no numbers without a named source.
 - The tasks never reply to comments or messages; Saud answers the people who write «إعلان», «سعر» or «تفكيك».
+
+## Status line of a package (Saud reviews some reels before they go out)
+
+A package file may carry a line starting with `STATUS:` near its top. It is Saud's instruction for that date and comes before everything else:
+- `STATUS: HOLD` means Saud asked to see this reel first. Make nothing and publish nothing for that date. Report in one line that the reel is waiting for his approval.
+- `STATUS: READY` means the finished video is already made and approved. Do not make another one. Publish exactly the `video_url` written under it, with the cover whose raw GitHub URL is written under it as `cover_url`, and the package's caption and hashtags. Then do the records as usual (POSTED.md, USED.md, the schedule sheet) and remove the cover from its branch.
+- No status line: make the reel from the package and publish it.
