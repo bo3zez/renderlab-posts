@@ -88,7 +88,7 @@ const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: numb
       <div style={{position: 'absolute', left: 0, top: textTop ? 700 : 250, width: 1080, height: 800, transform: `scale(${1.06 * (1 + 0.045 * k)})`}}>
         <Icon t={t} start={start} end={end} theme={th} cue={cue} />
       </div>
-      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 110, top: textTop ? 290 : 1095, width: 820, textAlign: 'center', fontFamily: 'Tajawal, sans-serif'}}>
+      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 110, top: textTop ? 250 : 1095, width: 820, textAlign: 'center', fontFamily: 'Tajawal, sans-serif'}}>
         {scene.lines.map((ln, i) => (
           <span key={i} style={{display: 'block', lineHeight: 1.22, whiteSpace: 'nowrap', fontSize: sizes[ln.size]}}>
             {ln.w.map((wi) => (
