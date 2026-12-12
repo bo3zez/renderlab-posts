@@ -46,21 +46,36 @@ bash render.sh          # writes out/silent.mp4
 - `hit` lists word indexes that punch the camera (shake, flash): one per scene at most, on its strongest word.
 - `out` is how the scene leaves: omit it for a zoom-through, or set "up" when the sentence is about swiping away.
 
+## Every reel is different
+
+Saud, 2026-12-12: "لا تعيد نفس فكره… ولا اشكال نفسها… الالوان نفسها بس الفكره وحركه غير عن ثاني". The reel of 2026-12-12 was made of the same phone, eye and can as the day before, and he saw it at once. So, for every new reel, before writing anything:
+
+1. Read `kit/remotion/USED.md`. It lists, for each earlier reel, the advice it gave, its objects, its motion and its look.
+2. **Idea.** The topic is always about why ads matter to a brand owner and how they affect sales. Its core advice must not be advice an earlier reel already gave, even in other words.
+3. **One visual world for the whole reel.** Choose a single world and tell the whole script inside it, so the scenes form one small story with the same few objects changing from scene to scene. The world, and every object that fills the stage, must not appear in the objects of the last 8 reels in USED.md. Examples only, not a limit: a shop front with a shelf and a door; a scale with two pans; a magnet pulling dots; a megaphone and sound waves; a target and arrows; a road with signposts and a map pin; a key and a lock; a seed growing into a plant; a bridge built plank by plank; puzzle pieces; a street billboard; a funnel; a cash register and coins; a lighthouse and boats; stairs or a lift; a row of dominoes; gears; a compass; a camera on a tripod; an hourglass.
+4. **A product of a new form** when the script needs a product: a box, a bottle, a bag, a cup, a jar, a pouch, a device. Never a women's product, never a perfume, and not a form used in the last 8 reels.
+5. **One main kind of motion** for the reel, different from the last 8: turning around an axis, stacking and building, pouring and filling, a chain reaction, two halves compared, travelling into depth through layers, a blueprint drawn then filled, stretching and snapping back, a pendulum swing, a conveyor belt, one shape morphing into another, folding and unfolding.
+6. **A new look.** Set `look` in `scenes.json` to a combination not used in the last 8 reels:
+   `"look": {"text": "slam|rise|flip|slide", "cut": "zoom|up|side|spin", "wipe": "circle|diagonal|rise", "layout": "visual-top|text-top"}`.
+   `text` is how words arrive, `cut` how scenes change (a scene's own `out` overrides it), `wipe` how dark turns to cream, `layout` whether the visual sits above the text or under it. With `text-top`, keep each scene to three lines.
+7. Draw every object fresh in `src/icons.tsx` for this reel. `src/fx.tsx` holds only timing helpers, placement, gradients and three small effects (`Burst`, `Rings`, `Sparkle`); use each of those effects in one scene at most, because they also become a repeated shape. `src/old_parts.tsx` (phone, can, eye) is there only to render old reels again: do not import it.
+8. People are shown only as dots or pins. No faces, no hands, no women.
+9. After posting, add the reel's block to USED.md (advice, objects, motion, look) and save its three source files under `kit/remotion/reels/<date>/`.
+
+What never changes: the colours (dark #181818, cream #ece6d8, gold), the Tajawal font, the richness of the drawing (filled shapes, gradients, depth, glow, shadow), 20 to 30 seconds, no logo, no counting numbers.
+
 ## Visuals (the motion itself)
 
-Saud rejected thin line icons as too simple (2026-12-11). Every scene now gets a full visual: filled shapes with gradients, depth, glow and shadows, built on a 1080x800 stage above the text. `src/icons.tsx` holds the eight visuals of the reel made on 2026-12-11 (`timer`, `decide`, `lost`, `intro`, `hook`, `detail`, `tail`, `stay`). Write new ones for each script, so each reel acts out ITS sentences; keep the same level of richness.
+Saud rejected thin line icons as too simple (2026-12-11). Every scene now gets a full visual: filled shapes with gradients, depth, glow and shadows, built on a 1080x800 stage above the text. `src/icons.tsx` in the template holds the eight visuals of the reel made on 2026-12-11, as an example of the level of richness only: none of them, and none of their objects, is reused.
 
-Build visuals from the parts in `src/fx.tsx` instead of drawing from nothing:
-- `Phone` (a phone with depth; its children fill the screen), `Can` (a neutral product; tone dark on cream scenes, light on dark scenes), `Eye` (the viewer: `open` 0..1, `look` -1..1; give each one its own `id`).
-- `Burst` (lines shooting out), `Rings` (shockwaves, optional repeat), `Sparkle`, `At` (place anything by its centre with scale and rotation).
-- `p(t, start, duration)` for 0..1 progress, `pop(t, start)` for an overshoot entrance, `lerp`, `rnd(i, salt)` for fixed randomness, and the gradients `url(#goldG)`, `url(#goldBand)`, `url(#areaG)`.
+Helpers in `src/fx.tsx`: `At` (place anything by its centre with scale and rotation), `p(t, start, duration)` for 0..1 progress, `pop(t, start)` for an overshoot entrance, `lerp`, `rnd(i, salt)` for fixed randomness, the gradients `url(#goldG)`, `url(#goldBand)`, `url(#areaG)`, and the effects `Burst`, `Rings`, `Sparkle`. The objects themselves are drawn new for every reel (see "Every reel is different").
 
 Rules for a visual:
 - It receives `t` (seconds), the scene's `start` and `end`, the `theme` and `cue(i, fallbackWordIndex)`. Something must change on every cue word, and something must keep moving for the whole scene (a float, a spin, a pulse, a scroll).
 - Show the meaning with an object and an event: something drains, bursts out, gets swiped away, lands, lights up. One clear subject per scene, large (300 px or more), with a second supporting element at most.
 - Keep everything inside the 1080x800 stage and clear of the text under it; shockwaves may pass over the text only while fading.
 - All motion is computed from `t`. CSS `transition`, CSS `animation` and Tailwind animation classes do not render in Remotion.
-- Colours stay in the brand: dark #181818, cream #ece6d8, gold. No counting numbers of any kind, no logo, no women (the eye has no lashes or make-up), no hands.
+- Colours stay in the brand: dark #181818, cream #ece6d8, gold. No counting numbers of any kind, no logo, no women, no faces, no hands.
 
 The engine (`src/Reel.tsx`) already does the rest: words slam in one by one, `ul` words sit on a highlight block, `gold` words glow, the background moves, cream scenes open as a gold-edged circle, cuts get a light sweep, and the camera punches on `hit` words.
 

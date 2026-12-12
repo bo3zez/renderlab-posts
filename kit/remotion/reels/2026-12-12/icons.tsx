@@ -1,7 +1,8 @@
 import React from 'react';
 import {interpolate, Easing} from 'remotion';
 import type {Theme} from './theme';
-import {clamp, out3, back, io, p, pop, lerp, rnd, GOLD, At, Phone, Can, Eye, Sparkle, Burst, Rings} from './fx';
+import {clamp, out3, back, io, p, pop, lerp, rnd, GOLD, At, Sparkle, Burst, Rings} from './fx';
+import {Phone, Can, Eye} from './old_parts';
 
 // Every visual fills a 1080x800 stage above the text, ACTS OUT its sentence and never stops moving.
 // Props: t = current second, start/end = scene range, cue(i, fallbackWordIndex) = second a cue word is spoken.

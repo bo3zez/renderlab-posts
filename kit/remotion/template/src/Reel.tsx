@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate, Easing, delayRender, continueRender} from 'remotion';
 import {dark, cream, sizes, Theme} from './theme';
-import type {ReelData, Scene, Word} from './types';
+import type {ReelData, Scene, Word, Cut, Look} from './types';
 import {ICONS} from './icons';
 import {Defs, clamp, out3, back, rnd} from './fx';
 
@@ -15,12 +15,22 @@ const ranges = (words: Word[], data: ReelData) =>
   });
 
 // A word slams in: big, tilted and blurred, then settles. `hl` words sit on a highlight block.
-const WordSpan: React.FC<{text: string; at: number; t: number; th: Theme; gold: boolean; dim: boolean; hl: boolean; big: boolean}> = ({text, at, t, th, gold, dim, hl, big}) => {
+const WordSpan: React.FC<{text: string; at: number; t: number; th: Theme; gold: boolean; dim: boolean; hl: boolean; big: boolean; mode: NonNullable<Look['text']>}> = ({text, at, t, th, gold, dim, hl, big, mode}) => {
   const k = interpolate(t, [at - 0.04, at + 0.3], [0, 1], {...clamp, easing: back});
   const o = interpolate(t, [at - 0.04, at + 0.1], [0, 1], clamp);
   const s0 = big ? 1.9 : 1.45;
   const u = interpolate(t, [at - 0.06, at + 0.24], [0, 1], {...clamp, easing: out3});
   const color = hl ? th.bg : gold ? th.gold : dim ? th.dim : th.ink;
+  const e = interpolate(t, [at - 0.04, at + 0.36], [0, 1], {...clamp, easing: out3});
+  // How the word arrives. slam: big and tilted. rise: up from below. flip: swings up on its base. slide: shoots in from the side.
+  const transform =
+    mode === 'rise'
+      ? `translateY(${(1 - e) * 90}px) scaleY(${1 + (1 - e) * 0.5})`
+      : mode === 'flip'
+        ? `perspective(700px) rotateX(${(1 - k) * -86}deg)`
+        : mode === 'slide'
+          ? `translateX(${(1 - e) * 150}px) skewX(${(1 - e) * -16}deg)`
+          : `translateY(${(1 - k) * 46}px) scale(${s0 + (1 - s0) * k}) rotate(${(1 - k) * (big ? -5 : -2)}deg)`;
   return (
     <span
       style={{
@@ -32,7 +42,8 @@ const WordSpan: React.FC<{text: string; at: number; t: number; th: Theme; gold: 
         fontWeight: big ? 800 : 700,
         color,
         opacity: o,
-        transform: `translateY(${(1 - k) * 46}px) scale(${s0 + (1 - s0) * k}) rotate(${(1 - k) * (big ? -5 : -2)}deg)`,
+        transform,
+        transformOrigin: mode === 'flip' ? '50% 100%' : '50% 50%',
         filter: o < 0.99 ? `blur(${(1 - o) * 10}px)` : 'none',
         textShadow: gold && !hl ? `0 0 36px ${th.glow}` : 'none',
       }}
@@ -43,19 +54,28 @@ const WordSpan: React.FC<{text: string; at: number; t: number; th: Theme; gold: 
   );
 };
 
-const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: number; t: number; first: boolean; inMode: 'zoom' | 'up'}> = ({scene, words, start, end, t, first, inMode}) => {
+const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: number; t: number; first: boolean; inMode: Cut; outMode: Cut; textMode: NonNullable<Look['text']>; textTop: boolean}> = ({scene, words, start, end, t, first, inMode, outMode, textMode, textTop}) => {
   if (t < start - 0.02 || t >= end) return null;
   const th: Theme = scene.theme === 'cream' ? cream : dark;
   const a = first ? 1 : interpolate(t, [start, start + 0.45], [0, 1], {...clamp, easing: out3});
   const b = interpolate(t, [end - 0.2, end], [0, 1], {...clamp, easing: Easing.in(Easing.cubic)});
   const k = (t - start) / (end - start);
-  let tr = inMode === 'up' ? `translateY(${(1 - a) * 700}px) ` : `scale(${0.84 + 0.16 * a}) `;
+  // How the scene arrives (the way the one before it left) and how it leaves.
+  let tr = inMode === 'up' ? `translateY(${(1 - a) * 700}px) ` : inMode === 'side' ? `translateX(${(1 - a) * -800}px) ` : inMode === 'spin' ? `rotate(${(1 - a) * -10}deg) scale(${1.25 - 0.25 * a}) ` : `scale(${0.84 + 0.16 * a}) `;
   let op = Math.min(1, a * 3);
   let blur = 0;
-  if ((scene.out ?? 'zoom') === 'up') {
+  if (outMode === 'up') {
     tr += `translateY(${-b * 1100}px)`;
     blur = b * 10;
     op *= 1 - b * 0.6;
+  } else if (outMode === 'side') {
+    tr += `translateX(${b * 1200}px)`;
+    blur = b * 10;
+    op *= 1 - b * 0.6;
+  } else if (outMode === 'spin') {
+    tr += `rotate(${b * 14}deg) scale(${1 - 0.45 * b})`;
+    blur = b * 8;
+    op *= 1 - b;
   } else {
     tr += `scale(${1 + 0.35 * b})`;
     blur = b * 18;
@@ -65,14 +85,14 @@ const SceneView: React.FC<{scene: Scene; words: Word[]; start: number; end: numb
   const cue = (i: number, fallback: number) => words[scene.cue?.[i] ?? fallback]?.s ?? start;
   return (
     <AbsoluteFill style={{opacity: op, transform: tr, transformOrigin: '540px 800px', filter: blur > 0.2 ? `blur(${blur}px)` : 'none'}}>
-      <div style={{position: 'absolute', left: 0, top: 250, width: 1080, height: 800, transform: `scale(${1.06 * (1 + 0.045 * k)})`}}>
+      <div style={{position: 'absolute', left: 0, top: textTop ? 700 : 250, width: 1080, height: 800, transform: `scale(${1.06 * (1 + 0.045 * k)})`}}>
         <Icon t={t} start={start} end={end} theme={th} cue={cue} />
       </div>
-      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 110, top: 1095, width: 820, textAlign: 'center', fontFamily: 'Tajawal, sans-serif'}}>
+      <div dir="rtl" lang="ar" style={{position: 'absolute', left: 110, top: textTop ? 290 : 1095, width: 820, textAlign: 'center', fontFamily: 'Tajawal, sans-serif'}}>
         {scene.lines.map((ln, i) => (
           <span key={i} style={{display: 'block', lineHeight: 1.22, whiteSpace: 'nowrap', fontSize: sizes[ln.size]}}>
             {ln.w.map((wi) => (
-              <WordSpan key={wi} text={words[wi].w} at={words[wi].s} t={t} th={th} big={ln.size === 'xl'} gold={!!ln.gold?.includes(wi)} dim={!!ln.dim?.includes(wi)} hl={!!ln.ul?.includes(wi)} />
+              <WordSpan key={wi} text={words[wi].w} at={words[wi].s} t={t} th={th} mode={textMode} big={ln.size === 'xl'} gold={!!ln.gold?.includes(wi)} dim={!!ln.dim?.includes(wi)} hl={!!ln.ul?.includes(wi)} />
             ))}
           </span>
         ))}
@@ -116,15 +136,21 @@ export const Reel: React.FC<{words: Word[]; data: ReelData}> = ({words, data}) =
   // Cream opens as a gold-edged circle from the centre of the stage and closes the same way.
   const creamIdx = data.scenes.map((s, i) => (s.theme === 'cream' ? i : -1)).filter((i) => i >= 0);
   const eo = Easing.out(Easing.cubic);
-  let R1 = 0;
-  let R2 = 0;
+  let k1 = 0;
+  let k2 = 0;
   if (creamIdx.length) {
     const c0 = r[creamIdx[0]].start;
     const c1 = r[creamIdx[creamIdx.length - 1]].end;
-    R1 = interpolate(t, [c0 - 0.16, c0 + 0.5], [0, IRIS.max], {...clamp, easing: eo});
-    R2 = interpolate(t, [c1 - 0.16, c1 + 0.5], [0, IRIS.max], {...clamp, easing: eo});
+    k1 = interpolate(t, [c0 - 0.16, c0 + 0.5], [0, 1], {...clamp, easing: eo});
+    k2 = interpolate(t, [c1 - 0.16, c1 + 0.5], [0, 1], {...clamp, easing: eo});
   }
-  const clip = (R: number) => `circle(${R}px at ${IRIS.x}px ${IRIS.y}px)`;
+  const look = data.look ?? {};
+  const wipe = look.wipe ?? 'circle';
+  const cutOf = (sc: Scene): Cut => sc.out ?? look.cut ?? 'zoom';
+  const R1 = wipe === 'circle' ? k1 * IRIS.max : 0;
+  const R2 = wipe === 'circle' ? k2 * IRIS.max : 0;
+  // The colour change between dark and cream: a circle from the stage, a diagonal sweep, or a rise from the bottom.
+  const clip = (k: number) => (wipe === 'diagonal' ? `polygon(0px 0px, ${k * 2000}px 0px, ${k * 2000 - 800}px 1920px, 0px 1920px)` : wipe === 'rise' ? `inset(${(1 - k) * 100}% 0 0 0)` : `circle(${k * IRIS.max}px at ${IRIS.x}px ${IRIS.y}px)`);
 
   // Camera punches on the words listed in each scene's `hit`.
   let sx = 0;
@@ -147,21 +173,21 @@ export const Reel: React.FC<{words: Word[]; data: ReelData}> = ({words, data}) =
     <AbsoluteFill style={{background: dark.bg, overflow: 'hidden'}}>
       <Defs />
       <Decor t={t} th={dark} />
-      {R1 > 0 ? (
-        <AbsoluteFill style={{clipPath: clip(R1), background: cream.bg}}>
+      {k1 > 0 ? (
+        <AbsoluteFill style={{clipPath: clip(k1), background: cream.bg}}>
           <Decor t={t} th={cream} />
         </AbsoluteFill>
       ) : null}
       <IrisRing R={R1} />
-      {R2 > 0 ? (
-        <AbsoluteFill style={{clipPath: clip(R2), background: dark.bg}}>
+      {k2 > 0 ? (
+        <AbsoluteFill style={{clipPath: clip(k2), background: dark.bg}}>
           <Decor t={t} th={dark} />
         </AbsoluteFill>
       ) : null}
       <IrisRing R={R2} />
       <AbsoluteFill style={{opacity: endFade, transform: `translate(${sx}px,${sy}px) scale(${punch})`}}>
         {data.scenes.map((sc, i) => (
-          <SceneView key={i} scene={sc} words={words} start={r[i].start} end={r[i].end} t={t} first={i === 0} inMode={i > 0 ? data.scenes[i - 1].out ?? 'zoom' : 'zoom'} />
+          <SceneView key={i} scene={sc} words={words} start={r[i].start} end={r[i].end} t={t} first={i === 0} inMode={i > 0 ? cutOf(data.scenes[i - 1]) : 'zoom'} outMode={cutOf(sc)} textMode={look.text ?? 'slam'} textTop={look.layout === 'text-top'} />
         ))}
       </AbsoluteFill>
       {r.slice(1).map((x, i) => {
