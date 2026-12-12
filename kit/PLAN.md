@@ -1,4 +1,5 @@
 # NOTE: from 2026-12-13 to 2026-12-26 the 14-day plan in plan14/PLAN.md replaces the table below.
+# In that period there is no Friday post and no carousel: a task that runs on a Friday (or on any day other than Sunday, Tuesday, Thursday, Saturday) between those dates posts nothing, reports that in one line, and stops. Saud confirmed on 2026-12-12: follow that schedule.
 
 # Weekly posting plan (set by Saud, 2026-12-11)
 

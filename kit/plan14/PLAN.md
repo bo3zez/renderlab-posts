@@ -33,6 +33,8 @@ A file `kit/plan14/<date>.md` holds the package of a reel once it is written. If
 
 ## Rules of this plan
 
+- Saud, 2026-12-12 (comes before the CTA column of the table): no video asks for a follow, in the voice, on screen or in the caption. Drop the «تابعني» part of any CTA above and keep the rest of it; where the CTA was only a follow ask (reel 5), the reel ends on its summary with no ask. He also removed the line «اكتب إعلان… رأيي بإعلانك», so reel 1 has no ask at all.
+- Reel 1 (Sunday 2026-12-13): at Saud's request the logo idea was replaced by a new one, «سكّر الصوت… وشوف إعلانك». Its package is 2026-12-13.md. The other seven reels keep their hooks and ideas.
 - During these two weeks the plan's CTAs and hashtags are allowed in captions and in the reel's last scene, even though ../STYLE.md otherwise bans lines that ask people to message. Outside the plan's reels the ban stands.
 - The reel is still made with Remotion under the no-repeat rules in ../remotion/README.md ("Every reel is different") and ../remotion/USED.md: new visual world, new objects, new motion, same colours, no logo of Render Lab, no women, no perfume.
 - Reels 2, 5 and 8 speak about real work. Use only real material that Saud put in `kit/plan14/assets/<date>/`. If there is none, make the reel in motion graphics that explains the same idea with a drawn product, and never present a drawing as a finished client ad or as a real before/after.
