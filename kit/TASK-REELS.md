@@ -1,6 +1,6 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Four scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, FIX, PUBLISH. The task's own prompt says which stage it is. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-13 (independent review before publishing).
+Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-13 (independent review before publishing).
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
@@ -12,7 +12,7 @@ From 2026-12-13 to 2026-12-26 Saud's own 14-day plan is in force: one reel on Su
 |---|---|---|
 | MAKE | 14:36 | makes the reel, sets `STATUS: REVIEW` |
 | REVIEW | 16:36 | a run that did not make it checks it: `STATUS: APPROVED` or `STATUS: FIX` |
-| FIX | 17:36 | only if the status is FIX: applies the listed fixes, sets `STATUS: REVIEW` again |
+| FIX | 17:36, not scheduled yet | only if the status is FIX: applies the listed fixes, sets `STATUS: REVIEW` again |
 | PUBLISH | 18:36 | publishes what is approved; reviews a fixed reel a second time first |
 
 ## Start (every stage)
