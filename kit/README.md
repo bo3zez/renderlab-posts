@@ -11,3 +11,7 @@ The builder refuses text that overflows the frame and any contact call-to-action
 Post images are never stored on this branch.
 
 Before writing any new text, read `STYLE.md` and follow it: all copy is in Saud's own Kuwaiti dialect.
+
+## Scheduled reel tasks
+
+The four scheduled reel tasks (make, review, fix, publish) follow `TASK-REELS.md`. The independent reviewer's checklist is `REVIEW.md`. Change those two files to change what the tasks do.

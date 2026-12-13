@@ -47,4 +47,5 @@ A file `kit/plan14/<date>.md` holds the package of a reel once it is written. If
 A package file may carry a line starting with `STATUS:` near its top. It is Saud's instruction for that date and comes before everything else:
 - `STATUS: HOLD` means Saud asked to see this reel first. Make nothing and publish nothing for that date. Report in one line that the reel is waiting for his approval.
 - `STATUS: READY` means the finished video is already made and approved. Do not make another one. Publish exactly the `video_url` written under it, with the cover whose raw GitHub URL is written under it as `cover_url`, and the package's caption and hashtags. Then do the records as usual (POSTED.md, USED.md, the schedule sheet) and remove the cover from its branch.
+- From 2026-12-13 the scheduled tasks also write `STATUS: REVIEW`, `APPROVED`, `FIX` and `REJECTED` while a reel passes through the independent review Saud asked for. What each one means, and which stage may act on it, is in kit/TASK-REELS.md; the reviewer's checklist is kit/REVIEW.md. HOLD and READY stay Saud's own.
 - No status line: make the reel from the package and publish it.
