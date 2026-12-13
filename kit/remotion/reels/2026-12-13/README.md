@@ -1,10 +1,9 @@
-# Reel "سكّر الصوت… وشوف إعلانك" (the mute test)
+# Reel "سكّر الصوت… وشوف إعلانك" (the mute test), look v2
 
-Made 2026-12-12 on the eight blocks of reel-8-blocks, for the Sunday 2026-12-13 slot. Package: kit/plan14/2026-12-13.md (STATUS: READY).
+The first reel in the look Saud adopted on 2026-12-13. Package: kit/plan14/2026-12-13.md (STATUS: READY).
 
-- Final video with voiceover (30.8 s): https://d2ol7oe51mr4n9.cloudfront.net/user_31Ja0ImNlL0Nx25gbLooA3ph2Js/57c9a0b7-bcfe-424e-9e39-ed72ab720598.mp4
-- Cover: https://raw.githubusercontent.com/bo3zez/renderlab-posts/adcf9b03fb7cb5d19f4dfa6461438349010d482f/tmp/cover-mute-test.jpg
-- Engine: kit/remotion/template plus the three files here.
-- Look: text slide, cut up, wipe circle, layout text-top, mark block.
-- Nine full-frame scenes, each with its own shape: muted speaker, volume sliders, clipboard, viewfinder with a honey jar, stairs with a ball, lines of type, padlock and key, signpost, three bulbs.
-- No closing ask: Saud removed first the comment line, then the follow line. The voice is the first take cut after «إعلانك واضح» (29.25 s).
+- Final video with voiceover (30.8 s): https://d2ol7oe51mr4n9.cloudfront.net/user_31Ja0ImNlL0Nx25gbLooA3ph2Js/53a6c410-8196-483f-b006-ba5f10193ad9.mp4
+- Cover: https://raw.githubusercontent.com/bo3zez/renderlab-posts/3f4223b6c5cc18056f472c859112e99601c2b253/tmp/cover-2026-12-13.jpg
+- Engine: kit/remotion/template (Reel.tsx, ui.tsx, types.ts, index.tsx) plus the three files here.
+- Nine visuals, each a different interface or diagram: player card with sound bars, field of people as dots, list of three hidden questions, ad frame with a strip of shots, row of three steps, small blocks gathering into two bars, ring around step 03, loose buttons becoming one, result card.
+- The earlier version of this reel (pictorial shapes on gold and cream screens) is in the git history before 2026-12-13 08:50 Kuwait time; it was never published.

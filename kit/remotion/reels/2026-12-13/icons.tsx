@@ -1,328 +1,309 @@
 import React from 'react';
-import {interpolate, Easing} from 'remotion';
-import type {Theme} from './theme';
-import {clamp, out3, back, io, p, pop, lerp, rnd} from './fx';
+import {Easing, random} from 'remotion';
+import type {VisProps} from './types';
+import {GOLD, GOLD2, GOLDHI, WHITE, MUTED, INK, card, mono, ar, p, io, back, ease, Chip, Jar} from './ui';
 
-// Reel "سكّر الصوت… وشوف إعلانك" (the mute test), written on the eight blocks of reel-8-blocks.
-// Nine full-frame scenes, each with its own background and its own main shape, none used in an earlier reel:
-// a muted speaker, volume sliders, a clipboard, a viewfinder with a jar, stairs, lines of type, a padlock,
-// a signpost, and three bulbs. The reel ends on its summary: no line asks for a follow, a comment or a message.
-export type IconProps = {t: number; start: number; end: number; theme: Theme; cue: (i: number, fallback: number) => number};
-const full: React.CSSProperties = {position: 'absolute', inset: 0, width: '100%', height: '100%'};
-const INK = '#181818';
-const CREAM = '#ece6d8';
-const GOLD = '#c9b47c';
-const GREY = '#6f6a61';
-const Frame: React.FC<{bg: 'gold' | 'dark' | 'cream'; children?: React.ReactNode}> = ({bg, children}) => (
-  <svg viewBox="0 0 1080 1920" style={full}>
-    <defs>
-      <linearGradient id="bgGold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#f3e3b4" />
-        <stop offset="0.55" stopColor="#c9b47c" />
-        <stop offset="1" stopColor="#a8935a" />
-      </linearGradient>
-      <radialGradient id="bgDark" cx="0.5" cy="0.6" r="0.75">
-        <stop offset="0" stopColor="#2b2822" />
-        <stop offset="1" stopColor="#141414" />
-      </radialGradient>
-      <radialGradient id="bgCream" cx="0.5" cy="0.6" r="0.8">
-        <stop offset="0" stopColor="#fffaf0" />
-        <stop offset="1" stopColor="#ddd4bd" />
-      </radialGradient>
-      <linearGradient id="honey" x1="0" x2="1">
-        <stop offset="0" stopColor="#8a7742" />
-        <stop offset="0.3" stopColor="#f3e3b4" />
-        <stop offset="0.6" stopColor="#c9b47c" />
-        <stop offset="1" stopColor="#7d6b3c" />
-      </linearGradient>
-      <radialGradient id="bulbOn" cx="0.4" cy="0.35" r="0.7">
-        <stop offset="0" stopColor="#fff7dd" />
-        <stop offset="1" stopColor="#c9b47c" />
-      </radialGradient>
-    </defs>
-    <rect width={1080} height={1920} fill={bg === 'gold' ? 'url(#bgGold)' : bg === 'dark' ? 'url(#bgDark)' : 'url(#bgCream)'} />
-    {children}
-  </svg>
-);
+// Reel "سكّر الصوت… وشوف إعلانك" in look v2. Every visual is an interface or a diagram, each scene a different one:
+// a player card, a field of people as dots, a list of three hidden questions, an ad frame with a timeline,
+// a three-step line, tiny blocks that gather into two bars, a ring around the last step, loose buttons that become one,
+// and a result card.
+const TONES = ['#f3e3b4', '#e3c37c', '#b9995a', '#8a7442', '#6a5a38'];
 
-// 1. HOOK. A giant speaker blasting from the first frame; a bar slams across it at once and on cue[0] its sound waves fall off.
-const Mute: React.FC<IconProps> = ({t, cue}) => {
-  const off = cue(0, 1);
-  const bar = interpolate(t, [0.03, 0.2], [0, 1], {...clamp, easing: out3});
-  const d = Math.max(0, t - off);
-  const cx = 420;
-  const cy = 1240;
-  const shake = t < 0.5 ? 14 * Math.sin(t * 60) * (1 - t * 2) : 0;
-  const see = cue(1, 3);
-  const thump = t > see ? 0.09 * Math.exp(-(t - see) * 6) * Math.cos((t - see) * 18) : 0;
+// 1. A player card: the sound bars are alive from the first frame, the switch goes off on cue 0, the bars fall flat, the ad keeps playing.
+const Player: React.FC<VisProps> = ({t, cue}) => {
+  const c = cue(0);
+  const off = p(t, c, 0.3, io);
+  const N = 30;
   return (
-    <Frame bg="gold">
-      {Array.from({length: 14}, (_, i) => {
-        const a = (i / 14) * Math.PI * 2;
-        return <polygon key={i} points={`${cx},${cy} ${cx + Math.cos(a) * 2600},${cy + Math.sin(a) * 2600} ${cx + Math.cos(a + 0.11) * 2600},${cy + Math.sin(a + 0.11) * 2600}`} fill="#fff" opacity={0.1} transform={`rotate(${t * 14} ${cx} ${cy})`} />;
-      })}
-      <g transform={`translate(${cx + shake} ${cy}) scale(${1 + thump})`}>
-        {[0, 1, 2].map((i) => {
-          const r = 190 + i * 115;
-          const beat = d === 0 ? 1 + 0.07 * Math.sin(t * 34 - i * 0.9) : 1;
-          const x1 = 90 + Math.cos(-0.72) * r;
-          const y1 = Math.sin(-0.72) * r;
-          const y2 = Math.sin(0.72) * r;
-          return (
-            <g key={i} transform={`translate(${d * (260 + i * 150)} ${1700 * d * d}) rotate(${d * (120 + i * 70)} ${90 + r} 0) scale(${beat})`} opacity={Math.max(0, 1 - d * 1.3)}>
-              <path d={`M${x1} ${y1} A${r} ${r} 0 0 1 ${x1} ${y2}`} fill="none" stroke={INK} strokeWidth={50} strokeLinecap="round" />
-            </g>
-          );
+    <div style={{...card, left: 130 + (t > c && t < c + 0.45 ? 14 * Math.sin((t - c) * 60) * (1 - (t - c) / 0.45) : 0), top: 700, width: 820, height: 460, borderColor: `rgba(227,195,124,${0.4 * (1 - off) + 0.1})`}}>
+      {t > c && t < c + 0.7 ? <div style={{position: 'absolute', right: 80 - 300 * p(t, c, 0.7), top: 48 - 300 * p(t, c, 0.7), width: 600 * p(t, c, 0.7), height: 600 * p(t, c, 0.7), borderRadius: 600, border: `3px solid ${GOLD}`, opacity: 1 - p(t, c, 0.7)}} /> : null}
+      <div style={{position: 'absolute', left: 38, top: 34, ...mono(21)}}>AD · PLAYING</div>
+      <div style={{position: 'absolute', right: 34, top: 24, display: 'flex', alignItems: 'center', gap: 16, ...ar(32, 700, off > 0.5 ? MUTED : WHITE)}}>
+        <span>{off > 0.5 ? 'صامت' : 'الصوت'}</span>
+        <div style={{width: 92, height: 48, borderRadius: 24, background: `rgba(227,195,124,${0.9 * (1 - off) + 0.12})`, position: 'relative', boxShadow: off < 0.5 ? '0 0 26px rgba(227,195,124,0.5)' : 'none'}}>
+          <div style={{position: 'absolute', top: 6, left: 6 + 44 * (1 - off), width: 36, height: 36, borderRadius: 18, background: off > 0.5 ? '#6d685d' : INK}} />
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 44, right: 44, top: 124, height: 220, display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
+        {Array.from({length: N}, (_, i) => {
+          const live = 30 + 180 * Math.abs(Math.sin(t * (4 + (i % 5)) + i * 0.9)) * (0.45 + 0.55 * Math.abs(Math.sin(i * 0.5 + t)));
+          const k = p(t, c + 0.05 + i * 0.012, 0.32);
+          const h = live * (1 - k) + 6 * k;
+          return <div key={i} style={{width: 13, height: h, borderRadius: 7, background: k > 0.9 ? 'rgba(255,255,255,0.22)' : `linear-gradient(180deg, ${GOLDHI}, ${GOLD2})`, boxShadow: k > 0.9 ? 'none' : '0 0 18px rgba(227,195,124,0.4)'}} />;
         })}
-        <rect x={-300} y={-110} width={170} height={220} rx={26} fill={INK} />
-        <path d="M-150 -110 L70 -290 Q100 -310 100 -270 L100 270 Q100 310 70 290 L-150 110 Z" fill={INK} />
-      </g>
-      <g transform={`translate(${cx + 120} ${cy}) rotate(-38)`}>
-        <rect x={-560 * bar} y={-54} width={1120 * bar} height={108} rx={20} fill={CREAM} stroke={INK} strokeWidth={12} />
-      </g>
-    </Frame>
+      </div>
+      <div style={{position: 'absolute', left: 44, right: 44, bottom: 48, height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.1)'}}>
+        <div style={{width: `${12 + t * 12}%`, height: 6, borderRadius: 3, background: GOLD}} />
+        <div style={{position: 'absolute', left: `${12 + t * 12}%`, top: -8, width: 22, height: 22, marginLeft: -11, borderRadius: 11, background: WHITE}} />
+      </div>
+    </div>
   );
 };
 
-// 2. Lots of people scroll with the sound off: a stack of volume sliders, lively at first, all drop to zero by cue[0].
-const Sliders: React.FC<IconProps> = ({t, start, cue}) => {
-  const off = cue(0, 8);
+// 2. People as dots, drifting upward like a feed. A wave crosses them and most go quiet; a few stay lit.
+const Crowd: React.FC<VisProps> = ({t, start, cue}) => {
+  const COLS = 11;
+  const ROWS = 8;
+  const gap = 70;
+  const c = cue(0);
+  const drift = ((t - start) * 46) % gap;
   return (
-    <Frame bg="dark">
-      {[0, 1, 2, 3, 4].map((i) => {
-        const y = 800 + i * 150;
-        const inn = pop(t, start + i * 0.07, 0.4);
-        const live = 0.45 + 0.4 * Math.abs(Math.sin(t * (5 + i) + i * 1.7));
-        const k = interpolate(t, [off - 0.9 + i * 0.16, off - 0.45 + i * 0.16], [0, 1], {...clamp, easing: out3});
-        const v = lerp(live, 0, k);
-        const x0 = 190;
-        const w = 740;
+    <>
+      <div style={{position: 'absolute', left: 150, top: 700, width: 780, height: 470, overflow: 'hidden', WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%)', maskImage: 'linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%)'}}>
+        {Array.from({length: ROWS * COLS}, (_, i) => {
+          const r = Math.floor(i / COLS);
+          const col = i % COLS;
+          const x = 40 + col * gap;
+          const y = r * gap - drift + 10;
+          const stays = random(`stay${col}-${(r + Math.floor(((t - start) * 46) / gap)) % 50}`) < 0.12;
+          const k = stays ? 0 : p(t, c - 1.0 + (COLS - col) * 0.07, 0.3);
+          const pulse = 1 + 0.25 * Math.sin(t * 6 + i);
+          return (
+            <div key={i} style={{position: 'absolute', left: x - 30, top: y, width: 60, height: 60}}>
+              <div style={{position: 'absolute', left: 30 - 22 * pulse, top: 30 - 22 * pulse, width: 44 * pulse, height: 44 * pulse, borderRadius: 40, border: `2px solid rgba(227,195,124,${0.45 * (1 - k)})`}} />
+              <div style={{position: 'absolute', left: 16, top: 16, width: 28, height: 28, borderRadius: 14, background: k > 0.5 ? '#3a362f' : `radial-gradient(circle at 35% 30%, ${GOLDHI}, ${GOLD2})`, boxShadow: k > 0.5 ? 'none' : '0 0 20px rgba(227,195,124,0.55)'}} />
+              <div style={{position: 'absolute', left: 10, top: 28, width: 40, height: 4, borderRadius: 2, background: '#7a7468', transform: 'rotate(-40deg)', opacity: k}} />
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1200, textAlign: 'center', ...mono(19), opacity: p(t, c, 0.4)}}>
+        <span style={{color: GOLD}}>●</span> SOUND ON &nbsp;&nbsp; <span style={{color: '#5a554b'}}>●</span> MUTED
+      </div>
+    </>
+  );
+};
+
+// 3. A list card with three questions still hidden; a gold frame runs over the rows on cue 0, a chip lands on cue 1.
+const Hidden: React.FC<VisProps> = ({t, start, cue}) => {
+  const c = cue(0);
+  const pos = p(t, c + 0.25, 0.3, io) + p(t, c + 0.7, 0.3, io);
+  const rowH = 108;
+  return (
+    <div style={{...card, left: 150, top: 700, width: 780, height: 460}}>
+      <div style={{position: 'absolute', left: 38, top: 36, ...mono(20)}}>TEST</div>
+      <div style={{position: 'absolute', right: 38, top: 24, ...ar(32, 500, MUTED)}}>الأسئلة</div>
+      <div style={{position: 'absolute', left: 22, right: 22, top: 100, height: 1.5, background: 'rgba(255,255,255,0.08)'}} />
+      {[0, 1, 2].map((i) => {
+        const act = 1 - Math.min(1, Math.abs(pos - i));
+        const sh = ((t * 0.9 + i * 0.3) % 1) * 140 - 20;
         return (
-          <g key={i} opacity={Math.min(1, inn)} transform={`translate(${(1 - Math.min(1, inn)) * 300} 0)`}>
-            <rect x={x0} y={y - 14} width={w} height={28} rx={14} fill="#3a3731" />
-            <rect x={x0} y={y - 14} width={w * v} height={28} rx={14} fill={GOLD} />
-            <circle cx={x0 + w * v} cy={y} r={40} fill={k > 0.98 ? GREY : CREAM} stroke="#0e0e0e" strokeWidth={8} />
-            <path d={`M${x0 - 78} ${y - 20} L${x0 - 38} ${y + 20} M${x0 - 38} ${y - 20} L${x0 - 78} ${y + 20}`} stroke={GOLD} strokeWidth={12} strokeLinecap="round" opacity={k} />
-          </g>
+          <div key={i} style={{position: 'absolute', left: 44, right: 44, top: 118 + i * rowH, height: rowH, opacity: (0.5 + 0.5 * act) * p(t, start + 0.2 + i * 0.12, 0.3)}}>
+            <div style={{position: 'absolute', right: 0, top: 30, ...mono(34, act > 0.5 ? GOLD : MUTED)}}>0{i + 1}</div>
+            <div style={{position: 'absolute', right: 110, top: 26, width: 380 - i * 60, height: 22, borderRadius: 11, background: `linear-gradient(90deg, rgba(255,255,255,0.1) ${sh - 20}%, rgba(255,255,255,0.3) ${sh}%, rgba(255,255,255,0.1) ${sh + 20}%)`}} />
+            <div style={{position: 'absolute', right: 110, top: 62, width: 200 + i * 40, height: 16, borderRadius: 8, background: 'rgba(255,255,255,0.08)'}} />
+            <div style={{position: 'absolute', left: 0, top: 32, ...ar(40, 800, act > 0.5 ? GOLD : '#5a554b')}}>؟</div>
+          </div>
         );
       })}
-    </Frame>
+      <div style={{position: 'absolute', left: 20, right: 20, top: 124 + pos * rowH, height: rowH - 12, borderRadius: 20, border: `2.5px solid ${GOLD}`, boxShadow: '0 0 34px rgba(227,195,124,0.35), inset 0 0 26px rgba(227,195,124,0.08)', opacity: p(t, c - 0.1, 0.3)}} />
+      <Chip k={p(t, cue(1), 0.3, back)} style={{left: 300, top: 424}}>ياخذ لحظة</Chip>
+    </div>
   );
 };
 
-// 3. A test of three questions: a clipboard drops in and its three empty boxes pop on cue[0]; a light sweeps it on cue[1].
-const Test: React.FC<IconProps> = ({t, start, cue}) => {
-  const three = cue(0, 12);
-  const quick = cue(1, 16);
-  const drop = interpolate(t, [start, start + 0.5], [0, 1], {...clamp, easing: back});
-  const sw = p(t, quick, 0.5);
+// A strip of small shots under an ad frame; one of them is framed.
+const Strip: React.FC<{t: number; at: number; pick: number; label: string; show: number}> = ({t, at, pick, label, show}) => (
+  <div style={{position: 'absolute', left: 290, top: 1150, width: 500, height: 100, opacity: show}}>
+    {[0, 1, 2, 3, 4].map((i) => {
+      const on = i === pick ? p(t, at, 0.3) : 0;
+      return <div key={i} style={{position: 'absolute', right: i * 100 + 10, top: 6, width: 78, height: 78, borderRadius: 14, background: `rgba(255,255,255,${0.05 + 0.12 * on})`, border: `2px solid ${on > 0 ? GOLD : 'rgba(255,255,255,0.12)'}`, boxShadow: on > 0 ? `0 0 26px rgba(227,195,124,${0.5 * on})` : 'none'}} />;
+    })}
+    <Chip k={p(t, at + 0.1, 0.3, back)} style={{right: pick * 100 - 22, top: 96}}>{label}</Chip>
+  </div>
+);
+
+// 4. The ad frame, muted. A blurred shape sits in it while the question is asked (cue 0); on cue 1 it snaps sharp: the product.
+// On cue 2 the strip under it frames the first shot.
+const Frame1: React.FC<VisProps> = ({t, start, cue}) => {
+  const ask = cue(0);
+  const k = p(t, cue(1), 0.35);
+  const hunt = (1 - k) * (0.06 * Math.sin((t - start) * 7) + (t > ask && t < ask + 0.5 ? 0.05 * Math.sin((t - ask) * 46) : 0));
+  const half = 150 * (1.15 + hunt - 0.12 * k);
+  const cx = 540;
+  const cy = 905;
   return (
-    <Frame bg="cream">
-      <g transform={`translate(540 ${lerp(-700, 1170, drop)}) rotate(${-4 + 2 * Math.sin(t * 2)})`}>
-        <rect x={-300} y={-400} width={600} height={800} rx={40} fill={INK} />
-        <rect x={-256} y={-350} width={512} height={706} rx={18} fill="#fffaf0" />
-        <rect x={-130} y={-450} width={260} height={110} rx={26} fill="url(#goldG)" stroke={INK} strokeWidth={10} />
-        {[0, 1, 2].map((i) => {
-          const k = pop(t, three - 0.25 + i * 0.22, 0.4);
+    <>
+      <div style={{...card, left: 350, top: 690, width: 380, height: 440, borderColor: `rgba(227,195,124,${0.1 + 0.5 * k})`, boxShadow: `0 40px 90px rgba(0,0,0,0.55), 0 0 ${60 * k}px rgba(227,195,124,${0.3 * k})`}}>
+        <div style={{position: 'absolute', left: 24, top: 22, ...mono(17)}}>MUTED</div>
+        <div style={{position: 'absolute', right: 22, top: 18, width: 34, height: 34, borderRadius: 17, background: k > 0.5 ? GOLD : 'rgba(255,255,255,0.12)', ...ar(24, 800, k > 0.5 ? INK : WHITE), textAlign: 'center', lineHeight: '34px'}}>{k > 0.5 ? '✓' : '؟'}</div>
+      </div>
+      <div style={{position: 'absolute', left: cx - 95, top: cy - 105, filter: `blur(${(1 - k) * 26}px)`, opacity: 0.55 + 0.45 * k, transform: `scale(${0.92 + 0.14 * k + 0.02 * Math.sin(t * 2.4)})`}}>
+        <Jar w={190} />
+      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], i) => (
+          <path key={i} d={`M${cx + sx * half} ${cy + sy * (half - 46)} V${cy + sy * half} H${cx + sx * (half - 46)}`} fill="none" stroke={k > 0.5 ? GOLD : 'rgba(255,255,255,0.7)'} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </svg>
+      <Strip t={t} at={cue(2)} pick={0} label="أول لقطة" show={p(t, start + 0.5, 0.4)} />
+    </>
+  );
+};
+
+// 5. A line of three steps, read from the right: the first is done, light travels toward the second, the third waits.
+const Steps: React.FC<VisProps> = ({t, start}) => {
+  const xs = [820, 540, 260];
+  const y = 930;
+  const go = p(t, start + 0.5, 1.2, io);
+  return (
+    <>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <line x1={xs[0]} y1={y} x2={xs[2]} y2={y} stroke="rgba(255,255,255,0.14)" strokeWidth={4} strokeDasharray="4 14" strokeLinecap="round" />
+        <line x1={xs[0]} y1={y} x2={xs[0] - (xs[0] - xs[1]) * go} y2={y} stroke={GOLD} strokeWidth={5} strokeLinecap="round" />
+        <circle cx={xs[0] - (xs[0] - xs[1]) * go} cy={y} r={10} fill={GOLDHI} opacity={go < 1 ? 1 : 0} />
+        {xs.map((x, i) => {
+          const done = i === 0 ? p(t, start + 0.15, 0.3, back) : 0;
+          const next = i === 1 ? go : 0;
+          const ring = i === 1 ? (t * 0.8) % 1 : 0;
           return (
-            <g key={i} transform={`translate(0 ${-190 + i * 190})`}>
-              <rect x={90} y={-55} width={110} height={110} rx={20} fill="none" stroke={INK} strokeWidth={12} transform={`translate(145 0) scale(${k}) translate(-145 0)`} />
-              <rect x={-200} y={-34} width={250 * Math.min(1, k)} height={26} rx={13} fill={INK} opacity={0.85} />
-              <rect x={-200} y={14} width={160 * Math.min(1, k)} height={22} rx={11} fill={GREY} opacity={0.6} />
+            <g key={i}>
+              {i === 1 && go > 0.9 ? <circle cx={x} cy={y} r={70 + 60 * ring} fill="none" stroke={GOLD} strokeWidth={3} opacity={(1 - ring) * 0.7} /> : null}
+              <circle cx={x} cy={y} r={66} fill={i === 0 ? `rgba(227,195,124,${done})` : '#16140f'} stroke={i === 0 || next > 0.9 ? GOLD : 'rgba(255,255,255,0.2)'} strokeWidth={3.5} />
+              {i === 0 ? <path d={`M${x - 24} ${y} L${x - 6} ${y + 18} L${x + 26} ${y - 18}`} fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" opacity={done} /> : null}
             </g>
           );
         })}
-        {sw > 0 && sw < 1 ? <rect x={-256 + 512 * sw - 60} y={-350} width={120} height={706} fill="#c9b47c" opacity={0.35} /> : null}
-      </g>
-    </Frame>
-  );
-};
-
-// A honey jar: the product of this reel.
-const Jar: React.FC<{s: number}> = ({s}) => (
-  <g transform={`scale(${s})`}>
-    <rect x={-150} y={-120} width={300} height={330} rx={70} fill="url(#honey)" stroke="#0e0e0e" strokeWidth={8} />
-    <rect x={-128} y={-196} width={256} height={84} rx={18} fill={INK} stroke="#0e0e0e" strokeWidth={8} />
-    <rect x={-128} y={-176} width={256} height={12} fill="#444" />
-    <ellipse cx={0} cy={50} rx={98} ry={76} fill="#fffaf0" stroke="#0e0e0e" strokeWidth={7} />
-    <path d="M0 6 L34 26 V66 L0 86 L-34 66 V26 Z" fill="none" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-    <rect x={-118} y={-96} width={26} height={270} rx={13} fill="#fff" opacity={0.4} />
-  </g>
-);
-
-// 4. What is the product? Viewfinder corners hunt around a blurred shape; on cue[1] it snaps sharp and the corners lock.
-const Focus: React.FC<IconProps> = ({t, start, cue}) => {
-  const ask = cue(0, 22);
-  const show = cue(1, 25);
-  const k = interpolate(t, [show - 0.1, show + 0.25], [0, 1], {...clamp, easing: out3});
-  const blur = lerp(34, 0, k);
-  const hunt = (1 - k) * (0.08 * Math.sin((t - start) * 7) + (t > ask && t < ask + 0.4 ? 0.05 * Math.sin((t - ask) * 50) : 0));
-  const half = 330 * (1.12 + hunt - 0.14 * k);
-  const c = k > 0.5 ? '#d9c58c' : CREAM;
-  const cy = 1280;
-  return (
-    <Frame bg="dark">
-      <defs>
-        <filter id="jarBlur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation={blur} />
-        </filter>
-      </defs>
-      <circle cx={540} cy={cy} r={300 + 60 * k} fill={GOLD} opacity={0.12 + 0.12 * k} />
-      <g transform={`translate(540 ${cy + 10 * Math.sin(t * 2.2)})`} filter={blur > 0.3 ? 'url(#jarBlur)' : undefined}>
-        <Jar s={1.25 + 0.1 * k} />
-      </g>
-      {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], i) => (
-        <path key={i} d={`M${540 + sx * half} ${cy + sy * (half - 110)} V${cy + sy * half} H${540 + sx * (half - 110)}`} fill="none" stroke={c} strokeWidth={20} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {xs.map((x, i) => (
+        <React.Fragment key={i}>
+          {i > 0 ? <div style={{position: 'absolute', left: x - 60, width: 120, top: y - 30, textAlign: 'center', ...ar(50, 800, i === 1 && go > 0.9 ? GOLD : '#5a554b')}}>؟</div> : null}
+          <div style={{position: 'absolute', left: x - 60, width: 120, top: y + 96, textAlign: 'center', ...mono(22, i === 0 || (i === 1 && go > 0.9) ? GOLD : MUTED)}}>0{i + 1}</div>
+        </React.Fragment>
       ))}
-      {k > 0 && k < 1 ? <rect x={540 - half} y={cy - half} width={half * 2} height={half * 2} rx={30} fill="none" stroke="#d9c58c" strokeWidth={10 * (1 - k)} opacity={1 - k} transform={`translate(540 ${cy}) scale(${1 + 0.3 * k}) translate(-540 ${-cy})`} /> : null}
-    </Frame>
+      <Chip k={p(t, start + 0.4, 0.3, back)} style={{left: xs[0] - 62, top: y - 150}}>الأسهل</Chip>
+    </>
   );
 };
 
-// 5. That was the easiest one: a ball lands on the lowest of three steps, and the taller ones loom.
-const Stairs: React.FC<IconProps> = ({t, start}) => {
-  const base = 1540;
-  const steps = [
-    {x: 640, w: 300, h: 190},
-    {x: 380, w: 260, h: 400},
-    {x: 120, w: 260, h: 640},
-  ];
-  const d = t - start;
-  const fall = interpolate(d, [0.05, 0.4], [0, 1], {...clamp, easing: Easing.in(Easing.quad)});
-  const bounce = d > 0.4 ? Math.abs(Math.sin((d - 0.4) * 6)) * 110 * Math.max(0.25, 1 - (d - 0.4) * 0.8) : 0;
-  const by = lerp(760, base - 190 - 70, fall) - bounce;
-  const bx = lerp(1180, 790, interpolate(d, [0.05, 0.4], [0, 1], {...clamp, easing: out3}));
+// 6. A paragraph of tiny blocks; on cue 0 they start to gather into two big bars, and on cue 1 a light runs over them.
+const Blocks: React.FC<VisProps> = ({t, start, cue}) => {
+  const COLS = 26;
+  const ROWS = 11;
+  const m = cue(0) - 0.15;
+  const items: React.ReactNode[] = [];
+  let n = 0;
+  for (let r = 0; r < ROWS; r++) {
+    const len = COLS - Math.floor(random(`len${r}`) * 7);
+    for (let c = 0; c < len; c++) {
+      const i = n++;
+      const sx = 930 - c * 30 - 15;
+      const sy = 720 + r * 40;
+      let tx = sx;
+      let ty = sy;
+      let keep = true;
+      if (i < 80) {
+        tx = 780 - (i % 16) * 32;
+        ty = 770 + Math.floor(i / 16) * 32;
+      } else if (i < 130) {
+        const j = i - 80;
+        tx = 780 - (j % 10) * 32;
+        ty = 990 + Math.floor(j / 10) * 32;
+      } else keep = false;
+      const d = random(`d${i}`) * 0.55;
+      const k = p(t, m + d, 0.95, io);
+      const sw = Math.sin(k * Math.PI);
+      const x = sx + (tx - sx) * k + sw * (random(`x${i}`) - 0.5) * 280;
+      const y = sy + (ty - sy) * k + sw * (random(`y${i}`) - 0.5) * 220;
+      const s = keep ? 12 + 16 * k : 12 * (1 - k);
+      const done = p(t, m + 1.5, 0.3);
+      const wob = (1 - k) * 2 * Math.sin(t * 5 + i);
+      items.push(<div key={i} style={{position: 'absolute', left: x - s / 2 + wob, top: y - s / 2, width: s, height: keep ? s : 6 + 6 * (1 - k), borderRadius: 3 + 2 * k, background: keep && done > 0 ? GOLD : TONES[Math.floor(random(`t${i}`) * TONES.length)], opacity: (keep ? 0.5 + 0.5 * k : 0.5 * (1 - k)) * p(t, start + 0.1 + (i % 40) * 0.008, 0.3)}} />);
+    }
+  }
+  const sweep = p(t, cue(1), 0.7, Easing.linear);
   return (
-    <Frame bg="cream">
-      {steps.map((s, i) => {
-        const up = interpolate(d, [i * 0.1, 0.35 + i * 0.1], [0, 1], {...clamp, easing: out3});
-        const loom = i > 0 ? 1 + 0.03 * Math.sin(t * 4 + i) : 1;
-        return (
-          <g key={i}>
-            <rect x={s.x} y={base - s.h * up * loom} width={s.w} height={s.h * up * loom} fill={i === 0 ? '#2a2a2a' : INK} />
-            <rect x={s.x} y={base - s.h * up * loom} width={s.w} height={22} fill={i === 0 ? '#d9c58c' : GREY} />
-          </g>
-        );
-      })}
-      <rect x={60} y={base} width={960} height={10} rx={5} fill={INK} />
-      <ellipse cx={790} cy={base - 190 + 6} rx={70 - bounce * 0.3} ry={10} fill="#000" opacity={0.25 * fall} />
-      <circle cx={bx} cy={by} r={70} fill="url(#goldG)" stroke={INK} strokeWidth={9} />
-    </Frame>
+    <>
+      {items}
+      <div style={{position: 'absolute', left: 250 + 620 * (1 - sweep) - 60, top: 740, width: 90, height: 440, background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.45), rgba(255,255,255,0))', transform: 'skewX(-14deg)', opacity: sweep > 0 && sweep < 1 ? 1 : 0, mixBlendMode: 'overlay'}} />
+    </>
   );
 };
 
-// 6. Can I read what is written? A crowd of thin lines shrinks to few on cue[0], grows big on cue[1], and is read at a glance on cue[2].
-const Type: React.FC<IconProps> = ({t, start, cue}) => {
-  const few = cue(0, 35);
-  const big = cue(1, 36);
-  const glance = cue(2, 38);
-  const a = p(t, few - 0.1, 0.4);
-  const b = p(t, big - 0.1, 0.45, back);
-  const g = p(t, glance, 0.5);
+// 7. The last step alone: a disc with turning dashed rings, the chip lands on cue 0.
+const Ring: React.FC<VisProps> = ({t, start, cue}) => {
+  const cx = 540;
+  const cy = 930;
+  const k = p(t, start + 0.1, 0.5, back);
+  const pulse = (t * 1.1) % 1;
   return (
-    <Frame bg="dark">
-      {Array.from({length: 11}, (_, i) => {
-        const keep = i === 3 || i === 7;
-        const inn = p(t, start + i * 0.03, 0.3);
-        const w0 = 460 + 300 * rnd(i, 'tw');
-        const y0 = 1010 + i * 50;
-        if (!keep) return <rect key={i} x={890 - w0 * inn} y={y0 + 3 * Math.sin(t * 9 + i)} width={w0 * inn} height={16} rx={8} fill={GREY} opacity={(1 - a) * 0.9} />;
-        const row = i === 3 ? 0 : 1;
-        const y = lerp(y0, 1140 + row * 220, a);
-        const h = lerp(16, 120, Math.max(0, b));
-        const w = lerp(w0, row === 0 ? 700 : 460, a);
-        return <rect key={i} x={890 - w * inn} y={y - h / 2 + 8} width={w * inn} height={h} rx={h / 2 > 26 ? 26 : h / 2} fill={g > 0 ? '#d9c58c' : CREAM} />;
-      })}
-      {g > 0 && g < 1 ? <rect x={1100 - 1300 * g} y={1010} width={160} height={480} fill="#fff" opacity={0.28} transform="skewX(-14)" /> : null}
-    </Frame>
+    <>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
+        <line x1={0} y1={cy} x2={1080} y2={cy} stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} />
+        <circle cx={cx} cy={cy} r={150 + 130 * pulse} fill="none" stroke={GOLD} strokeWidth={3} opacity={(1 - pulse) * 0.7} />
+        <circle cx={cx} cy={cy} r={250} fill="none" stroke={GOLD} strokeOpacity={0.5} strokeWidth={3} strokeDasharray="6 22" strokeLinecap="round" transform={`rotate(${t * 30} ${cx} ${cy})`} />
+        <circle cx={cx} cy={cy} r={200} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={2} strokeDasharray="60 30" transform={`rotate(${-t * 44} ${cx} ${cy})`} />
+        <circle cx={cx} cy={cy} r={150 * k} fill="#17140f" stroke={GOLD} strokeWidth={5} />
+      </svg>
+      <div style={{position: 'absolute', left: cx - 150, width: 300, top: cy - 78, textAlign: 'center', fontFamily: '"DejaVu Sans Mono", monospace', fontWeight: 700, fontSize: 120, color: GOLD, opacity: Math.min(1, k), textShadow: '0 0 40px rgba(227,195,124,0.6)'}}>03</div>
+      <Chip k={p(t, cue(0), 0.3, back)} style={{left: cx - 56, top: cy + 190}}>الأهم</Chip>
+    </>
   );
 };
 
-// 7. The most important question is still locked: a key pushes into a padlock and it springs open at the end.
-const Lock: React.FC<IconProps> = ({t, start, end}) => {
-  const inn = pop(t, start, 0.5);
-  const key = interpolate(t, [start + 0.2, start + 0.65], [0, 1], {...clamp, easing: out3});
-  const open = interpolate(t, [start + 0.8, start + 1.1], [0, 1], {...clamp, easing: back});
-  const jig = key >= 1 && open === 0 ? 5 * Math.sin(t * 40) : 0;
+// 8. The last shot of the ad: loose buttons float around the product; on cue 0 they fade and one big button is left;
+// on cue 1 the strip frames the last shot.
+const PILLS: [string, number, number, number][] = [['اتصل', 392, 918, -8], ['زور الموقع', 498, 962, 6], ['سجّل', 380, 1010, 5], ['شوف المزيد', 520, 1044, -5]];
+const Frame2: React.FC<VisProps> = ({t, start, cue}) => {
+  const one = cue(0);
+  const k = p(t, one, 0.35);
+  const btn = p(t, one + 0.15, 0.4, back);
+  const tap = (Math.max(0, t - one - 0.6) * 1.2) % 1;
   return (
-    <Frame bg="gold">
-      <g transform={`translate(540 1230) scale(${inn})`}>
-        <path d={`M-150 -150 V-270 A150 150 0 0 1 150 -270 V-150`} fill="none" stroke={INK} strokeWidth={62} strokeLinecap="round" transform={`translate(0 ${-90 * open}) rotate(${-18 * open} 150 -150)`} />
-        <rect x={-250} y={-160} width={500} height={400} rx={56} fill={INK} />
-        <circle cx={0} cy={-10} r={46} fill="#d9c58c" />
-        <rect x={-18} y={-10} width={36} height={110} rx={12} fill="#d9c58c" />
-        <g transform={`translate(${lerp(620, 150, key) + jig} 20)`}>
-          <rect x={-150} y={-16} width={300} height={32} rx={12} fill={CREAM} stroke={INK} strokeWidth={8} />
-          <rect x={-120} y={12} width={30} height={46} fill={CREAM} stroke={INK} strokeWidth={8} />
-          <rect x={-66} y={12} width={30} height={32} fill={CREAM} stroke={INK} strokeWidth={8} />
-          <circle cx={200} cy={0} r={74} fill={CREAM} stroke={INK} strokeWidth={8} />
-          <circle cx={212} cy={0} r={26} fill="#c9b47c" stroke={INK} strokeWidth={8} />
-        </g>
-      </g>
-    </Frame>
+    <>
+      <div style={{...card, left: 350, top: 690, width: 380, height: 440, borderColor: `rgba(227,195,124,${0.1 + 0.5 * k})`, boxShadow: `0 40px 90px rgba(0,0,0,0.55), 0 0 ${60 * k}px rgba(227,195,124,${0.3 * k})`}}>
+        <div style={{position: 'absolute', left: 24, top: 22, ...mono(17)}}>LAST SHOT</div>
+      </div>
+      <div style={{position: 'absolute', left: 485, top: 748, transform: `scale(${1 + 0.02 * Math.sin(t * 2.4)})`}}>
+        <Jar w={110} />
+      </div>
+      {PILLS.map(([s, x, y, rot], i) => (
+        <div key={i} style={{position: 'absolute', left: x + 6 * Math.sin(t * 3 + i * 2) - 20 * k * (i % 2 ? 1 : -1), top: y + 5 * Math.cos(t * 2.6 + i), padding: '4px 18px', borderRadius: 20, border: '2px solid rgba(255,255,255,0.45)', background: 'rgba(20,18,16,0.7)', ...ar(26, 700, WHITE), transform: `rotate(${rot}deg) scale(${p(t, start + 0.15 + i * 0.1, 0.3, back) * (1 - 0.3 * k)})`, opacity: 1 - k, filter: `blur(${k * 10}px)`}}>{s}</div>
+      ))}
+      <div style={{position: 'absolute', left: 390, top: 950, width: 300, height: 92, borderRadius: 46, background: `linear-gradient(180deg, ${GOLDHI}, ${GOLD})`, ...ar(44, 800, INK), textAlign: 'center', lineHeight: '92px', transform: `scale(${Math.max(0, btn)})`, opacity: Math.min(1, Math.max(0, btn * 2)), boxShadow: '0 0 50px rgba(227,195,124,0.55)'}}>اطلب الحين</div>
+      {t > one + 0.6 ? <div style={{position: 'absolute', left: 540 - 60 - 90 * tap, top: 996 - 60 - 90 * tap, width: 120 + 180 * tap, height: 120 + 180 * tap, borderRadius: 300, border: `3px solid ${GOLD}`, opacity: (1 - tap) * 0.8}} /> : null}
+      <Strip t={t} at={cue(1)} pick={4} label="آخر لقطة" show={p(t, start + 0.4, 0.4)} />
+    </>
   );
 };
 
-// 8. One step: a signpost crowded with small arrows; on cue[0] they fall off and one big arrow is left.
-const Sign: React.FC<IconProps> = ({t, start, cue}) => {
-  const one = cue(0, 45);
-  const inn = pop(t, start, 0.5);
-  const d = Math.max(0, t - one);
-  const big = pop(t, one, 0.5);
-  const arrow = (w: number, h: number) => `M${-w / 2} ${-h / 2} H${w / 2 - h * 0.6} L${w / 2} 0 L${w / 2 - h * 0.6} ${h / 2} H${-w / 2} Z`;
+// 9. The result card: the three answers tick on cues 0, 1 and 2; on cue 3 the whole card lights and the verdict lands.
+const ROWS9 = ['المنتج يبين', 'المكتوب ينقرا', 'خطوة وحدة'];
+const Result: React.FC<VisProps> = ({t, start, cue}) => {
+  const v = cue(3);
+  const lit = p(t, v, 0.4);
+  const stamp = p(t, v, 0.35, back);
+  const pulse = (Math.max(0, t - v) * 0.9) % 1;
+  const rowH = 100;
   return (
-    <Frame bg="cream">
-      <rect x={520} y={lerp(1900, 860, Math.min(1, inn))} width={40} height={720} rx={12} fill={INK} />
-      <ellipse cx={540} cy={1580} rx={180 * Math.min(1, inn)} ry={20} fill="#000" opacity={0.16} />
-      {[0, 1, 2, 3].map((i) => {
-        const y = 930 + i * 120;
-        const dir = i % 2 ? -1 : 1;
-        const a = pop(t, start + 0.15 + i * 0.08, 0.4);
-        return (
-          <g key={i} transform={`translate(${540 + dir * 150 + dir * 500 * d * d} ${y + 1500 * d * d}) rotate(${dir * d * 220 + 3 * Math.sin(t * 5 + i)}) scale(${a * dir} ${a})`} opacity={Math.max(0, 1 - d * 1.2)}>
-            <path d={arrow(300, 84)} fill={i % 2 ? GREY : '#3a3731'} stroke="#0e0e0e" strokeWidth={7} strokeLinejoin="round" />
-          </g>
-        );
-      })}
-      {big > 0 ? (
-        <g transform={`translate(${520 + 16 * Math.sin(t * 6)} 1080) scale(${-big} ${big})`}>
-          <path d={arrow(720, 200)} fill="url(#goldG)" stroke="#0e0e0e" strokeWidth={10} strokeLinejoin="round" />
-        </g>
-      ) : null}
-    </Frame>
+    <>
+      {t > v ? <div style={{position: 'absolute', left: 140 - 50 * pulse, top: 730 - 50 * pulse, width: 800 + 100 * pulse, height: 480 + 100 * pulse, borderRadius: 40 + 30 * pulse, border: `3px solid ${GOLD}`, opacity: (1 - pulse) * 0.6}} /> : null}
+      <div style={{...card, left: 150, top: 740, width: 780, height: 460, borderColor: `rgba(227,195,124,${0.1 + 0.7 * lit})`, boxShadow: `0 40px 90px rgba(0,0,0,0.55), 0 0 ${90 * lit}px rgba(227,195,124,${0.4 * lit})`}}>
+        <div style={{position: 'absolute', left: 38, top: 36, ...mono(20)}}>RESULT</div>
+        <div style={{position: 'absolute', right: 38, top: 24, ...ar(32, 500, MUTED)}}>بدون صوت</div>
+        <div style={{position: 'absolute', left: 22, right: 22, top: 100, height: 1.5, background: 'rgba(255,255,255,0.08)'}} />
+        {ROWS9.map((s, i) => {
+          const on = p(t, cue(i), 0.25);
+          return (
+            <div key={i} style={{position: 'absolute', left: 44, right: 44, top: 116 + i * rowH, height: rowH, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: 0.4 + 0.6 * on}}>
+              <svg width={52} height={52}>
+                <circle cx={26} cy={26} r={22} fill={`rgba(227,195,124,${on})`} stroke={on > 0 ? GOLD : 'rgba(255,255,255,0.3)'} strokeWidth={2.5} />
+                <path d="M15 26 L23 34 L38 18" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={36} strokeDashoffset={36 * (1 - on)} />
+              </svg>
+              <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
+                <div style={ar(46, 700)}>{s}</div>
+                <div style={mono(24, on > 0 ? GOLD : MUTED)}>0{i + 1}</div>
+              </div>
+            </div>
+          );
+        })}
+        <div style={{position: 'absolute', left: 44, right: 44, bottom: 30, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.1)'}}>
+          <div style={{marginLeft: 'auto', width: `${(p(t, cue(0), 0.3) + p(t, cue(1), 0.3) + p(t, cue(2), 0.3)) * 33.34}%`, height: 8, borderRadius: 4, background: `linear-gradient(90deg, ${GOLD2}, ${GOLDHI})`, boxShadow: '0 0 20px rgba(227,195,124,0.6)'}} />
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 110, top: 1166, padding: '8px 34px', borderRadius: 30, background: `linear-gradient(180deg, ${GOLDHI}, ${GOLD})`, ...ar(46, 800, INK), transform: `rotate(-6deg) scale(${Math.max(0, stamp) * (1 + 0.03 * Math.sin(t * 5))})`, opacity: Math.min(1, Math.max(0, stamp * 2)), boxShadow: '0 0 60px rgba(227,195,124,0.7)'}}>نجح ✓</div>
+    </>
   );
 };
 
-// 9. All three answered: three bulbs switch on, on cue[0], cue[1] and cue[2], and blaze together on cue[3].
-const Bulbs: React.FC<IconProps> = ({t, cue}) => {
-  const ons = [cue(0, 49), cue(1, 50), cue(2, 52)];
-  const all = cue(3, 54);
-  const blaze = p(t, all, 0.5);
-  return (
-    <Frame bg="dark">
-      {[840, 540, 240].map((x, i) => {
-        const k = p(t, ons[i], 0.25);
-        const y = 1270;
-        return (
-          <g key={i} transform={`translate(${x} ${y}) scale(${0.86 + 0.04 * blaze})`}>
-            {k > 0
-              ? Array.from({length: 10}, (_, j) => {
-                  const a = (j / 10) * Math.PI * 2 + t * 0.6;
-                  const r0 = 160;
-                  const r1 = 184 + 16 * blaze + 5 * Math.sin(t * 6 + j);
-                  return <line key={j} x1={Math.cos(a) * r0} y1={-30 + Math.sin(a) * r0} x2={Math.cos(a) * r1} y2={-30 + Math.sin(a) * r1} stroke="#d9c58c" strokeWidth={12} strokeLinecap="round" opacity={k} />;
-                })
-              : null}
-            <circle cx={0} cy={-30} r={128} fill={k > 0 ? 'url(#bulbOn)' : '#2c2a26'} stroke={k > 0 ? '#fff7dd' : GREY} strokeWidth={9} />
-            <path d="M-40 -10 L-18 -60 L0 -10 L18 -60 L40 -10" fill="none" stroke={k > 0 ? '#8a7742' : GREY} strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
-            <rect x={-62} y={92} width={124} height={34} rx={10} fill={GREY} />
-            <rect x={-50} y={130} width={100} height={30} rx={10} fill="#4a463f" />
-            <rect x={-34} y={164} width={68} height={24} rx={10} fill={GREY} />
-          </g>
-        );
-      })}
-    </Frame>
-  );
-};
-
-export const ICONS: Record<string, React.FC<IconProps>> = {mute: Mute, sliders: Sliders, test: Test, focus: Focus, stairs: Stairs, type: Type, lock: Lock, sign: Sign, bulbs: Bulbs, timer: Mute};
+export const ICONS: Record<string, React.FC<VisProps>> = {player: Player, crowd: Crowd, hidden: Hidden, frame1: Frame1, steps: Steps, blocks: Blocks, ring: Ring, frame2: Frame2, result: Result};

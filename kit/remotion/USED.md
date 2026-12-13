@@ -19,3 +19,7 @@ Before making a reel, read this file. After posting one, add its block at the en
 - Objects: phone, many eyes, shopping cart, not-equal sign, video cards, drink can, question marks, heart, spotlights and podium, benefit seal.
 - Motion: eyes popping around, cart rolling on the spot, sign slamming, spotlights locking, product dropping into the cart.
 - Look: text slam, cut zoom, wipe circle, layout visual-top.
+
+---
+
+From 2026-12-13 every reel is made in look v2 (kit/remotion/README.md, "The look"): one dark stage, gold accent, interface-like visuals. The reels above this line were made in the earlier look; their objects (phone, eye, can, cart, cards and so on) stay out of the next reels as before, and from here on each block lists the visuals (components) and the motion of the reel.
