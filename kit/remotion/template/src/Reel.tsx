@@ -35,6 +35,18 @@ const Line: React.FC<{line: HeadLine; words: Word[]; t: number; at: number; out:
     </div>
   );
 };
+// How a visual arrives (k from 1 to 0) and leaves (k from 0 to -1). Set per scene with "enter" and "exit" in scenes.json,
+// so that the way scenes change is not the same move every time.
+const MOVES: Record<string, (k: number, i: number) => string> = {
+  blur: (k) => `scale(${1 - 0.06 * k})`,
+  rise: (k) => `translateY(${130 * k}px)`,
+  drop: (k) => `translateY(${-130 * k}px) rotate(${-3 * k}deg)`,
+  side: (k, i) => `translateX(${(i % 2 ? 1 : -1) * 190 * k}px)`,
+  zoom: (k) => `scale(${1 + 0.45 * k})`,
+  shrink: (k) => `scale(${1 - 0.3 * Math.abs(k)})`,
+  tilt: (k) => `perspective(1400px) rotateX(${38 * k}deg) translateY(${60 * k}px)`,
+  swing: (k, i) => `perspective(1400px) rotateY(${(i % 2 ? 1 : -1) * 42 * k}deg)`,
+};
 const autoSize = (h: HeadT, words: Word[]) => {
   const len = (l?: HeadLine) => (l ? l.w.map((i) => words[i].w).join(' ').length : 0);
   const n = Math.max(len(h.l1), len(h.l2));
@@ -65,7 +77,7 @@ export const Reel: React.FC<{words: Word[]; data: ReelData}> = ({words, data}) =
             const cue = (i: number) => W((s.cue ?? [])[i] ?? s.heads[0].l1.w[0]);
             return (
               <React.Fragment key={si}>
-                <AbsoluteFill style={{opacity: vi * (1 - vo), filter: `blur(${(1 - vi) * 26 + vo * 26}px)`, transform: `scale(${0.94 + 0.06 * vi + 0.05 * vo})`}}>
+                <AbsoluteFill style={{opacity: vi * (1 - vo), filter: `blur(${(1 - vi) * (s.enter && s.enter !== 'blur' ? 12 : 26) + vo * (s.exit && s.exit !== 'blur' ? 12 : 26)}px)`, transform: `${MOVES[s.enter ?? 'blur'](1 - vi, si)} ${MOVES[s.exit ?? 'blur'](-vo, si)}`}}>
                   <Icon t={t} start={Math.max(0, s.start)} end={s.end} cue={cue} />
                 </AbsoluteFill>
                 <div style={{position: 'absolute', top: 290, left: 50, right: 50, textAlign: 'center'}}>

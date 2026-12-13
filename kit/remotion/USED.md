@@ -23,3 +23,20 @@ Before making a reel, read this file. After posting one, add its block at the en
 ---
 
 From 2026-12-13 every reel is made in look v2 (kit/remotion/README.md, "The look"): one dark stage, gold accent, interface-like visuals. The reels above this line were made in the earlier look; their objects (phone, eye, can, cart, cards and so on) stay out of the next reels as before, and from here on each block lists the visuals (components) and the motion of the reel.
+
+## Motion ledger (look v2)
+
+Saud, 2026-12-13: "الاهم شيء الحركات ما تتكرر انت تبدع تطلع حركات يديده". Every main motion a reel has used is listed here. A new reel uses none of them as a scene's main motion, and adds its own after posting. Text blur, soft pulses and shimmers are glue and are not listed.
+
+2026-12-13, سكّر الصوت:
+- sound bars alive, then falling flat one after another when a switch goes off, with the card jolting
+- a field of dots drifting upward while a wave crosses it and switches most of them off
+- a frame sliding from row to row over a list, with a shimmer running in hidden rows
+- a blurred shape snapping sharp inside corner brackets that hunt and then lock
+- light travelling along a line from one step to the next, the next step ringing
+- many small blocks flying out of a paragraph and regrouping into two bars, then a light sweep
+- dashed rings turning in opposite directions around one disc
+- loose floating buttons fading away into one big button, with a tap ripple
+- ticks drawing themselves row by row, the card lighting and a chip stamping on
+- scene changes: blur only (the varied `enter` and `exit` moves had not been added yet)
+
