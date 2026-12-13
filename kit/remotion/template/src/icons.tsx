@@ -6,7 +6,7 @@ import {GOLD, GOLD2, GOLDHI, WHITE, MUTED, INK, card, mono, ar, p, io, back, eas
 // Reel "سكّر الصوت… وشوف إعلانك" in look v2. Every visual is an interface or a diagram, each scene a different one:
 // a player card, a field of people as dots, a list of three hidden questions, an ad frame with a timeline,
 // a three-step line, tiny blocks that gather into two bars, a ring around the last step, loose buttons that become one,
-// and three tiles that snap into one bar.
+// and a clarity dial with a needle.
 const TONES = ['#f3e3b4', '#e3c37c', '#b9995a', '#8a7442', '#6a5a38'];
 
 // 1. A player card: the sound bars are alive from the first frame, the switch goes off on cue 0, the bars fall flat, the ad keeps playing.
@@ -262,46 +262,81 @@ const Frame2: React.FC<VisProps> = ({t, start, cue}) => {
   );
 };
 
-// 9. Three separate tiles float apart, one per answer, and light on cues 0, 1 and 2. On cue 3 they are pulled together like magnets,
-// hit, and become one gold bar; the verdict lands under it. (Not a card of rows: scene 3 is the list.)
-const TILES: [string, number, number, number][] = [['المنتج يبين', 640, 730, 5], ['المكتوب ينقرا', 150, 900, -6], ['خطوة وحدة', 600, 1080, 4]];
-const Tiles: React.FC<VisProps> = ({t, start, cue}) => {
-  const v = cue(3);
-  const m = p(t, v - 0.02, 0.34, Easing.in(Easing.cubic));
-  const d = Math.max(0, t - v - 0.32);
-  const hit = d > 0 ? 0.07 * Math.exp(-d * 9) * Math.cos(d * 26) : 0;
-  const lit = p(t, v + 0.3, 0.25);
-  const pulse = (Math.max(0, t - v - 0.32) * 0.9) % 1;
-  const W = 300;
-  const H = 150;
+// 9. A dial that measures clarity: each answer (cues 0, 1 and 2) lights its label and pushes the needle up a step;
+// the needle trembles just short of the end, and on cue 3 it snaps to the end, overshoots and settles. Ticks keep chasing along the dial.
+// (No boxes, no bar, no outline pulse and no light sweep here: scenes 3, 6 and 8 have those.)
+const DIAL: [string, number, number][] = [['المنتج', 176, 868], ['المكتوب', 540, 716], ['الخطوة', 904, 868]];
+const Gauge: React.FC<VisProps> = ({t, start, cue}) => {
+  const cx = 540;
+  const cy = 1120;
+  const R = 300;
+  const c = [cue(0) + 0.12, cue(1), cue(2), cue(3)];
+  const F =
+    0.02 +
+    0.313 * p(t, c[0], 0.26) +
+    0.334 * p(t, c[1], 0.22) +
+    0.233 * p(t, c[2], 0.22) +
+    0.03 * p(t, c[2] + 0.3, Math.max(0.2, c[3] - c[2] - 0.3), Easing.linear) +
+    0.07 * p(t, c[3] - 0.02, 0.2, Easing.in(Easing.cubic));
+  const d = t - c[3] - 0.18;
+  const done = d > 0;
+  const wob = done ? 0.04 * Math.exp(-d * 6) * Math.cos(d * 22) + 0.003 * Math.sin(t * 31) : t > c[2] + 0.25 ? 0.011 * Math.sin(t * 23) + 0.006 * Math.sin(t * 37) : 0;
+  const nv = F + wob;
+  const pt = (v: number, r: number) => `${(cx - r * Math.cos(Math.PI * v)).toFixed(1)} ${(cy - r * Math.sin(Math.PI * v)).toFixed(1)}`;
+  const arc = (a: number, b: number, r: number) => `M${pt(a, r)} A${r} ${r} 0 0 1 ${pt(b, r)}`;
+  const g = 0.012;
+  const show = p(t, start + 0.05, 0.3);
+  const fills = [0, 1, 2].map((i) => {
+    const a = i / 3 + g;
+    const b = (i + 1) / 3 - g;
+    const f = Math.min(1, Math.max(0, (F - i / 3) * 3));
+    return f > 0.01 ? <path key={i} d={arc(a, a + (b - a) * f, R)} fill="none" stroke="url(#dialgold)" strokeWidth={40} /> : null;
+  });
+  const wave = done ? ((d * 0.85) % 1.3) - 0.1 : -1;
+  const lit = p(t, c[3] + 0.22, 0.3, back);
   return (
     <>
-      {t > v + 0.32 ? <div style={{position: 'absolute', left: 90 - 40 * pulse, top: 855 - 40 * pulse, width: 900 + 80 * pulse, height: H + 80 * pulse, borderRadius: 34 + 30 * pulse, border: `3px solid ${GOLD}`, opacity: (1 - pulse) * 0.7}} /> : null}
-      {TILES.map(([s, x0, y0, rot], i) => {
-        const on = p(t, cue(i), 0.25, back);
-        const tx = 690 - i * W;
-        const fl = 1 - m;
-        const x = x0 + (tx - x0) * m + fl * 10 * Math.sin(t * 2.2 + i * 2);
-        const y = y0 + (855 - y0) * m + fl * 9 * Math.cos(t * 1.8 + i);
-        const first = i === 0;
-        const last = i === 2;
-        const rad = `${m > 0.95 ? (first ? '0 30px 30px 0' : last ? '30px 0 0 30px' : '0') : '30px'}`;
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: show}}>
+        <defs>
+          <linearGradient id="dialgold" gradientUnits="userSpaceOnUse" x1={cx - R} y1={0} x2={cx + R} y2={0}>
+            <stop offset="0" stopColor={GOLD2} />
+            <stop offset="0.6" stopColor={GOLD} />
+            <stop offset="1" stopColor={GOLDHI} />
+          </linearGradient>
+        </defs>
+        {[0, 1, 2].map((i) => (
+          <path key={i} d={arc(i / 3 + g, (i + 1) / 3 - g, R)} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth={40} />
+        ))}
+        <g style={{filter: 'blur(16px)'}} opacity={0.35 + 0.2 * Math.sin(t * 3.2) + 0.3 * Math.max(0, lit)}>{fills}</g>
+        {fills}
+        {Array.from({length: 31}).map((_, j) => {
+          const v = j / 30;
+          const major = j % 5 === 0;
+          const hot = Math.abs(v - wave) < 0.07;
+          return <path key={j} d={`M${pt(v, major ? 218 : 232)} L${pt(v, 252)}`} stroke={hot ? GOLDHI : v <= F ? GOLD : 'rgba(255,255,255,0.22)'} strokeWidth={hot ? 6 : major ? 4 : 2.5} strokeLinecap="round" />;
+        })}
+        <line x1={cx - 330} y1={cy + 34} x2={cx + 330} y2={cy + 34} stroke="rgba(255,255,255,0.14)" strokeWidth={2} />
+        <g transform={`rotate(${(180 * nv).toFixed(2)} ${cx} ${cy})`}>
+          <polygon points={`${cx - 206},${cy} ${cx},${cy - 10} ${cx + 36},${cy} ${cx},${cy + 10}`} fill={done ? GOLDHI : GOLD} />
+        </g>
+        <circle cx={cx} cy={cy} r={27} fill="#17140f" stroke={GOLD} strokeWidth={4} />
+        <circle cx={cx} cy={cy} r={8} fill={GOLD} />
+      </svg>
+      {DIAL.map(([s, x, y], i) => {
+        const on = p(t, c[i] + 0.16, 0.28, back);
         return (
-          <div key={i} style={{position: 'absolute', left: x, top: y, width: W, height: H, borderRadius: rad, background: lit > 0 ? `linear-gradient(180deg, ${GOLDHI}, ${GOLD})` : 'linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))', border: `2px solid ${on > 0 ? GOLD : 'rgba(255,255,255,0.14)'}`, boxShadow: on > 0 ? `0 0 ${30 + 40 * lit}px rgba(227,195,124,${0.3 + 0.3 * lit})` : '0 30px 60px rgba(0,0,0,0.5)', transform: `rotate(${rot * fl}deg) scaleX(${1 + hit}) scale(${p(t, start + 0.1 + i * 0.1, 0.35, back)})`}}>
-            <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center', ...ar(40, 800, lit > 0 ? INK : WHITE)}}>{s}</div>
-            <svg width={44} height={44} style={{position: 'absolute', left: W / 2 - 22, top: 88, transform: `scale(${0.5 + 0.5 * Math.max(0, on)})`}}>
-              <circle cx={22} cy={22} r={19} fill={lit > 0 ? INK : on > 0 ? GOLD : 'none'} stroke={lit > 0 ? INK : on > 0 ? GOLD : 'rgba(255,255,255,0.3)'} strokeWidth={2.5} />
-              <path d="M13 22 L20 29 L32 15" fill="none" stroke={lit > 0 ? GOLDHI : INK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" opacity={Math.min(1, Math.max(0, on))} />
-            </svg>
+          <div key={i} style={{position: 'absolute', left: x - 130, width: 260, top: y, textAlign: 'center', opacity: show, transform: `scale(${1 + 0.14 * Math.sin(Math.min(1, Math.max(0, on)) * Math.PI)})`}}>
+            <div style={{...ar(38, 800, on > 0.5 ? WHITE : '#6f6a5f'), whiteSpace: 'nowrap'}}>{s}</div>
+            <div style={{...mono(20, on > 0.5 ? GOLD : '#5a554b'), marginTop: 2}}>0{i + 1}</div>
           </div>
         );
       })}
-      {lit > 0 ? <div style={{position: 'absolute', left: 90 + 900 * (1 - p(t, v + 0.45, 0.6, Easing.linear)) - 60, top: 855, width: 90, height: H, background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0))', transform: 'skewX(-14deg)', opacity: p(t, v + 0.45, 0.6, Easing.linear) < 1 ? 1 : 0}} /> : null}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1050, textAlign: 'center', opacity: p(t, v + 0.4, 0.3), transform: `scale(${0.7 + 0.3 * p(t, v + 0.4, 0.35, back)})`}}>
-        <span style={{...mono(22, GOLD)}}>PASSED · 3 / 3</span>
+      <div style={{position: 'absolute', left: 0, right: 0, top: cy + 56, textAlign: 'center', opacity: show}}>
+        <span style={{...mono(24, MUTED), opacity: 1 - Math.min(1, Math.max(0, lit)), position: 'absolute', left: 0, right: 0}}>CLARITY</span>
+        <span style={{...mono(26, GOLD), display: 'inline-block', opacity: Math.min(1, Math.max(0, lit)), transform: `scale(${0.7 + 0.3 * lit})`}}>CLEAR · 3 / 3</span>
       </div>
     </>
   );
 };
 
-export const ICONS: Record<string, React.FC<VisProps>> = {player: Player, crowd: Crowd, hidden: Hidden, frame1: Frame1, steps: Steps, blocks: Blocks, ring: Ring, frame2: Frame2, result: Tiles};
+export const ICONS: Record<string, React.FC<VisProps>> = {player: Player, crowd: Crowd, hidden: Hidden, frame1: Frame1, steps: Steps, blocks: Blocks, ring: Ring, frame2: Frame2, result: Gauge};

@@ -151,7 +151,7 @@
     }
    ],
    "enter": "side",
-   "exit": "drop"
+   "exit": "blur"
   },
   {
    "icon": "steps",
