@@ -24,6 +24,11 @@ Before making a reel, read this file. After posting one, add its block at the en
 
 From 2026-12-13 every reel is made in look v2 (kit/remotion/README.md, "The look"): one dark stage, gold accent, interface-like visuals. The reels above this line were made in the earlier look; their objects (phone, eye, can, cart, cards and so on) stay out of the next reels as before, and from here on each block lists the visuals (components) and the motion of the reel.
 
+## 2026-12-13 | سكّر الصوت… وشوف إعلانك (اختبار الإعلان بدون صوت) | look v2
+- Advice given: test the ad muted with three questions: is the product clear from the first shot, can the text be read at a glance, is there one written next step.
+- Visuals: player card with sound bars and a switch, field of dots (people), list card with hidden rows and a sliding frame, ad frame with corner brackets and a strip of shots, row of three steps, tiny blocks gathering into two bars, ring with turning dashes around 03, loose buttons becoming one button, a clarity dial with a needle. Product: a jar.
+- Motion: bars falling flat, a wave of dots going quiet, frame sliding over rows, blur snapping sharp, light travelling along a line, blocks regrouping, rings turning, buttons fading into one, a dial needle stepping up, trembling, then snapping to the end with an overshoot, ticks chasing along the dial.
+
 ## Motion ledger (look v2)
 
 Saud, 2026-12-13: "الاهم شيء الحركات ما تتكرر انت تبدع تطلع حركات يديده". Every main motion a reel has used is listed here. A new reel uses none of them as a scene's main motion, and adds its own after posting. Text blur, soft pulses and shimmers are glue and are not listed.
