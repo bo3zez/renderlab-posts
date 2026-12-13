@@ -37,6 +37,6 @@ Saud, 2026-12-13: "الاهم شيء الحركات ما تتكرر انت تب�
 - many small blocks flying out of a paragraph and regrouping into two bars, then a light sweep
 - dashed rings turning in opposite directions around one disc
 - loose floating buttons fading away into one big button, with a tap ripple
-- ticks drawing themselves row by row, the card lighting and a chip stamping on
-- scene changes: blur only (the varied `enter` and `exit` moves had not been added yet)
+- three separate tiles lighting one by one, then pulled together like magnets, hitting and becoming one bar
+- scene changes: shrink; rise/side; tilt/zoom; side/drop; zoom/swing; swing/rise; drop/blur; shrink/tilt; rise
 

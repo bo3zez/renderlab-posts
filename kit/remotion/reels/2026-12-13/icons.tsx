@@ -6,7 +6,7 @@ import {GOLD, GOLD2, GOLDHI, WHITE, MUTED, INK, card, mono, ar, p, io, back, eas
 // Reel "سكّر الصوت… وشوف إعلانك" in look v2. Every visual is an interface or a diagram, each scene a different one:
 // a player card, a field of people as dots, a list of three hidden questions, an ad frame with a timeline,
 // a three-step line, tiny blocks that gather into two bars, a ring around the last step, loose buttons that become one,
-// and a result card.
+// and three tiles that snap into one bar.
 const TONES = ['#f3e3b4', '#e3c37c', '#b9995a', '#8a7442', '#6a5a38'];
 
 // 1. A player card: the sound bars are alive from the first frame, the switch goes off on cue 0, the bars fall flat, the ad keeps playing.
@@ -119,7 +119,7 @@ const Frame1: React.FC<VisProps> = ({t, start, cue}) => {
   const ask = cue(0);
   const k = p(t, cue(1), 0.35);
   const hunt = (1 - k) * (0.06 * Math.sin((t - start) * 7) + (t > ask && t < ask + 0.5 ? 0.05 * Math.sin((t - ask) * 46) : 0));
-  const half = 150 * (1.15 + hunt - 0.12 * k);
+  const half = 132 * (1.15 + hunt - 0.12 * k);
   const cx = 540;
   const cy = 905;
   return (
@@ -241,9 +241,9 @@ const Ring: React.FC<VisProps> = ({t, start, cue}) => {
   );
 };
 
-// 8. The last shot of the ad: loose buttons float around the product; on cue 0 they fade and one big button is left;
-// on cue 1 the strip frames the last shot.
-const PILLS: [string, number, number, number][] = [['اتصل', 392, 918, -8], ['زور الموقع', 498, 962, 6], ['سجّل', 380, 1010, 5], ['شوف المزيد', 520, 1044, -5]];
+// 8. Loose buttons float over the stage with nothing holding them; on cue 0 they fade and one big button is left;
+// on cue 1 the strip frames the last shot. (No frame card and no product here: scene 4 has those.)
+const PILLS: [string, number, number, number][] = [['اتصل', 230, 760, -8], ['زور الموقع', 560, 730, 6], ['سجّل', 170, 930, 5], ['شوف المزيد', 610, 960, -5], ['حمّل', 430, 850, 3]];
 const Frame2: React.FC<VisProps> = ({t, start, cue}) => {
   const one = cue(0);
   const k = p(t, one, 0.35);
@@ -251,59 +251,57 @@ const Frame2: React.FC<VisProps> = ({t, start, cue}) => {
   const tap = (Math.max(0, t - one - 0.6) * 1.2) % 1;
   return (
     <>
-      <div style={{...card, left: 350, top: 690, width: 380, height: 440, borderColor: `rgba(227,195,124,${0.1 + 0.5 * k})`, boxShadow: `0 40px 90px rgba(0,0,0,0.55), 0 0 ${60 * k}px rgba(227,195,124,${0.3 * k})`}}>
-        <div style={{position: 'absolute', left: 24, top: 22, ...mono(17)}}>LAST SHOT</div>
-      </div>
-      <div style={{position: 'absolute', left: 485, top: 748, transform: `scale(${1 + 0.02 * Math.sin(t * 2.4)})`}}>
-        <Jar w={110} />
-      </div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 690, textAlign: 'center', ...mono(18), opacity: p(t, start + 0.2, 0.4)}}>LAST SHOT</div>
       {PILLS.map(([s, x, y, rot], i) => (
-        <div key={i} style={{position: 'absolute', left: x + 6 * Math.sin(t * 3 + i * 2) - 20 * k * (i % 2 ? 1 : -1), top: y + 5 * Math.cos(t * 2.6 + i), padding: '4px 18px', borderRadius: 20, border: '2px solid rgba(255,255,255,0.45)', background: 'rgba(20,18,16,0.7)', ...ar(26, 700, WHITE), transform: `rotate(${rot}deg) scale(${p(t, start + 0.15 + i * 0.1, 0.3, back) * (1 - 0.3 * k)})`, opacity: 1 - k, filter: `blur(${k * 10}px)`}}>{s}</div>
+        <div key={i} style={{position: 'absolute', left: x + 14 * Math.sin(t * 2.6 + i * 2), top: y + 12 * Math.cos(t * 2.2 + i * 1.3), padding: '8px 30px', borderRadius: 34, border: '2.5px solid rgba(255,255,255,0.45)', background: 'rgba(20,18,16,0.7)', ...ar(40, 700, WHITE), transform: `rotate(${rot + 3 * Math.sin(t * 1.7 + i)}deg) scale(${p(t, start + 0.1 + i * 0.08, 0.3, back) * (1 - 0.3 * k)})`, opacity: 1 - k, filter: `blur(${k * 12}px)`}}>{s}</div>
       ))}
-      <div style={{position: 'absolute', left: 390, top: 950, width: 300, height: 92, borderRadius: 46, background: `linear-gradient(180deg, ${GOLDHI}, ${GOLD})`, ...ar(44, 800, INK), textAlign: 'center', lineHeight: '92px', transform: `scale(${Math.max(0, btn)})`, opacity: Math.min(1, Math.max(0, btn * 2)), boxShadow: '0 0 50px rgba(227,195,124,0.55)'}}>اطلب الحين</div>
-      {t > one + 0.6 ? <div style={{position: 'absolute', left: 540 - 60 - 90 * tap, top: 996 - 60 - 90 * tap, width: 120 + 180 * tap, height: 120 + 180 * tap, borderRadius: 300, border: `3px solid ${GOLD}`, opacity: (1 - tap) * 0.8}} /> : null}
+      <div style={{position: 'absolute', left: 330, top: 820, width: 420, height: 124, borderRadius: 62, background: `linear-gradient(180deg, ${GOLDHI}, ${GOLD})`, ...ar(60, 800, INK), textAlign: 'center', lineHeight: '124px', transform: `scale(${Math.max(0, btn)})`, opacity: Math.min(1, Math.max(0, btn * 2)), boxShadow: '0 0 70px rgba(227,195,124,0.6)'}}>اطلب الحين</div>
+      {t > one + 0.6 ? <div style={{position: 'absolute', left: 540 - 230 - 110 * tap, top: 882 - 80 - 70 * tap, width: 460 + 220 * tap, height: 160 + 140 * tap, borderRadius: 300, border: `3px solid ${GOLD}`, opacity: (1 - tap) * 0.8}} /> : null}
       <Strip t={t} at={cue(1)} pick={4} label="آخر لقطة" show={p(t, start + 0.4, 0.4)} />
     </>
   );
 };
 
-// 9. The result card: the three answers tick on cues 0, 1 and 2; on cue 3 the whole card lights and the verdict lands.
-const ROWS9 = ['المنتج يبين', 'المكتوب ينقرا', 'خطوة وحدة'];
-const Result: React.FC<VisProps> = ({t, start, cue}) => {
+// 9. Three separate tiles float apart, one per answer, and light on cues 0, 1 and 2. On cue 3 they are pulled together like magnets,
+// hit, and become one gold bar; the verdict lands under it. (Not a card of rows: scene 3 is the list.)
+const TILES: [string, number, number, number][] = [['المنتج يبين', 640, 730, 5], ['المكتوب ينقرا', 150, 900, -6], ['خطوة وحدة', 600, 1080, 4]];
+const Tiles: React.FC<VisProps> = ({t, start, cue}) => {
   const v = cue(3);
-  const lit = p(t, v, 0.4);
-  const stamp = p(t, v, 0.35, back);
-  const pulse = (Math.max(0, t - v) * 0.9) % 1;
-  const rowH = 100;
+  const m = p(t, v - 0.02, 0.34, Easing.in(Easing.cubic));
+  const d = Math.max(0, t - v - 0.32);
+  const hit = d > 0 ? 0.07 * Math.exp(-d * 9) * Math.cos(d * 26) : 0;
+  const lit = p(t, v + 0.3, 0.25);
+  const pulse = (Math.max(0, t - v - 0.32) * 0.9) % 1;
+  const W = 300;
+  const H = 150;
   return (
     <>
-      {t > v ? <div style={{position: 'absolute', left: 140 - 50 * pulse, top: 730 - 50 * pulse, width: 800 + 100 * pulse, height: 480 + 100 * pulse, borderRadius: 40 + 30 * pulse, border: `3px solid ${GOLD}`, opacity: (1 - pulse) * 0.6}} /> : null}
-      <div style={{...card, left: 150, top: 740, width: 780, height: 460, borderColor: `rgba(227,195,124,${0.1 + 0.7 * lit})`, boxShadow: `0 40px 90px rgba(0,0,0,0.55), 0 0 ${90 * lit}px rgba(227,195,124,${0.4 * lit})`}}>
-        <div style={{position: 'absolute', left: 38, top: 36, ...mono(20)}}>RESULT</div>
-        <div style={{position: 'absolute', right: 38, top: 24, ...ar(32, 500, MUTED)}}>بدون صوت</div>
-        <div style={{position: 'absolute', left: 22, right: 22, top: 100, height: 1.5, background: 'rgba(255,255,255,0.08)'}} />
-        {ROWS9.map((s, i) => {
-          const on = p(t, cue(i), 0.25);
-          return (
-            <div key={i} style={{position: 'absolute', left: 44, right: 44, top: 116 + i * rowH, height: rowH, display: 'flex', alignItems: 'center', justifyContent: 'space-between', opacity: 0.4 + 0.6 * on}}>
-              <svg width={52} height={52}>
-                <circle cx={26} cy={26} r={22} fill={`rgba(227,195,124,${on})`} stroke={on > 0 ? GOLD : 'rgba(255,255,255,0.3)'} strokeWidth={2.5} />
-                <path d="M15 26 L23 34 L38 18" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={36} strokeDashoffset={36 * (1 - on)} />
-              </svg>
-              <div style={{display: 'flex', alignItems: 'center', gap: 22}}>
-                <div style={ar(46, 700)}>{s}</div>
-                <div style={mono(24, on > 0 ? GOLD : MUTED)}>0{i + 1}</div>
-              </div>
-            </div>
-          );
-        })}
-        <div style={{position: 'absolute', left: 44, right: 44, bottom: 30, height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.1)'}}>
-          <div style={{marginLeft: 'auto', width: `${(p(t, cue(0), 0.3) + p(t, cue(1), 0.3) + p(t, cue(2), 0.3)) * 33.34}%`, height: 8, borderRadius: 4, background: `linear-gradient(90deg, ${GOLD2}, ${GOLDHI})`, boxShadow: '0 0 20px rgba(227,195,124,0.6)'}} />
-        </div>
+      {t > v + 0.32 ? <div style={{position: 'absolute', left: 90 - 40 * pulse, top: 855 - 40 * pulse, width: 900 + 80 * pulse, height: H + 80 * pulse, borderRadius: 34 + 30 * pulse, border: `3px solid ${GOLD}`, opacity: (1 - pulse) * 0.7}} /> : null}
+      {TILES.map(([s, x0, y0, rot], i) => {
+        const on = p(t, cue(i), 0.25, back);
+        const tx = 690 - i * W;
+        const fl = 1 - m;
+        const x = x0 + (tx - x0) * m + fl * 10 * Math.sin(t * 2.2 + i * 2);
+        const y = y0 + (855 - y0) * m + fl * 9 * Math.cos(t * 1.8 + i);
+        const first = i === 0;
+        const last = i === 2;
+        const rad = `${m > 0.95 ? (first ? '0 30px 30px 0' : last ? '30px 0 0 30px' : '0') : '30px'}`;
+        return (
+          <div key={i} style={{position: 'absolute', left: x, top: y, width: W, height: H, borderRadius: rad, background: lit > 0 ? `linear-gradient(180deg, ${GOLDHI}, ${GOLD})` : 'linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))', border: `2px solid ${on > 0 ? GOLD : 'rgba(255,255,255,0.14)'}`, boxShadow: on > 0 ? `0 0 ${30 + 40 * lit}px rgba(227,195,124,${0.3 + 0.3 * lit})` : '0 30px 60px rgba(0,0,0,0.5)', transform: `rotate(${rot * fl}deg) scaleX(${1 + hit}) scale(${p(t, start + 0.1 + i * 0.1, 0.35, back)})`}}>
+            <div style={{position: 'absolute', left: 0, right: 0, top: 22, textAlign: 'center', ...ar(40, 800, lit > 0 ? INK : WHITE)}}>{s}</div>
+            <svg width={44} height={44} style={{position: 'absolute', left: W / 2 - 22, top: 88, transform: `scale(${0.5 + 0.5 * Math.max(0, on)})`}}>
+              <circle cx={22} cy={22} r={19} fill={lit > 0 ? INK : on > 0 ? GOLD : 'none'} stroke={lit > 0 ? INK : on > 0 ? GOLD : 'rgba(255,255,255,0.3)'} strokeWidth={2.5} />
+              <path d="M13 22 L20 29 L32 15" fill="none" stroke={lit > 0 ? GOLDHI : INK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" opacity={Math.min(1, Math.max(0, on))} />
+            </svg>
+          </div>
+        );
+      })}
+      {lit > 0 ? <div style={{position: 'absolute', left: 90 + 900 * (1 - p(t, v + 0.45, 0.6, Easing.linear)) - 60, top: 855, width: 90, height: H, background: 'linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.55), rgba(255,255,255,0))', transform: 'skewX(-14deg)', opacity: p(t, v + 0.45, 0.6, Easing.linear) < 1 ? 1 : 0}} /> : null}
+      <div style={{position: 'absolute', left: 0, right: 0, top: 1050, textAlign: 'center', opacity: p(t, v + 0.4, 0.3), transform: `scale(${0.7 + 0.3 * p(t, v + 0.4, 0.35, back)})`}}>
+        <span style={{...mono(22, GOLD)}}>PASSED · 3 / 3</span>
       </div>
-      <div style={{position: 'absolute', left: 110, top: 1166, padding: '8px 34px', borderRadius: 30, background: `linear-gradient(180deg, ${GOLDHI}, ${GOLD})`, ...ar(46, 800, INK), transform: `rotate(-6deg) scale(${Math.max(0, stamp) * (1 + 0.03 * Math.sin(t * 5))})`, opacity: Math.min(1, Math.max(0, stamp * 2)), boxShadow: '0 0 60px rgba(227,195,124,0.7)'}}>نجح ✓</div>
     </>
   );
 };
 
-export const ICONS: Record<string, React.FC<VisProps>> = {player: Player, crowd: Crowd, hidden: Hidden, frame1: Frame1, steps: Steps, blocks: Blocks, ring: Ring, frame2: Frame2, result: Result};
+export const ICONS: Record<string, React.FC<VisProps>> = {player: Player, crowd: Crowd, hidden: Hidden, frame1: Frame1, steps: Steps, blocks: Blocks, ring: Ring, frame2: Frame2, result: Tiles};

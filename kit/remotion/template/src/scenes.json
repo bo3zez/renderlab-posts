@@ -29,7 +29,8 @@
       ]
      }
     }
-   ]
+   ],
+   "exit": "shrink"
   },
   {
    "icon": "crowd",
@@ -60,7 +61,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "rise",
+   "exit": "side"
   },
   {
    "icon": "hidden",
@@ -92,7 +95,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "tilt",
+   "exit": "zoom"
   },
   {
    "icon": "frame1",
@@ -144,7 +149,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "side",
+   "exit": "drop"
   },
   {
    "icon": "steps",
@@ -170,7 +177,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "zoom",
+   "exit": "swing"
   },
   {
    "icon": "blocks",
@@ -221,7 +230,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "swing",
+   "exit": "rise"
   },
   {
    "icon": "ring",
@@ -249,7 +260,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "drop",
+   "exit": "blur"
   },
   {
    "icon": "frame2",
@@ -289,7 +302,9 @@
       ]
      }
     }
-   ]
+   ],
+   "enter": "shrink",
+   "exit": "tilt"
   },
   {
    "icon": "result",
@@ -339,7 +354,8 @@
      },
      "size": 128
     }
-   ]
+   ],
+   "enter": "rise"
   }
  ]
 }
