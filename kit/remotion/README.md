@@ -32,7 +32,7 @@ bash render.sh          # writes out/silent.mp4 (about 2 minutes for 30 seconds)
 
 - Node 22 and npm work in the workspace. Remotion is pinned to 4.0.549.
 - Remotion normally downloads its own browser; that download is blocked here. `render.sh` passes the Chromium that Playwright already has (`--browser-executable`). Set `RL_BROWSER` to another Chrome path if needed.
-- Tajawal comes from the npm package `@fontsource/tajawal`, imported in `src/index.tsx`. The mono label uses DejaVu Sans Mono, which is on the machine.
+- Tajawal comes from the npm package `@fontsource/tajawal`, imported in `src/index.tsx`. Both the Arabic and the Latin subsets are imported, so English words inside a headline (3D, CGI) use Tajawal too. The mono label uses DejaVu Sans Mono, which is on the machine.
 - The render is video only (`--muted`). The voiceover is added afterwards.
 - A quick preview: `npx remotion render src/index.tsx Reel out/prev.mp4 --codec=h264 --crf=26 --muted --scale=0.4 --log=error --browser-executable=<chrome>`.
 
@@ -82,7 +82,7 @@ Saud, 2026-12-12: "لا تعيد نفس فكره… ولا اشكال نفسها
 - The reel ends on the last scene and fades. No Render Lab logo card, in the video or on the cover.
 - Text speaks to a brand owner directly (إعلانك، منتجك، براندك), never tied to one product category.
 - The topic word is said once or twice at most. Every sentence is clear on its own. Write "أول ثواني", not "ثانيتين".
-- Voice: `caR1ean8HmDCDRjILJ9o` (Ahmed Al-Nuaimi), model eleven_v4, one take. Never `KJe6YIQ4MHI94EGaDZC7`.
+- Voice: `caR1ean8HmDCDRjILJ9o` (Ahmed Al-Nuaimi), model eleven_v4, one take. Never `KJe6YIQ4MHI94EGaDZC7`. The script is spoken Kuwaiti, as a person talking and not an announcer (قولي، دز لي، شنو، حق، تبي), and the speech prompt opens with a casual direction such as `[casual, conversational, like talking to a friend]` (Saud, 2026-12-13).
 - Every reel is published with a cover: the strongest frame of the first scene, with the hook words fully on screen.
 - Read `kit/STYLE.md` (section "دروس من سعود") before writing: newer corrections are added there and override this file.
 
