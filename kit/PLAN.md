@@ -1,6 +1,8 @@
 # NOTE: from 2026-12-13 to 2026-12-26 the 14-day plan in plan14/PLAN.md replaces the table below.
 # In that period there is no Friday post and no carousel: a task that runs on a Friday (or on any day other than Sunday, Tuesday, Thursday, Saturday) between those dates posts nothing, reports that in one line, and stops. Saud confirmed on 2026-12-12: follow that schedule.
 
+# From 2026-12-14 (Saud): Sunday, Tuesday and Thursday are motion graphics reels and only those days; Saturday is a CGI product ad when one is ready, otherwise a text carousel; no other posting days. TASK-REELS.md is the procedure. The table below is older and no longer in force.
+
 # Weekly posting plan (set by Saud, 2026-12-11)
 
 Saud's words: every post goes out on the schedule with no involvement from him and no questions; he has approved all scheduled posts in advance and wants to see results on Instagram.
