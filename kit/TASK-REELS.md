@@ -1,6 +1,6 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-13 (independent review before publishing).
+Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief for every reel, kit/BRIEF.md).
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
@@ -18,7 +18,7 @@ From 2026-12-13 to 2026-12-26 Saud's own 14-day plan is in force: one reel on Su
 ## Start (every stage)
 
 1. Work out today's date and weekday in Asia/Kuwait. If today is not Sunday, Tuesday, Thursday or Saturday, do nothing and stop.
-2. Read kit/README.md, kit/STYLE.md (all of its section "دروس من سعود": it holds Saud's corrections and overrides anything older), kit/POSTED.md and kit/plan14/PLAN.md. If POSTED.md already has a line for today's date, do nothing, say so and stop.
+2. Read kit/README.md, kit/STYLE.md (all of its section "دروس من سعود": it holds Saud's corrections and overrides anything older), kit/POSTED.md, kit/BRIEF.md and kit/plan14/PLAN.md. kit/BRIEF.md is Saud's standing brief of 2026-12-14 for every reel: its goal, audience, limits and its one CTA come before the plan's table and before TOPICS.md. If POSTED.md already has a line for today's date, do nothing, say so and stop.
 3. Open today's package kit/plan14/<date>.md if it exists and read its status line. The status is one of:
    - `HOLD`: Saud is looking at this reel himself. Every stage does nothing and reports that in one line.
    - `READY`: a finished video that Saud saw and released himself. MAKE, REVIEW and FIX do nothing. PUBLISH publishes it.
@@ -37,8 +37,13 @@ Runs when the package has no status line or does not exist. With any other statu
 
 ### What today's reel says
 
-- Dates 2026-12-13 to 2026-12-26: find today's reel in the table of kit/plan14/PLAN.md and follow that file, including its rules. If the package exists without a status line, use its voiceover text, caption and hashtags exactly as written and build the scenes it describes. If the file does not exist, write the package as PLAN.md describes under "What each reel needs" (hook and idea in Saud's words from the table; the ending as PLAN.md's rules now say), save it as kit/plan14/<date>.md, and go on.
-- Dates after 2026-12-26: the 14-day plan is over. Take the first unused topic in kit/reel/TOPICS.md, write a 30 second script on the eight blocks of kit/skills/reel-8-blocks/SKILL.md with general advice to a brand owner, a caption of two short lines, no hashtags and no line asking people to follow, comment or message, and save it as a package kit/plan14/<date>.md in the same format. Say in the report that the 14-day plan has ended and no new plan has been set.
+From 2026-12-14 every reel is created from scratch under kit/BRIEF.md. Read it whole before you think of an idea. You choose the idea, the topic, the scenes, the words and the length (20 to 30 seconds); nobody approves an idea or a script first.
+
+- If today's package exists without a status line, use its voiceover text, caption and hashtags exactly as written and build the scenes it describes.
+- Otherwise invent today's reel. The table of kit/plan14/PLAN.md and the list in kit/reel/TOPICS.md are material you may draw on when one of their lines serves the brief; neither is binding any more, and a general lesson with no link to what renderlab.kw does for the owner is exactly what the brief rejects. Check kit/remotion/USED.md so the idea is not one an earlier reel used.
+- Write the script on the eight blocks of kit/skills/reel-8-blocks/SKILL.md. The Hook speaks to a Gulf brand owner about himself in the first words. The last block is the brief's one CTA: اكتب «سعر».
+- Write the package kit/plan14/<date>.md in the format of 2026-12-13.md: title line, voiceover, scene table by seconds with the on-screen words, caption (with one question for the comments, ending on the invitation to write «سعر»), three to five Gulf and brand hashtags, a story idea for Saud, and the USED block. Then go on.
+- Dates after 2026-12-26 work the same way. Posting days stay Sunday, Tuesday, Thursday and Saturday until Saud sets another plan; say once in the report of 2026-12-27 that the 14-day plan has ended.
 
 ### Making the reel
 
@@ -48,8 +53,8 @@ The picture is made with Remotion in the look Saud adopted on 2026-12-13. Copy k
 2. Get the word timings and write src/words.json and src/scenes.json in the format of the README: for each scene an icon, a two-part English label, its heads (one or two headline lines each, with the accent words), its cue words and its `enter` and `exit` moves.
 3. Read kit/remotion/USED.md, including its "Motion ledger". Saud's first rule (2026-12-13) is that motions never repeat and that you invent new ones: the main motion of every scene must be absent from the ledger and different from the other scenes, and each scene gets its own `enter` and `exit` move, as point 5 of "Every reel is different" in the README says. Then write the visuals in src/icons.tsx as the README describes: one dark stage, gold as the only accent, every visual an interface or a diagram (cards, lists, steps, bars, dots, blocks, rings, chips), a different kind of visual in every scene, the first scene alive from the first frame with a visible change before the hook sentence ends. No pictorial drawings, no 3D objects, no cream or gold full screens. People only as dots or pins. No counting numbers of views, likes or followers, no logo of Render Lab or of any real brand or app, no women, no faces, no hands, no perfume.
 4. Render a preview, pull the first frame and two frames per scene and look at them. If the first frame is weak or empty, two scenes look alike, text is cut off or sits on a visual, a scene is empty, something sits under y 1330, or a frame looks like a reel listed in USED.md, fix it. Then render with `bash render.sh` and check once more. Before you hand over, read kit/REVIEW.md and check your reel against its ten points yourself: the reviewer will use exactly that list.
-5. Add the audio and upload as kit/reel/README.md describes.
-6. Cover: take the strongest frame of the first scene, with the hook words fully on screen, save it as a JPEG, open it and check it has no logo and no cut-off text. Push it on a branch named post-<date> so it has a raw.githubusercontent.com URL.
+5. Add the audio and upload as kit/reel/README.md describes, with its loudness step: the brief asks for a voice that is clear and loud enough. Write the measured loudness in the package as `loudness:`.
+6. Cover: take the strongest frame of the first scene, with the hook words fully on screen and inside the centre 3:4 area (y 240 to 1680), save it as a JPEG, open it and check it has no logo and no cut-off text. Push it on a branch named post-<date> so it has a raw.githubusercontent.com URL.
 7. Hand over: save icons.tsx, scenes.json and words.json under kit/remotion/reels/<date>/. In the package, put `STATUS: REVIEW` as the third line, with `video_url:` and `cover_url:` under it, and add a section "## Motions of this reel" listing each scene's main motion in one line (the reviewer compares them with the ledger; they are added to the ledger only after publishing). Do NOT publish.
 
 If the reel cannot be brought to standard after the second full render, or the voiceover, audio or upload step fails, leave the package without a status line, and say in the report exactly what failed. Nothing will be published today.
@@ -90,7 +95,8 @@ A statement, never a question, as short as the stage:
 ## Rules
 
 - Only the PUBLISH stage publishes. MAKE, REVIEW and FIX never call a publish action.
-- No video asks for a follow, in the voice, on screen or in the caption (Saud, 2026-12-12). A line that asks people to comment a word or to message is allowed only where kit/plan14/PLAN.md still keeps it for that day's reel after its rules are applied, in the caption and the last scene. Nowhere else.
+- One request per reel and only one (Saud, 2026-12-14, kit/BRIEF.md): اكتب «سعر», as the last spoken sentence, on screen in the last scene, and as the last line of the caption. No follow ask (Saud, 2026-12-12), no «راسلني», no save or share ask, no second keyword, anywhere.
+- No name of Muse or of any AI tool in the video or the caption.
 - All public text in spoken Kuwaiti in Saud's dialect pattern from kit/STYLE.md. No exaggeration, no promise of followers or sales.
 - No prices. No statistic or number without a real, named source; otherwise state it as a principle without a number.
 - Never present a drawing as a finished client ad or as a real before and after. Real work is shown only from files Saud put in kit/plan14/assets/<date>/.

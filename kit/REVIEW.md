@@ -10,7 +10,7 @@ Do not read the maker's own notes about why the reel is good. Judge only what is
 
 ## What to open
 
-1. The package `kit/plan14/<date>.md` (or the package file the stage names): `video_url`, `cover_url`, the voiceover text, the caption.
+1. The package `kit/plan14/<date>.md` (or the package file the stage names): `video_url`, `cover_url`, the voiceover text, the caption. And `kit/BRIEF.md`, Saud's standing brief of 2026-12-14: the reel is judged against its goal and its fixed limits.
 2. The reel's sources in `kit/remotion/reels/<date>/`: `scenes.json`, `words.json`, `icons.tsx`.
 3. The rules: `kit/STYLE.md` (all of "دروس من سعود"), `kit/remotion/README.md` ("The look", "Every reel is different"), `kit/remotion/USED.md` with its "Motion ledger", and for a plan reel `kit/plan14/PLAN.md`.
 4. The video itself. In the Higgsfield sandbox: `curl` the `video_url`, run `ffprobe`, and pull frames as JPEGs 432 px wide: frame 0, then for every scene one frame 0.3 s after it starts, one in its middle and one 0.2 s before it ends (scene times come from `scenes.json` and `words.json`). Look at every frame (sandbox image_paths, four at a time).
@@ -21,16 +21,16 @@ Do not read the maker's own notes about why the reel is good. Judge only what is
 
 Mark each point PASS or FAIL. A point you could not check is marked NOT CHECKED with the reason; it is not a pass.
 
-1. **Hook.** Frame 0 already shows the first visual complete and the hook words; nothing is blurred or half arrived. Something visibly changes before the hook sentence ends.
+1. **Hook.** Frame 0 already shows the first visual complete and the hook words; nothing is blurred or half arrived. Something visibly changes before the hook sentence ends. The hook words speak to a Gulf brand owner about himself (his brand, his product, his place): a line that could be aimed at anyone anywhere fails.
 2. **Look v2.** One dark stage with a warm glow and dot grid, gold as the only accent, a mono English label over a white Arabic headline with gold words, visuals that are interfaces or diagrams. No pictorial drawing, no 3D object, no cream or gold full screen, no second accent colour.
 3. **A different visual in every scene.** No two scenes of this reel use the same kind of component, and no main visual is one that `USED.md` lists for the last 8 reels.
 4. **New motion.** Compare each scene's main motion (from `icons.tsx` and the frames) with the "Motion ledger": none may already be there, and no two scenes share one. `enter` and `exit` in `scenes.json` are not the same for two scenes in a row. For a package that is already listed in the ledger (its own lines), ignore its own lines.
-5. **Text on screen.** No line cut at an edge, no text on top of a visual, nothing under y 1330, every headline readable, Arabic spelled as in the package, the headline of each scene made of the words spoken in it.
-6. **Words.** Spoken Kuwaiti like a person talking, not an announcer and not فصحى (STYLE lesson 27). No follow ask anywhere. No «اكتب إعلان… رأيي بإعلانك». No ask to message or comment unless `PLAN.md` keeps it for this date after its rules. No price. No number or statistic stated as fact without a named source. The topic word (إعلان and its forms) is not hammered: flag it if it is said more than three times. Every sentence is clear on its own.
+5. **Text on screen.** Read the frames alone, without the voiceover text: each scene's point must be understood with the sound off. All words and key visuals between y 270 and y 1330, 70 px from the sides, nothing important in the right 150 px below y 1000. No line cut at an edge, no text on top of a visual, nothing under y 1330, every headline readable, Arabic spelled as in the package, the headline of each scene made of the words spoken in it.
+6. **Words.** Spoken Kuwaiti like a person talking, not an announcer and not فصحى (STYLE lesson 27). Exactly one request in the whole reel: اكتب «سعر», as the last spoken sentence and on screen in the last scene. No follow ask, no «راسلني», no save or share ask, no second keyword, no «اكتب إعلان… رأيي بإعلانك». No price and no package. No name of Muse or of any AI tool. No number or statistic stated as fact without a named source. The topic word (إعلان and its forms) is not hammered: flag it if it is said more than three times. Every sentence is clear on its own.
 7. **What is shown.** No woman, face or hand, no women's product, no perfume, no logo of Render Lab or of a real brand or app, no counter of views, likes or followers, no drawing presented as a client's finished ad.
-8. **The file.** 1080x1920, video and audio streams present, length within the package's range (a plan reel: 30 to 36 s), the voice ends at least 1 s before the video ends, the last second fades. The transcript has every sentence of the package and no extra one.
-9. **Cover and caption.** The cover opens (HTTP 200), is the first scene with the hook words complete, and has no logo. The caption says what the reel says, has five hashtags at most and no follow ask.
-10. **Idea.** The reel's core advice is not advice an earlier reel in `USED.md` already gave.
+8. **The file.** 1080x1920, video and audio streams present, length between 20 and 32 s, the voice ends at least 1 s before the video ends, the last second fades. Loudness: run `ffmpeg -i <file> -af loudnorm=print_format=summary -f null -` in the sandbox; "Input Integrated" must be between -16 and -12 LUFS. The transcript has every sentence of the package and no extra one.
+9. **Cover and caption.** The cover opens (HTTP 200), is the first scene with the hook words complete, and has no logo. Its hook words sit inside the centre 3:4 area (y 240 to 1680). The caption says what the reel says, contains one question a brand owner can answer in a comment, and its last line invites him to write «سعر», with no other request. Three to five hashtags, about the Gulf and brands, none general.
+10. **Idea.** The reel's idea is not one an earlier reel in `USED.md` already used. And it serves the brief: by the end a brand owner knows what renderlab.kw does for him and why he would write «سعر». A general lesson with no link to the service fails.
 
 ## Verdict
 
