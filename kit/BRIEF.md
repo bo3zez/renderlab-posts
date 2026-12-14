@@ -14,7 +14,7 @@ These are Saud's numbers, as he gave them. Do not repeat them in public text.
 
 ## The one goal
 
-A reel that stops a Gulf brand owner in the first moment, keeps him to the end, gets him to interact, makes him understand what renderlab.kw does for him, and leads him to write «سعر».
+A reel that stops a Gulf brand owner in the first moment, keeps him to the end, gets him to interact, makes him understand what renderlab.kw does for him, and leads him to the reel's one request (follow, or write «سعر»: see limit 7).
 
 The account is renderlab.kw: CGI and 3D product ads for brands in the Gulf, with no shooting and no studio.
 
@@ -29,12 +29,12 @@ Make the Gulf targeting visible, so the reel is not served to a general Arab aud
 
 ## Creative freedom
 
-You choose everything: the idea, the topic, the style, the scenes, the on-screen words, the voice, the length and the way it is made. Do not wait for Saud to set any creative element, and do not limit yourself to an earlier reel, an earlier topic or an example in this kit. Make the strongest thing you can think of for stopping the scroll and getting interaction. Do not send him an idea or a script for approval: make the reel and hand it to the reviewer.
+You choose everything: the idea, the topic, the style, the scenes, the on-screen words, the voice, the length and the way it is made. No music: Saud said on 2026-12-14 "لا تحط موسيقى"; the sound is the voice only. Do not wait for Saud to set any creative element, and do not limit yourself to an earlier reel, an earlier topic or an example in this kit. Make the strongest thing you can think of for stopping the scroll and getting interaction. Do not send him an idea or a script for approval: make the reel and hand it to the reviewer.
 
 What the last reels did wrong, so do the opposite:
 - They taught a general lesson. A reel now sells an outcome: what the owner gets from renderlab.kw, what it saves him, what his product looks like after, how easy ordering is. Advice may appear only as the way into that.
 - They opened slowly for a stranger. The first 3 seconds decide: the first frame and the first words must be about HIM and must make a claim, a contrast or a question he cannot leave unanswered. No warm-up, no title card, no logo.
-- They asked for nothing. Every reel now ends with one request (below).
+- They asked for nothing. Every reel now ends with one request on screen (limit 7 below).
 
 Length: your choice, between 20 and 30 seconds. Saud called anything under 20 seconds too short; with this skip rate, do not go past 30.
 
@@ -46,7 +46,7 @@ Length: your choice, between 20 and 30 seconds. Saud called anything under 20 se
 4. The voice is clear and loud enough: the final audio is normalised (see kit/reel/README.md) and checked.
 5. No price and no package anywhere. The price is given in private, per project.
 6. No name of Muse or of any AI tool, in the video or in the caption.
-7. One CTA only, at the end: اكتب «سعر». It is the last spoken sentence, it is on screen in the last scene, and it closes the caption. No other request anywhere in the reel or caption: no follow, no save, no share, no «راسلني», no second keyword.
+7. One request only, shown at the end and never spoken (Saud, 2026-12-14, second message: "لا تذكر كل مره سعر، اذكر مثلا تابعني بدون ما ينذكر بصوت في نهايه فيديو"). The request is written on screen in the last scene and is the last line of the caption; the voice never says it, so the voiceover ends on the reel's point. It changes from reel to reel: «تابعني» with the reason a brand owner would follow, or اكتب «سعر», or another single light request of the same kind. Never the same request two reels in a row, and «سعر» in at most one reel out of any three in a row. Write the one you chose in the package as `cta:`; read the `cta:` lines of the last three packages in kit/plan14/ before choosing. No second request anywhere in the reel or caption, and no «راسلني».
 8. Instagram's interface must not cover anything: all words and key visuals stay between y 270 and y 1330, at least 70 px from the left and right edges, and nothing important sits in the right 150 px below y 1000 (the buttons column).
 
 Rules from before that still hold: no women, no women's products, no perfume, no faces or hands; no number or statistic without a named source; no promise of followers or sales; never present a drawing as a finished client ad or as a real before and after. Real work is shown only from files Saud put in kit/plan14/assets/<date>/. With no real footage, the reel proves the craft through its own design and motion.
@@ -55,8 +55,8 @@ Rules from before that still hold: no women, no women's products, no perfume, no
 
 1. The final MP4 (`video_url`).
 2. A cover in the same identity (`cover_url`): the hook words complete and large, inside the centre 3:4 area of the frame (y 240 to 1680) so the profile grid does not cut them.
-3. A caption ready to post: it opens on the reel's point, contains one question that a brand owner can answer in a comment, and its last line is the invitation to write «سعر». Spoken Kuwaiti, no price, no tool name.
+3. A caption ready to post: it opens on the reel's point, contains one question that a brand owner can answer in a comment, and its last line is the reel's one request (the same as on screen). Spoken Kuwaiti, no price, no tool name.
 4. Few hashtags, three to five, specific to the Gulf and to brands (for example brands in Kuwait or Saudi Arabia, Gulf projects, product ads). No general Arabic or general design hashtags.
 5. A story idea for the same day, for Saud to post himself.
 
-Saud answers the people who write «سعر» himself. The tasks never reply to comments or messages.
+Saud answers the people who write «سعر» or comment himself. The tasks never reply to comments or messages.

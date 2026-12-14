@@ -1,6 +1,6 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief for every reel, kit/BRIEF.md).
+Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief for every reel, kit/BRIEF.md; the request is on screen only, changes from reel to reel, and there is no music).
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
@@ -41,8 +41,8 @@ From 2026-12-14 every reel is created from scratch under kit/BRIEF.md. Read it w
 
 - If today's package exists without a status line, use its voiceover text, caption and hashtags exactly as written and build the scenes it describes.
 - Otherwise invent today's reel. The table of kit/plan14/PLAN.md and the list in kit/reel/TOPICS.md are material you may draw on when one of their lines serves the brief; neither is binding any more, and a general lesson with no link to what renderlab.kw does for the owner is exactly what the brief rejects. Check kit/remotion/USED.md so the idea is not one an earlier reel used.
-- Write the script on the eight blocks of kit/skills/reel-8-blocks/SKILL.md. The Hook speaks to a Gulf brand owner about himself in the first words. The last block is the brief's one CTA: اكتب «سعر».
-- Write the package kit/plan14/<date>.md in the format of 2026-12-13.md: title line, voiceover, scene table by seconds with the on-screen words, caption (with one question for the comments, ending on the invitation to write «سعر»), three to five Gulf and brand hashtags, a story idea for Saud, and the USED block. Then go on.
+- Write the script on the eight blocks of kit/skills/reel-8-blocks/SKILL.md. The Hook speaks to a Gulf brand owner about himself in the first words. The last block (CTA) is NOT spoken: the voiceover ends on the summary, and the request appears only as on-screen words in the last scene, as limit 7 of the brief says (it changes from reel to reel; «سعر» is not used every time).
+- Write the package kit/plan14/<date>.md in the format of 2026-12-13.md: title line, voiceover, scene table by seconds with the on-screen words, a `cta:` line with the one request chosen, caption (with one question for the comments, ending on that same request), three to five Gulf and brand hashtags, a story idea for Saud, and the USED block. Then go on.
 - Dates after 2026-12-26 work the same way. Posting days stay Sunday, Tuesday, Thursday and Saturday until Saud sets another plan; say once in the report of 2026-12-27 that the 14-day plan has ended.
 
 ### Making the reel
@@ -95,7 +95,8 @@ A statement, never a question, as short as the stage:
 ## Rules
 
 - Only the PUBLISH stage publishes. MAKE, REVIEW and FIX never call a publish action.
-- One request per reel and only one (Saud, 2026-12-14, kit/BRIEF.md): اكتب «سعر», as the last spoken sentence, on screen in the last scene, and as the last line of the caption. No follow ask (Saud, 2026-12-12), no «راسلني», no save or share ask, no second keyword, anywhere.
+- One request per reel and only one (Saud, 2026-12-14, kit/BRIEF.md limit 7): on screen in the last scene and as the last line of the caption, never spoken. It changes from reel to reel («تابعني», «سعر», or another single light request); «سعر» is not used every time. This replaces the older rule of 2026-12-12 that banned a follow ask: a written «تابعني» at the end is now allowed, a spoken one is not. No «راسلني» and no second request anywhere.
+- No music in any reel (Saud, 2026-12-14). The sound is the voice only.
 - No name of Muse or of any AI tool in the video or the caption.
 - All public text in spoken Kuwaiti in Saud's dialect pattern from kit/STYLE.md. No exaggeration, no promise of followers or sales.
 - No prices. No statistic or number without a real, named source; otherwise state it as a principle without a number.
