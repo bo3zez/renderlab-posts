@@ -1,12 +1,12 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief, kit/BRIEF.md; the request is on screen only and changes from post to post; no music; motion reels on Sunday, Tuesday and Thursday only, Saturday is a CGI ad or a carousel).
+Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief, kit/BRIEF.md; the request is on screen only and changes from post to post; no music; motion reels on Sunday, Tuesday and Thursday only; Monday, Friday and Saturday are a CGI ad or a carousel; Wednesday is empty).
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
 ## The plan and the day
 
-Posting days are Sunday, Tuesday, Thursday and Saturday, published around 7 PM Kuwait time. No posts on other days. Saud set the kinds on 2026-12-14 and they are fixed: Sunday, Tuesday and Thursday are motion graphics reels (the stages below); Saturday is never a motion reel: it is a CGI product ad when one is ready, otherwise a text carousel (section "Saturday").
+Posting days are every day except Wednesday, published around 7 PM Kuwait time. No post on Wednesday. Saud set the kinds on 2026-12-14 and they are fixed: Sunday, Tuesday and Thursday are motion graphics reels (the stages below); Monday, Friday and Saturday are never a motion reel: each is a CGI product ad when one is ready, otherwise a text carousel (section "Monday, Friday and Saturday").
 
 | Stage | Starts (Asia/Kuwait) | Does |
 |---|---|---|
@@ -17,7 +17,7 @@ Posting days are Sunday, Tuesday, Thursday and Saturday, published around 7 PM K
 
 ## Start (every stage)
 
-1. Work out today's date and weekday in Asia/Kuwait. If today is not Sunday, Tuesday, Thursday or Saturday, do nothing and stop.
+1. Work out today's date and weekday in Asia/Kuwait. If today is Wednesday, do nothing and stop.
 2. Read kit/README.md, kit/STYLE.md (all of its section "دروس من سعود": it holds Saud's corrections and overrides anything older), kit/POSTED.md, kit/BRIEF.md and kit/plan14/PLAN.md. kit/BRIEF.md is Saud's standing brief of 2026-12-14 for every reel: its goal, audience, limits and its one CTA come before the plan's table and before TOPICS.md. If POSTED.md already has a line for today's date, do nothing, say so and stop.
 3. Open today's package kit/plan14/<date>.md if it exists and read its status line. The status is one of:
    - `HOLD`: Saud is looking at this reel himself. Every stage does nothing and reports that in one line.
@@ -27,7 +27,7 @@ Posting days are Sunday, Tuesday, Thursday and Saturday, published around 7 PM K
    - `FIX`: the reviewer found faults; they are listed in the package under "## Review".
    - `REJECTED`: failed its second review. Nothing is published today.
    - no status line or no file: nothing has been made yet.
-4. Do your stage below, and only it. On a Saturday, do your stage as the section "Saturday (not a motion day)" describes it instead of the reel stages. Then commit your changes to the kit branch and push.
+4. Do your stage below, and only it. On a Monday, Friday or Saturday, do your stage as the section "Monday, Friday and Saturday (not motion days)" describes it instead of the reel stages. Then commit your changes to the kit branch and push.
 
 A stage that finds a status it has nothing to do with (for example FIX finding APPROVED) stops and reports one line. That is normal, not an error.
 
@@ -88,11 +88,11 @@ Publish once with the Windsor.ai connector: execute_action, connector "instagram
 
 Records: add a line to kit/POSTED.md (date, type, topic, media id); add this reel's block to kit/remotion/USED.md (advice given, visuals, motion) and every main motion of the reel to its "Motion ledger" (for the package of 2026-12-13 the ledger lines are already there: do not add them twice); for a reel from TOPICS.md move the topic to the used list. Commit to the kit branch and push. Then, in the content schedule sheet https://claude.ai/artifact/DV7zW2Krr98cbVaoPH4Acr (sheet "جدول النشر"; read the Claude Docs guide topic "topic.sheets" first), set today's row status (F) to "نزل", and its content (D) when the package says so.
 
-## Saturday (not a motion day)
+## Monday, Friday and Saturday (not motion days)
 
-Saud, 2026-12-14: "ما ابي كل يوم موشن قرافيك، ايام محدده ما تخرج عنها". He chose the motion days himself: Sunday, Tuesday and Thursday. A motion graphics reel is never made or published on any other day. For Saturday he chose a CGI product ad, and a text carousel when there is none.
+Saud, 2026-12-14: "ما ابي كل يوم موشن قرافيك، ايام محدده ما تخرج عنها". He chose the motion days himself: Sunday, Tuesday and Thursday. A motion graphics reel is never made or published on any other day. For Saturday he chose a CGI product ad, and a text carousel when there is none; the same day he added Monday and Friday as posting days of that same kind ("يومين نشر لغير الموشن"). No two carousels in a row are of the same type.
 
-### Saturday MAKE (14:36)
+### Non-motion MAKE (14:36)
 
 1. If today's package kit/plan14/<date>.md exists with `STATUS: READY` and a `video_url`, it is a CGI product ad that was made and approved in a chat session with Saud. Do nothing and report one line.
 2. Never generate video with Higgsfield in a scheduled task and spend no credits. A CGI ad is made in chat, where Saud sees the cost before any credit is spent (his project rule: review before spending any credit).
@@ -103,7 +103,7 @@ Saud, 2026-12-14: "ما ابي كل يوم موشن قرافيك، ايام مح
    - Build, open sheet.jpg and look at every slide: no cut text, nothing overflowing. Push the JPEGs on a branch named post-<date>.
    - Write the package kit/plan14/<date>.md: title line, `STATUS: REVIEW` as the third line, `type: carousel`, `image_urls:` (the raw.githubusercontent.com URLs in order), `cta:`, the slides' text, the caption and hashtags, a story idea. Do NOT publish.
 
-### Saturday REVIEW (16:36)
+### Non-motion REVIEW (16:36)
 
 Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Review" section. You did not make it. Open every image URL and look at it, then write a "## Review (round 1, <time>)" section with PASS or FAIL for each point and set `STATUS: APPROVED` or `STATUS: FIX`:
 1. Every slide opens (HTTP 200), is 1080x1350, and no text is cut or overflowing.
@@ -113,7 +113,7 @@ Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Re
 5. Exactly one request, in the caption's last line, equal to `cta:`, not the same as the previous post's request, and «سعر» in at most one of any three posts in a row.
 6. The caption has one question, three to five Gulf and brand hashtags, and the topic is not one POSTED.md already has.
 
-### Saturday PUBLISH (18:36)
+### Non-motion PUBLISH (18:36)
 
 - `READY` with a `video_url`: publish it as a reel, exactly as in "Publishing" below.
 - `APPROVED` with `type: carousel`: publish once with execute_action, connector "instagram", action "create_carousel_post", account "17841441040401822", params image_urls (in order) and caption (the package's caption and hashtags). Then remove the images from the post-<date> branch and do the records (POSTED.md, the schedule sheet row: type كاروسيل, the topic, status "نزل").

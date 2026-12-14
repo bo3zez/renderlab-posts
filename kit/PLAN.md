@@ -1,7 +1,7 @@
 # NOTE: from 2026-12-13 to 2026-12-26 the 14-day plan in plan14/PLAN.md replaces the table below.
 # In that period there is no Friday post and no carousel: a task that runs on a Friday (or on any day other than Sunday, Tuesday, Thursday, Saturday) between those dates posts nothing, reports that in one line, and stops. Saud confirmed on 2026-12-12: follow that schedule.
 
-# From 2026-12-14 (Saud): Sunday, Tuesday and Thursday are motion graphics reels and only those days; Saturday is a CGI product ad when one is ready, otherwise a text carousel; no other posting days. TASK-REELS.md is the procedure. The table below is older and no longer in force.
+# From 2026-12-14 (Saud): Sunday, Tuesday and Thursday are motion graphics reels and only those days; Monday, Friday and Saturday are each a CGI product ad when one is ready, otherwise a text carousel; Wednesday is empty. TASK-REELS.md is the procedure and the three stage tasks (make 14:36, review 16:36, publish 18:36) do every post. Any other task that reads this file posts NOTHING, on any day: report that in one line and stop. The table below is older and no longer in force.
 
 # Weekly posting plan (set by Saud, 2026-12-11)
 
