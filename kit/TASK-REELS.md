@@ -45,7 +45,7 @@ From 2026-12-14 every reel is created from scratch under kit/BRIEF.md. Read it w
 - Otherwise invent today's reel. The table of kit/plan14/PLAN.md and the list in kit/reel/TOPICS.md are material you may draw on when one of their lines serves the brief; neither is binding any more, and a general lesson with no link to what renderlab.kw does for the owner is exactly what the brief rejects. Check kit/remotion/USED.md so the idea is not one an earlier reel used.
 - Write the script on the eight blocks of kit/skills/reel-8-blocks/SKILL.md. The Hook speaks to a Gulf brand owner about himself in the first words. The last block (CTA) is NOT spoken: the voiceover ends on the summary, and the request appears only as on-screen words in the last scene, as limit 7 of the brief says (it changes from reel to reel; «سعر» is not used every time).
 - Write the package kit/plan14/<date>.md in the format of 2026-12-13.md: title line, voiceover, scene table by seconds with the on-screen words, a `cta:` line with the one request chosen, caption (with one question for the comments, ending on that same request), three to five Gulf and brand hashtags, a story idea for Saud, and the USED block. Then go on.
-- Dates after 2026-12-26 work the same way. Posting days stay Sunday, Tuesday, Thursday and Saturday until Saud sets another plan; say once in the report of 2026-12-27 that the 14-day plan has ended.
+- Dates after 2026-12-26 work the same way. The motion days stay Sunday, Tuesday and Thursday until Saud sets another plan; say once in the report of 2026-12-27 that the 14-day plan has ended.
 
 ### Making the reel
 
