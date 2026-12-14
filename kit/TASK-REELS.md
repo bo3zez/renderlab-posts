@@ -1,6 +1,6 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Three scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, PUBLISH. The task's own prompt says which stage it is. A fourth stage, FIX, is written below but has no scheduled task yet (it waits for Saud's approval): until it has one, a reel the reviewer marks `STATUS: FIX` is not published that day and Saud is told why. It is maintained here so that Saud's corrections reach every task at once. Last change: 2026-12-14 (Saud's standing brief, kit/BRIEF.md; the request is on screen only and changes from post to post; no music; motion reels on Sunday, Tuesday and Thursday only; Monday, Friday and Saturday are a CGI ad or a carousel; Wednesday is empty).
+Four scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, FIX, PUBLISH. The task's own prompt says which stage it is. It is maintained here so that Saud's corrections reach every task at once. Saud, 2026-12-14 evening, after a carousel was held back for one word: «عدل نظام مانبي شغل يوقف» and «المراجع يرفض وانت مفروض تعدل وترده على مراجع». So a reviewer's FIX no longer ends the day: the faults are fixed, the post goes back to a reviewer who did not fix it, and it is published when approved (section "The fix loop"). Last change: 2026-12-14 evening (the fix loop; the FIX stage is scheduled at 17:36; Saud's standing brief, kit/BRIEF.md; the request is on screen only and changes from post to post; no music; motion reels on Sunday, Tuesday and Thursday only; Monday, Friday and Saturday are a CGI ad or a carousel; Wednesday is empty).
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
@@ -12,8 +12,8 @@ Posting days are every day except Wednesday, published around 7 PM Kuwait time. 
 |---|---|---|
 | MAKE | 14:36 | makes the reel, sets `STATUS: REVIEW` |
 | REVIEW | 16:36 | a run that did not make it checks it: `STATUS: APPROVED` or `STATUS: FIX` |
-| FIX | 17:36, not scheduled yet | only if the status is FIX: applies the listed fixes, sets `STATUS: REVIEW` again |
-| PUBLISH | 18:36 | publishes what is approved; reviews a fixed reel a second time first |
+| FIX | 17:36 | only if the status is FIX: applies the listed fixes, sets `STATUS: REVIEW` again |
+| PUBLISH | 18:36 | publishes what is approved; reviews a fixed post again first; if anything is still marked FIX, runs the fix loop itself and then publishes |
 
 ## Start (every stage)
 
@@ -75,12 +75,26 @@ Rebuild the project from kit/remotion/template and the reel's sources in kit/rem
 
 If a fix cannot be done, leave `STATUS: FIX`, say why under the review, and report it.
 
+## The fix loop (Saud, 2026-12-14)
+
+Saud: «المراجع يرفض وانت مفروض تعدل وترده على مراجع ويجيك». A FIX verdict is a list of work, not the end of the day.
+
+1. The fixer applies the numbered FIXES of the latest review exactly (section "Stage FIX", or "Non-motion FIX" for a carousel), writes one line per fix under the review, and sets `STATUS: REVIEW`.
+2. The post goes back to a reviewer who neither made nor fixed it. In the 18:36 run that reviewer is the PUBLISH run itself when the 17:36 FIX task did the fixing. When the PUBLISH run did the fixing itself, the reviewer is a fresh agent it starts with the Agent tool: give it only the repository, the package path and the checklist (kit/REVIEW.md for a reel, the six points of "Non-motion REVIEW" for a carousel), never your opinion of the post, and tell it to change nothing and to return its review section. Write that section into the package as the next round.
+3. APPROVED: set `STATUS: APPROVED` and publish. FIX: back to step 1.
+4. The loop ends without a post only when the same post has failed four review rounds, or a fix cannot be done at all (a tool is down, the voiceover or the upload fails). Then set `STATUS: REJECTED`, publish nothing, and tell Saud in the report exactly which point still fails.
+
+The reviewer stays strict: the loop exists so that faults get fixed, never so that they get waved through. Nobody approves his own fix.
+
 ## Stage PUBLISH
 
 1. `READY` or `APPROVED`: publish (below).
-2. `REVIEW` with a round 1 review already in the package (a fixed reel): you did not make or fix this reel, so review it now as round 2, following kit/REVIEW.md. APPROVED: publish. FIX: set `STATUS: REJECTED`, publish nothing, and report the points that still fail.
-3. `REVIEW` with no review in the package (the REVIEW stage did not run): review it now as round 1. APPROVED: publish. FIX: set `STATUS: FIX`, publish nothing, and report the faults; there is no time left to fix today.
-4. `FIX`, `REJECTED`, `HOLD`, no status or no video: publish nothing and report the reason in one line.
+2. `REVIEW` with a review already in the package (a fixed post): you did not make or fix it, so review it now as the next round, following kit/REVIEW.md. APPROVED: publish. FIX: run the fix loop above from step 1, with yourself as the fixer.
+3. `REVIEW` with no review in the package (the REVIEW stage did not run): review it now as round 1. APPROVED: publish. FIX: run the fix loop, with yourself as the fixer.
+4. `FIX` (the FIX stage did not run or could not finish): run the fix loop from step 1, with yourself as the fixer.
+5. `REJECTED`, `HOLD`, no status or no video: publish nothing and report the reason in one line.
+
+A post published late the same evening is better than an empty day; do not skip the loop because it is past 7 PM.
 
 ### Publishing
 
@@ -113,12 +127,16 @@ Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Re
 5. Exactly one request, in the caption's last line, equal to `cta:`, not the same as the previous post's request, and «سعر» in at most one of any three posts in a row.
 6. The caption has one question, three to five Gulf and brand hashtags, and the topic is not one POSTED.md already has.
 
+### Non-motion FIX (17:36)
+
+Runs when the status is `FIX` and the package has `type: carousel`. Apply the numbered FIXES of the latest review exactly, and nothing else, in the carousel's JSON in kit/content/. Build, open the changed slides and look at them, push all slides on the post-<date> branch, update `image_urls:` and the slide text in the package, add one line per fix under the review, and set `STATUS: REVIEW`. Do not publish.
+
 ### Non-motion PUBLISH (18:36)
 
 - `READY` with a `video_url`: publish it as a reel, exactly as in "Publishing" below.
 - `APPROVED` with `type: carousel`: publish once with execute_action, connector "instagram", action "create_carousel_post", account "17841441040401822", params image_urls (in order) and caption (the package's caption and hashtags). Then remove the images from the post-<date> branch and do the records (POSTED.md, the schedule sheet row: type كاروسيل, the topic, status "نزل").
-- `REVIEW` with no review in the package: review it now as round 1 with the six points above; APPROVED: publish; FIX: publish nothing and report the faults.
-- Anything else: publish nothing and report the reason in one line.
+- `REVIEW` (with or without an earlier review) or `FIX`: handle it exactly as points 2 to 4 of "Stage PUBLISH" say, with the six points above as the checklist and "Non-motion FIX" as the way to fix: review or fix, send it back to a reviewer who did not fix it, and publish when approved (section "The fix loop").
+- `REJECTED`, `HOLD`, no status or no images: publish nothing and report the reason in one line.
 
 ## Reports
 
@@ -130,6 +148,7 @@ A statement, never a question, as short as the stage:
 
 - A motion graphics reel is made and published only on Sunday, Tuesday and Thursday (Saud, 2026-12-14). Never on another day, even to fill an empty day.
 - Only the PUBLISH stage publishes. MAKE, REVIEW and FIX never call a publish action.
+- A reviewer's FIX never ends the day by itself (Saud, 2026-12-14: «مانبي شغل يوقف»). It is fixed and reviewed again by someone who did not fix it, as "The fix loop" says. Only HOLD, REJECTED and a missing post stop a publish.
 - One request per reel and only one (Saud, 2026-12-14, kit/BRIEF.md limit 7): on screen in the last scene and as the last line of the caption, never spoken. It changes from reel to reel («تابعني», «سعر», or another single light request); «سعر» is not used every time. This replaces the older rule of 2026-12-12 that banned a follow ask: a written «تابعني» at the end is now allowed, a spoken one is not. No «راسلني» and no second request anywhere.
 - No music in any reel (Saud, 2026-12-14). The sound is the voice only.
 - No name of Muse or of any AI tool in the video or the caption.
@@ -138,6 +157,6 @@ A statement, never a question, as short as the stage:
 - Never present a drawing as a finished client ad or as a real before and after. Real work is shown only from files Saud put in kit/plan14/assets/<date>/.
 - Publish once. If a publish call returns an unclear error, do not call it again: say the outcome is unknown.
 - Never delete Instagram posts or comments, never reply to comments or messages, never send anything to a client, never start paid promotion.
-- Speech costs ElevenLabs credits: generate once per reel (once more only for a fix that changes the words). Spend no Higgsfield credits and no vidIQ credits; the Higgsfield sandbox is used only for files.
+- Speech costs ElevenLabs credits: generate once per reel (once more only for a fix that changes the words; at most two extra takes for one reel). Spend no Higgsfield credits and no vidIQ credits; the Higgsfield sandbox is used only for files.
 - Do not try another hosting site or another publishing route than the ones above.
 - The tasks are already scheduled. Do not create or change any scheduled task.

@@ -12,6 +12,33 @@ These are Saud's numbers, as he gave them. Do not repeat them in public text.
 - 40 to 67% of viewers skipped within the first 3 seconds.
 - His conclusion: the content was too educational and too abstract, so it was seen and scrolled past.
 
+## Update of 2026-12-14 evening (Saud's numbers and his conclusion; it comes before the reading above)
+
+Saud's numbers for the reel «سكّر الصوت… وشوف إعلانك», as he gave them. Do not repeat them in public text.
+- Morning: 134 views and no interaction. Evening: 1,227 views, 12 likes, 8 saves, 3 shares.
+- Still no comments, no profile visits and no new followers. Most of the audience is outside the Gulf.
+
+His conclusion: the practical test, where the viewer tries something on his own ad, worked and was saved. Do not drop that style. The problem is targeting and conversion, not the idea.
+
+What this changes for every reel from now on:
+- Keep the practical test as a tool: give the owner something he can try on his own product or account right now.
+- Join the test to a strong visual proof of what renderlab.kw can do. The screen shows the craft; it does not only explain.
+- Gulf signals from the first seconds, in the voice, in the on-screen words and in the caption, speaking to a Gulf brand owner directly.
+- The comment question is an easy choice (this or that, 1 or 2), not an open question: the reel had no comments.
+
+### The reel of Tuesday 2026-12-15 (Saud's own conditions)
+
+Full creative freedom in the idea and the making; Saud names no product and no field, so do not build the reel around one product category. His conditions:
+1. Gulf signals clear in the first seconds (voice, on-screen words, caption), addressed to a Gulf brand owner.
+2. The practical test combined with a strong visual proof of ability, not an abstract explanation.
+3. One easy choice question that draws a comment.
+4. One request, the last thing on screen and the last line of the caption: اكتب «سعر». Saud chose it himself for this date, so it stands although the post of 2026-12-14 also used «سعر»: limit 7's "not two in a row" does not apply to this reel, and the reviewer does not fail it for that. The request is still written, not spoken.
+5. Identity: black #0C0B0A, gold #C99A4A and #E3C37C, text #F4F1EA, Tajawal heavy; large words understood with the sound off; a clear voice.
+6. No price, no package, no name of any AI tool.
+7. Delivered: vertical MP4 1080x1920, a cover, a caption ready to post that ends on the «سعر» request, and few hashtags specific to the Gulf and to brands.
+
+After this reel the next two posts use a request other than «سعر».
+
 ## The one goal
 
 A reel that stops a Gulf brand owner in the first moment, keeps him to the end, gets him to interact, makes him understand what renderlab.kw does for him, and leads him to the reel's one request (follow, or write «سعر»: see limit 7).
