@@ -6,7 +6,7 @@ import data from './scenes.json';
 
 // Reel of 2026-12-15, "افتح حسابك الحين" (the account test), look v2. Eight visuals, each a different interface:
 // a grid of post tiles, a chute with two bins, a booking calendar, a drop zone, a build viewport,
-// a slatted panel, a wide shot frame, and a trace line with a comment bar.
+// a slatted panel, a camera path diagram, and a trace line with a comment bar.
 const c01 = (v: number) => Math.max(0, Math.min(1, v));
 
 // The product: a simple box in the accent colour. lid = opening angle, face = which side shows, detail = fine marks on the label.
@@ -349,8 +349,17 @@ const Blinds: React.FC<VisProps> = ({t, start}) => {
   );
 };
 
-// 7. A wide shot frame where the product performs: on cue 0 its lid lifts and light comes out, on cue 1 it turns through its side,
-// on cue 2 the shot pushes in on the label until its fine marks show.
+// 7. A camera path diagram (no card): the product stands free on the stage, a dashed rail curves toward it and a camera point
+// with its field of view rides the rail. On cue 0 the lid lifts and light comes out, on cue 1 the product turns through its side,
+// on cue 2 the camera travels down the rail, using it up, while the product grows until the label's fine marks show.
+// One move name at a time under the diagram.
+const RAIL: [number, number][] = [[200, 1130], [236, 962], [486, 958]];
+const railAt = (u: number): [number, number] => {
+  const a = (1 - u) * (1 - u);
+  const b = 2 * u * (1 - u);
+  const c = u * u;
+  return [a * RAIL[0][0] + b * RAIL[1][0] + c * RAIL[2][0], a * RAIL[0][1] + b * RAIL[1][1] + c * RAIL[2][1]];
+};
 const Perform: React.FC<VisProps> = ({t, start, cue}) => {
   const c0 = cue(0);
   const c1 = cue(1);
@@ -360,37 +369,75 @@ const Perform: React.FC<VisProps> = ({t, start, cue}) => {
   const sx = Math.cos(k2 * Math.PI * 2);
   const k3 = p(t, c2, 1.15, io);
   const phase = t >= c2 ? 2 : t >= c1 ? 1 : t >= c0 ? 0 : -1;
-  const blink = Math.sin(t * 7) > 0 ? 1 : 0.25;
+  const show = p(t, start + 0.1, 0.35);
+  const u = 0.06 + 0.52 * p(t, c2, 0.75, io);
+  const [cx, cy] = railAt(u);
+  const tx = 640 - 100 * k3;
+  const ty = 970;
+  const ang = Math.atan2(ty - cy, tx - cx);
+  const half = (0.2 + 0.03 * Math.sin(t * 5) + 0.16 * k3) ;
+  const len = Math.hypot(tx - cx, ty - cy) * 0.92;
+  const f1: [number, number] = [cx + len * Math.cos(ang - half), cy + len * Math.sin(ang - half)];
+  const f2: [number, number] = [cx + len * Math.cos(ang + half), cy + len * Math.sin(ang + half)];
+  const camOut = 1 - p(t, c2 + 0.38, 0.3);
+  const names = ['01 OPEN', '02 TURN', '03 PUSH-IN'];
+  const at = [c0, c1, c2];
+  let rail = '';
+  for (let i = 0; i <= 40; i++) {
+    const [x, y] = railAt(i / 40);
+    rail += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `;
+  }
+  let ahead = '';
+  for (let i = 0; i <= 40; i++) {
+    const [x, y] = railAt(u + ((1 - u) * i) / 40);
+    ahead += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)} `;
+  }
   return (
     <>
-      <div style={{position: 'absolute', left: 140, top: 730, width: 800, height: 440, boxSizing: 'border-box', borderRadius: 26, overflow: 'hidden', border: '1.5px solid rgba(255,255,255,0.16)', background: 'radial-gradient(ellipse at 50% 60%, rgba(227,195,124,0.2), rgba(0,0,0,0.45) 75%)', boxShadow: '0 40px 90px rgba(0,0,0,0.55)'}}>
-        <div style={{position: 'absolute', left: 0, top: 0, width: 800, height: 440, transformOrigin: '400px 262px', transform: `scale(${1 + 1.9 * k3}) translateY(${4 * Math.sin(t * 1.7)}px)`}}>
-          <div style={{position: 'absolute', left: 60, right: 60, top: 377, height: 2, background: 'rgba(255,255,255,0.16)'}} />
-          <div style={{position: 'absolute', left: 400 - 150 * (0.4 + 0.6 * Math.abs(sx)), top: 366, width: 300 * (0.4 + 0.6 * Math.abs(sx)), height: 26, borderRadius: 150, background: 'rgba(0,0,0,0.6)', filter: 'blur(9px)'}} />
+      <div style={{position: 'absolute', left: 140, top: 690, width: 800, height: 510, overflow: 'hidden', WebkitMaskImage: 'radial-gradient(ellipse 52% 56% at 50% 52%, #000 72%, transparent 100%)', maskImage: 'radial-gradient(ellipse 52% 56% at 50% 52%, #000 72%, transparent 100%)'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, width: 800, height: 510, transformOrigin: '500px 280px', transform: `translate(${-100 * k3}px, ${4 * Math.sin(t * 1.7) + 6 * k3}px) scale(${1 + 1.7 * k3})`}}>
+          <div style={{position: 'absolute', left: 500 - 150 * (0.4 + 0.6 * Math.abs(sx)), top: 354, width: 300 * (0.4 + 0.6 * Math.abs(sx)), height: 26, borderRadius: 150, background: 'rgba(0,0,0,0.6)', filter: 'blur(9px)'}} />
           {lid > 1 ? (
             <>
-              <div style={{position: 'absolute', left: 290, top: -10, width: 220, height: 200, background: 'linear-gradient(0deg, rgba(246,226,172,0.75), rgba(246,226,172,0))', clipPath: 'polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%)', opacity: lid / 44, filter: 'blur(6px)'}} />
+              <div style={{position: 'absolute', left: 390, top: 8, width: 220, height: 196, background: 'linear-gradient(0deg, rgba(246,226,172,0.75), rgba(246,226,172,0))', clipPath: 'polygon(22% 100%, 78% 100%, 100% 0%, 0% 0%)', opacity: lid / 44, filter: 'blur(6px)'}} />
               {[0, 1, 2, 3, 4, 5, 6].map((i) => {
-                const u = ((t - c0) * 0.9 + i * 0.143) % 1;
-                return <div key={i} style={{position: 'absolute', left: 330 + ((i * 53) % 140), top: 170 - 150 * u, width: 8, height: 8, borderRadius: 4, background: GOLDHI, opacity: (1 - u) * (lid / 44)}} />;
+                const q = ((t - c0) * 0.9 + i * 0.143) % 1;
+                return <div key={i} style={{position: 'absolute', left: 430 + ((i * 53) % 140), top: 186 - 150 * q, width: 8, height: 8, borderRadius: 4, background: GOLDHI, opacity: (1 - q) * (lid / 44)}} />;
               })}
             </>
           ) : null}
-          <div style={{position: 'absolute', left: 285, top: 93, transformOrigin: '115px 150px', transform: `scaleX(${Math.max(0.05, Math.abs(sx))})`}}>
+          <div style={{position: 'absolute', left: 385, top: 110, transformOrigin: '115px 150px', transform: `scaleX(${Math.max(0.05, Math.abs(sx))})`}}>
             <Box w={230} lid={lid} face={sx >= 0 ? 'front' : 'side'} detail={p(t, c2 + 0.45, 0.5)} />
           </div>
         </div>
-        <div style={{position: 'absolute', left: 26, top: 20, display: 'flex', alignItems: 'center', gap: 10, ...mono(17)}}>
-          <div style={{width: 12, height: 12, borderRadius: 6, background: GOLD, opacity: blink}} />
-          SHOT
-        </div>
-        <Chip k={p(t, c2 + 0.75, 0.3, back)} style={{right: 26, top: 368}}>التفاصيل</Chip>
       </div>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 1198, display: 'flex', justifyContent: 'center', gap: 44, opacity: p(t, start + 0.2, 0.3)}}>
-        {['01 OPEN', '02 TURN', '03 PUSH-IN'].map((s, i) => (
-          <div key={i} style={{...mono(20, phase === i ? GOLD : phase > i ? '#b9995a' : '#5a554b'), transform: `scale(${phase === i ? 1.12 : 1})`}}>{s}</div>
-        ))}
-      </div>
+      <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0, opacity: show * camOut}}>
+        <defs>
+          <linearGradient id="fovG" gradientUnits="userSpaceOnUse" x1={cx} y1={cy} x2={tx} y2={ty}>
+            <stop offset="0" stopColor={GOLDHI} stopOpacity="0.6" />
+            <stop offset="1" stopColor={GOLD} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d={rail} fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth={6} strokeLinecap="round" strokeDasharray="2 17" />
+        <path d={ahead} fill="none" stroke={GOLDHI} strokeWidth={6} strokeLinecap="round" strokeDasharray="2 17" strokeDashoffset={-t * 30} />
+        <path d={`M${cx} ${cy} L${f1[0].toFixed(1)} ${f1[1].toFixed(1)} L${f2[0].toFixed(1)} ${f2[1].toFixed(1)} Z`} fill="url(#fovG)" />
+        <path d={`M${cx} ${cy} L${f1[0].toFixed(1)} ${f1[1].toFixed(1)} M${cx} ${cy} L${f2[0].toFixed(1)} ${f2[1].toFixed(1)}`} fill="none" stroke={GOLD} strokeOpacity={0.75} strokeWidth={2.5} strokeLinecap="round" />
+        <circle cx={cx} cy={cy} r={30 + 6 * Math.sin(t * 6)} fill="none" stroke={GOLD} strokeOpacity={0.55} strokeWidth={2.5} />
+        <circle cx={cx} cy={cy} r={17} fill={GOLDHI} />
+        <circle cx={cx} cy={cy} r={6.5} fill={INK} />
+      </svg>
+      <div style={{position: 'absolute', left: cx - 34, top: cy + 44, ...mono(20, GOLD2), opacity: show * camOut}}>CAM</div>
+      {names.map((s, i) => {
+        const a = p(t, at[i], 0.26);
+        const o = i < 2 ? p(t, at[i + 1] - 0.16, 0.16) : 0;
+        if (phase < i || o >= 1) return null;
+        return (
+          <div key={i} style={{position: 'absolute', left: 0, right: 0, top: 1214, textAlign: 'center', ...mono(24, GOLD), opacity: a * (1 - o), transform: `translateY(${(1 - a) * 16 - o * 16}px)`}}>
+            {s}
+          </div>
+        );
+      })}
+      <Chip k={p(t, c2 + 0.75, 0.3, back)} style={{left: 722, top: 1092}}>التفاصيل</Chip>
     </>
   );
 };
