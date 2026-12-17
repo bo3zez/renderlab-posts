@@ -1,0 +1,345 @@
+{
+ "duration": 27.4,
+ "audio_end": 23.45,
+ "scenes": [
+  {
+   "icon": "photo",
+   "label": [
+    "GULF BRAND",
+    "SHADOW TEST"
+   ],
+   "cue": [
+    2,
+    5,
+    8
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       0,
+       1
+      ],
+      "gold": [
+       1
+      ]
+     },
+     "l2": {
+      "w": [
+       2,
+       3,
+       4
+      ],
+      "gold": [
+       4
+      ]
+     }
+    },
+    {
+     "l1": {
+      "w": [
+       5,
+       6
+      ],
+      "gold": [
+       6
+      ]
+     },
+     "l2": {
+      "w": [
+       7,
+       8,
+       9
+      ],
+      "gold": [
+       8,
+       9
+      ]
+     }
+    }
+   ],
+   "exit": "zoom"
+  },
+  {
+   "icon": "plan",
+   "label": [
+    "RESULT",
+    "FRONT LIGHT"
+   ],
+   "cue": [
+    11,
+    16
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       10,
+       11
+      ]
+     },
+     "l2": {
+      "w": [
+       12,
+       13
+      ],
+      "gold": [
+       13
+      ]
+     }
+    },
+    {
+     "l1": {
+      "w": [
+       14,
+       15
+      ]
+     },
+     "l2": {
+      "w": [
+       16
+      ],
+      "gold": [
+       16
+      ]
+     }
+    }
+   ],
+   "enter": "rise",
+   "exit": "shrink"
+  },
+  {
+   "icon": "loupe",
+   "label": [
+    "FLAT",
+    "NO TEXTURE"
+   ],
+   "cue": [
+    19,
+    22
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       17,
+       18,
+       19
+      ]
+     },
+     "l2": {
+      "w": [
+       20,
+       21,
+       22
+      ],
+      "gold": [
+       20,
+       22
+      ]
+     }
+    }
+   ],
+   "enter": "side",
+   "exit": "drop"
+  },
+  {
+   "icon": "iris",
+   "label": [
+    "THE FIX",
+    "NO RESHOOT"
+   ],
+   "cue": [
+    25
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       23,
+       24,
+       25
+      ]
+     },
+     "l2": {
+      "w": [
+       26,
+       27,
+       28
+      ],
+      "gold": [
+       26
+      ]
+     }
+    }
+   ],
+   "enter": "zoom",
+   "exit": "blur"
+  },
+  {
+   "icon": "sliders",
+   "label": [
+    "3D BUILD",
+    "MY LIGHT"
+   ],
+   "cue": [
+    32
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       29,
+       30,
+       31
+      ],
+      "gold": [
+       31
+      ]
+     }
+    },
+    {
+     "l1": {
+      "w": [
+       32,
+       33
+      ],
+      "gold": [
+       33
+      ]
+     },
+     "l2": {
+      "w": [
+       34,
+       35,
+       36
+      ]
+     }
+    }
+   ],
+   "enter": "tilt",
+   "exit": "side"
+  },
+  {
+   "icon": "twin",
+   "label": [
+    "NEXT",
+    "THE DIFFERENCE"
+   ],
+   "cue": [
+    38
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       37,
+       38
+      ],
+      "gold": [
+       38
+      ]
+     },
+     "l2": {
+      "w": [
+       39
+      ]
+     }
+    }
+   ],
+   "enter": "shrink",
+   "exit": "swing"
+  },
+  {
+   "icon": "lightset",
+   "label": [
+    "LIGHT MOVES",
+    "SIDE · BACK"
+   ],
+   "cue": [
+    42,
+    47,
+    48,
+    44
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       40,
+       41
+      ],
+      "gold": [
+       41
+      ]
+     },
+     "l2": {
+      "w": [
+       42,
+       43,
+       44,
+       45
+      ],
+      "gold": [
+       43
+      ]
+     }
+    },
+    {
+     "l1": {
+      "w": [
+       46,
+       47
+      ],
+      "gold": [
+       47
+      ]
+     },
+     "l2": {
+      "w": [
+       48,
+       49
+      ],
+      "gold": [
+       49
+      ]
+     }
+    }
+   ],
+   "enter": "drop",
+   "exit": "tilt"
+  },
+  {
+   "icon": "balance",
+   "label": [
+    "SAME PRODUCT",
+    "MORE VALUE"
+   ],
+   "cue": [
+    54
+   ],
+   "heads": [
+    {
+     "l1": {
+      "w": [
+       50,
+       51
+      ]
+     },
+     "l2": {
+      "w": [
+       52,
+       53,
+       54,
+       55
+      ],
+      "gold": [
+       55
+      ]
+     }
+    }
+   ],
+   "enter": "swing"
+  }
+ ]
+}
