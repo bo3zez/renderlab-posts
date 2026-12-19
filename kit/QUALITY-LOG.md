@@ -43,7 +43,7 @@ Every fault in the log becomes one lesson here, for the employee who made it, on
 
 Entries before the watch existed were written on 2026-12-19 from the packages and the commit history of 13 to 19 December.
 
-- 2026-12-19 | الصانع | carousel معلومات تصميم | the cover said "four decisions that shape your product's video" while the first decision was "video or picture" | review round 1, point 2a | nothing (fixed and approved before 18:36)
+- 2026-12-19 | الصانع | carousel معلومات تصميم | the cover said "four decisions that shape your product's video" while the first decision was "video or picture" | review round 1, point 2a | nothing (fixed 17:57, approved in round 2 at 18:00, published once at 18:37)
 - 2026-12-19 | الصانع | carousel معلومات تصميم | the caption's first sentence read badly («قبل فيديو منتجك في أربع قرارات») | review round 1, point 2b | nothing
 - 2026-12-18 | الصانع | carousel أهمية التصميم | cover sentence and repeated words on slides 3 and 4 | review round 1 (commit 16:38) | nothing (fixed 17:06, approved 17:08, published 18:37)
 - 2026-12-17 | الصانع | reel «وين ظله؟» | scene 3 repeats a shape (round loupe) and a motion (wave front) | review round 1 (commit 16:43) | not published
