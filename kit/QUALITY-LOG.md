@@ -6,7 +6,7 @@ Kept by the quality watch (kit/QUALITY.md). One line per fault, with the employe
 
 | Employee | Last 14 days | Total |
 |---|---|---|
-| الصانع (MAKE) | 9 | 9 |
+| الصانع (MAKE) | 7 | 7 |
 | المراجع (REVIEW) | 0 | 0 |
 | المعدّل (FIX) | 0 | 0 |
 | الناشر (PUBLISH) | 0 | 0 |
