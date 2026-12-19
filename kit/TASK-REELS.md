@@ -1,6 +1,6 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
-Four scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, FIX, PUBLISH. The task's own prompt says which stage it is. State on 2026-12-19: all four tasks exist and run on every posting day: MAKE 14:36, REVIEW 16:36, FIX 17:36, PUBLISH 18:36. Saud approved the fix task and the fix loop in the publish task that day, in his words: «المراجع يرفض ويذكر الاخطاء، وبعدها يتعدل ويعدل اخطاء الي ذكرها المراجع، بعدها يرد يعرضها للمراجع، والمراجع اذا وافق ينشر».
+Four scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, FIX, PUBLISH. The task's own prompt says which stage it is. State on 2026-12-19: all four tasks exist and run on every posting day: MAKE 14:36, REVIEW 16:36, FIX 17:36, PUBLISH 18:36. A fifth run, the quality watch (20:36, kit/QUALITY.md), reads the whole day afterwards, writes each fault with the employee who made it in kit/QUALITY-LOG.md and reports to Saud; it changes nothing. Saud approved the fix task and the fix loop in the publish task that day, in his words: «المراجع يرفض ويذكر الاخطاء، وبعدها يتعدل ويعدل اخطاء الي ذكرها المراجع، بعدها يرد يعرضها للمراجع، والمراجع اذا وافق ينشر».
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
 
@@ -34,6 +34,8 @@ A stage that finds a status it has nothing to do with (for example FIX finding A
 ## Stage MAKE
 
 Sunday, Tuesday and Thursday only.
+
+Before you make anything, read the section "Repeated faults" of kit/QUALITY-LOG.md and do the check each line asks for before you hand the post over. The same holds for a carousel on Monday, Friday and Saturday.
 
 Runs when the package has no status line or does not exist. With any other status, stop.
 
