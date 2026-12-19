@@ -13,12 +13,31 @@ Kept by the quality watch (kit/QUALITY.md). One line per fault, with the employe
 | النظام | 2 | 2 |
 | المحادثة | 2 | 2 |
 
-## Repeated faults
+## Lessons by employee
 
-Read this before making a post.
+Saud, 2026-12-19: «اذا تم عمل خطا والمراجع لاحظ الخطا، لازم الي سوا الخطا يتعلم من خطاه علشان ما يكرر خطا. هدف: استبعاد خطا في شغل».
 
-- الصانع, reels: a scene repeats the shape or the motion of another scene of the same reel (2026-12-13 scenes 8 and 9, 2026-12-15 scene 7, 2026-12-17 scene 3). Check before handing over: put one frame of every scene side by side and name each scene's component and main motion in one word each; no word may appear twice.
-- الصانع, carousels: the cover or a headline says something the cards under it contradict or repeat (2026-12-14 slide 5, 2026-12-18 cover and slides 3 and 4, 2026-12-19 cover and caption). Check before handing over: read the cover, then each card's headline, then the caption's first line, one after the other, and make sure each says one thing and none contradicts another.
+Every fault in the log becomes one lesson here, for the employee who made it, on the same day. Each employee reads his own list before he works and does every check on it. A fault that comes back after its lesson was written is marked REPEAT in the log and reported to Saud by name.
+
+### الصانع (MAKE), reels
+- M1 (2026-12-13, 12-15, 12-17): a scene repeated the shape or the motion of another scene of the same reel. Check before handing over: put one frame of every scene side by side and name each scene's component and its main motion in one word each; no word may appear twice.
+- M2 (2026-12-13): all scene changes were the same move. Check: list the `enter` and `exit` of every scene; no two scenes in a row share one.
+
+### الصانع (MAKE), carousels
+- M3 (2026-12-14, 12-18, 12-19): the cover or a headline said something the cards under it contradict, or repeated the same words on several slides. Check: read the cover, then each card's headline, then the caption's first line, one after the other; each says one thing, none contradicts another, and no content word is repeated across headlines.
+- M4 (2026-12-19): a caption sentence that does not read at once. Check: read the caption's first sentence aloud once; if it needs a second read, rewrite it.
+
+### المعدّل (FIX)
+- F1 (2026-12-13): a fix to one scene made it look like the scene next to it. Check after every fix: compare the changed scene or slide with ALL the others, not only with the one the reviewer named.
+
+### المراجع (REVIEW)
+- none yet.
+
+### الناشر (PUBLISH)
+- none yet.
+
+### المحادثة
+- C1 (2026-12-15): answered "nothing changed" before looking. Check: open the skill files and the kit's commit log before saying what has or has not changed.
 
 ## Log
 

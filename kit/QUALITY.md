@@ -31,6 +31,7 @@ A fault belongs to the employee whose stage should have stopped it first.
 
 - الصانع: every fault the reviewer listed in round 1 (one entry per numbered FIX); no post made; a package without a required line (`cta:`, `type:`, `loudness:`, image or video URL); anything your own spot check finds that a written rule forbids.
 - المراجع: he approved a post that carries a fault a written rule forbids (the fault is then the maker's and the reviewer's); he asked for a change that no written rule supports, or that contradicts something he or another reviewer approved before; he approved a point he says he could not check; the review did not run.
+- Any employee: his package or review does not carry the `lessons checked:` line that kit/TASK-REELS.md asks for, or a fault of a kind his lessons already cover came back (REPEAT).
 - المعدّل: a listed fix was not applied, or not exactly; he changed something nobody asked for; his fix brought a new fault (the next round lists it); he set a status he may not set; the fix did not run although the status was FIX.
 - الناشر: an approved post was not published; a post was published without an APPROVED review; it was published more than 45 minutes after 18:36; the caption on the account is not the package's caption; POSTED.md or the schedule sheet was not updated; pictures or video were left on the post branch; it published twice.
 - النظام: a scheduled run did not fire or stopped on a tool error (say which tool).
@@ -50,7 +51,7 @@ A day with no fault gets one line: `- <date> | no fault | <post>`.
 
 Then bring the table "## Count by employee" up to date (faults in the last 14 days and in total).
 
-Repeated faults: when the same employee has made the same kind of fault three times in the last 14 days, add or update one line under "## Repeated faults" that says the fault and the one check that would have stopped it. The MAKE stage reads that section before it makes anything, so write the check as an instruction to it.
+Lessons (Saud, 2026-12-19: «لازم الي سوا الخطا يتعلم من خطاه علشان ما يكرر خطا»): every fault you log today becomes a lesson the same day. Under "## Lessons by employee", in the list of the employee who made the fault, add one line with a new number (M for the maker, R for the reviewer, F for the fixer, P for the publisher, C for chat): the date, the fault in a few words, and the one check that would have stopped it, written as an instruction to that employee. If a lesson for this kind of fault is already there, do not add a second one: add today's date to it, and write REPEAT and the lesson's number in today's log line. Each employee reads his own list before he works, so a lesson must be something he can check in a minute.
 
 Commit kit/QUALITY-LOG.md to the kit branch and push.
 
@@ -60,7 +61,8 @@ Kuwaiti Arabic, short, made to be read as a phone notification. A statement, nev
 
 - First line: «اليوم <N> أخطاء» with what was posted, or «اليوم ماكو أخطاء» with what was posted.
 - Then one line per fault: the employee's name from the table, the fault, and what it cost.
-- If a repeated fault was added today, one last line: which employee, which fault, how many times.
+- One line per new lesson: which employee learned what.
+- If a fault came back after its lesson was written (REPEAT), say so first among the faults: which employee, which lesson, how many times now. This is the line Saud most needs to see.
 
 ## Rules
 

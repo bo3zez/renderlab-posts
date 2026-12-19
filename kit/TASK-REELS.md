@@ -27,15 +27,14 @@ Posting days are every day except Wednesday, published around 7 PM Kuwait time. 
    - `FIX`: the reviewer found faults; they are listed in the package under "## Review".
    - `REJECTED`: failed its second review. Nothing is published today.
    - no status line or no file: nothing has been made yet.
-4. Do your stage below, and only it. On a Monday, Friday or Saturday, do your stage as the section "Monday, Friday and Saturday (not motion days)" describes it instead of the reel stages. Then commit your changes to the kit branch and push.
+4. Learn from earlier faults before you work (Saud, 2026-12-19: «لازم الي سوا الخطا يتعلم من خطاه علشان ما يكرر خطا»). Read "## Lessons by employee" in kit/QUALITY-LOG.md and take the list of your own stage (MAKE: الصانع, for reels or for carousels; REVIEW: المراجع; FIX: المعدّل; PUBLISH: الناشر). Do every check on that list on today's post before you hand it on, and write in the package one line `lessons checked: <stage> <the numbers, each with ok>` (for example `lessons checked: MAKE M1 ok, M2 ok`). A reviewer also checks the maker's lessons one by one: a fault that an existing lesson covers is listed first among the FIXES with the lesson's number.
+5. Do your stage below, and only it. On a Monday, Friday or Saturday, do your stage as the section "Monday, Friday and Saturday (not motion days)" describes it instead of the reel stages. Then commit your changes to the kit branch and push.
 
 A stage that finds a status it has nothing to do with (for example FIX finding APPROVED) stops and reports one line. That is normal, not an error.
 
 ## Stage MAKE
 
 Sunday, Tuesday and Thursday only.
-
-Before you make anything, read the section "Repeated faults" of kit/QUALITY-LOG.md and do the check each line asks for before you hand the post over. The same holds for a carousel on Monday, Friday and Saturday.
 
 Runs when the package has no status line or does not exist. With any other status, stop.
 
