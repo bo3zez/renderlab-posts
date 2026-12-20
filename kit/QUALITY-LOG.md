@@ -23,6 +23,9 @@ Every fault in the log becomes one lesson here, for the employee who made it, on
 - M1 (2026-12-13, 12-15, 12-17): a scene repeated the shape or the motion of another scene of the same reel. Check before handing over: put one frame of every scene side by side and name each scene's component and its main motion in one word each; no word may appear twice.
 - M2 (2026-12-13): all scene changes were the same move. Check: list the `enter` and `exit` of every scene; no two scenes in a row share one.
 
+### الصانع (MAKE), every post
+- M0 (2026-12-20, Saud's direction; posts of 12-14, 12-19 and the sample of 12-20 broke it before it was written): a post explained steps or what to prepare. Check before handing over: read every scene or slide and ask "could someone use this as instructions for making an ad?"; if yes for even one, rewrite it as what he gets or what he is losing. Then ask "does it start from him, and does he want to order by the end?".
+
 ### الصانع (MAKE), carousels
 - M3 (2026-12-14, 12-18, 12-19): the cover or a headline said something the cards under it contradict, or repeated the same words on several slides. Check: read the cover, then each card's headline, then the caption's first line, one after the other; each says one thing, none contradicts another, and no content word is repeated across headlines.
 - M4 (2026-12-19): a caption sentence that does not read at once. Check: read the caption's first sentence aloud once; if it needs a second read, rewrite it.

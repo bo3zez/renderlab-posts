@@ -19,7 +19,7 @@ On every slide, from `base.css`: `.count` top left ("3 / 6"), `.pill` top right 
 
 The skill decides the angle, the number of slides, the cover type and the layouts. Render Lab's rules decide what may be said:
 
-- kit/BRIEF.md: speak to a Gulf brand owner about his own brand; show what renderlab.kw does for him; not a general lesson. No price or package. No name of an AI tool. No «راسلني».
+- kit/BRIEF.md, and first its direction of 2026-12-20: the carousel is marketing that makes a Gulf brand owner want to order an ad for his product. It starts from him (his product, his account, his customer), not from the service. It never reveals how an ad is made: no steps, no how-to, no checklist of the work, no list of what to prepare. The skill's "step-by-step" and "numbered list" layouts may be used for reasons, results or signs, never for a method. No price or package. No name of an AI tool. No «راسلني».
 - The last slide carries the post's one request (limit 7 of the brief: it changes from post to post, write it in the package as `cta:`), and the logo large. The caption ends with the same request.
 - Say about the service only what Saud's own material says: 3D and CGI product ads and motion, with no shooting and no studio, built from the product's photo, for brands in the Gulf, for a launch, an offer or an always-on ad. No number without a named source. No promise of sales or followers.
 - No woman, face or hand, no women's product, no perfume, no real brand's logo. No photos: the skill allows photos only when the user uploads or approves them, and a scheduled run has neither. Use the skill's abstract shapes.

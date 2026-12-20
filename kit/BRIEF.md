@@ -2,6 +2,21 @@
 
 Saud wrote this brief himself on 2026-12-14 and said to put it with the schedule. It is the newest instruction about what a reel is for, so it comes before the hooks, ideas and CTAs of kit/plan14/PLAN.md and before kit/reel/TOPICS.md. The posting days and times do not change. The rules about the look, the motions, the voice and the independent review do not change either: they are in kit/STYLE.md, kit/remotion/README.md and kit/REVIEW.md.
 
+## Direction of 2026-12-20 (Saud's newest; it comes before everything below)
+
+Saud, in his words: «من اليوم نفس النظام، بس لازم فيها تسويق: تشدهم، تخليهم يدشون علي يطلبون اعلان. مو يكون فيديو كله اعلان. لازم يكون هدفه تشد عميل يدش علي يطلب اعلان، هذا هدف اكاونتك وهذا لازم يكون هدفك. مو انه تكشف خطوات اعلان: ما نبيه يعرف خطوات، نبيه يدش يطلب اعلان».
+
+The look, the motion rules, the voice, the days and the review stay as they are. What changes is what a post says and what it is for. This holds for every reel and every carousel.
+
+The goal of the account, and of every post: a Gulf brand owner sees it and wants to come to Saud and order an ad for his product.
+
+1. It is marketing, not a lesson. The post makes him feel the gap between how his product is shown today and how it could be shown, and makes ordering the obvious next move. He should finish thinking "I want this for my product", not "now I know how it is done".
+2. Never reveal the steps. No post explains how an ad is made, in what order, with what tools or settings, what to prepare, or how to do or fix it himself. Banned shapes: «خطوات»، «شلون تسوي»، «قبل ما تطلب جهّز»، numbered how-to lists, checklists of the work, behind-the-scenes of the method, "what I need from you" lists. The viewer may learn WHAT he gets and WHY it matters to his sales and his brand; never HOW it is produced. If a competitor or the owner himself could use the post as instructions, it fails.
+3. Not a post that is all advertisement. Do not open by selling and do not fill the post with the service's features. Start from HIM: his product, his account, his customer, a loss he does not see, a question he cannot leave. Render Lab enters late, as the answer. A good split: most of the post is about him and what he is missing; the last part shows what is possible and where to get it.
+4. The pull. Use the tools of marketing, honestly: a hook about his own situation, a contrast (his product as it is shown now against what it deserves), curiosity that only the result answers, the cost of staying as he is, the result he would get, an objection answered by the outcome (no studio, no shooting day) without the method. No invented numbers, clients, testimonials or urgency.
+5. The practical test of 2026-12-14 (the owner tries something on his own account or ad) may still be used, only as a hook that makes him notice his own gap. It must never turn into a method for making or repairing ads without Render Lab.
+6. The end leads to ordering. Limit 7 below still holds (one request, written, never spoken), and the request now points at ordering in most posts: a comment keyword such as «سعر», «إعلان» or «منتجي» in at least two of any three posts in a row, never the same keyword twice in a row, so it is not «سعر» every time. «تابعني» or another light request is for at most one post in three.
+
 ## Why he wrote it (his own reading of the last three reels)
 
 These are Saud's numbers, as he gave them. Do not repeat them in public text.
@@ -41,7 +56,7 @@ After this reel the next two posts use a request other than «سعر».
 
 ## The one goal
 
-A reel that stops a Gulf brand owner in the first moment, keeps him to the end, gets him to interact, makes him understand what renderlab.kw does for him, and leads him to the reel's one request (follow, or write «سعر»: see limit 7).
+A post that stops a Gulf brand owner in the first moment, keeps him to the end, makes him want for his own product what renderlab.kw makes, and leads him to come and order (the one request of limit 7). See the direction of 2026-12-20 at the top: marketing, never the steps.
 
 The account is renderlab.kw: CGI and 3D product ads for brands in the Gulf, with no shooting and no studio.
 
@@ -73,7 +88,7 @@ Length: your choice, between 20 and 30 seconds. Saud called anything under 20 se
 4. The voice is clear and loud enough: the final audio is normalised (see kit/reel/README.md) and checked.
 5. No price and no package anywhere. The price is given in private, per project.
 6. No name of Muse or of any AI tool, in the video or in the caption.
-7. One request only, shown at the end and never spoken (Saud, 2026-12-14, second message: "لا تذكر كل مره سعر، اذكر مثلا تابعني بدون ما ينذكر بصوت في نهايه فيديو"). The request is written on screen in the last scene and is the last line of the caption; the voice never says it, so the voiceover ends on the reel's point. It changes from reel to reel: «تابعني» with the reason a brand owner would follow, or اكتب «سعر», or another single light request of the same kind. Never the same request two reels in a row, and «سعر» in at most one reel out of any three in a row. Write the one you chose in the package as `cta:`; read the `cta:` lines of the last three packages in kit/plan14/ before choosing. No second request anywhere in the reel or caption, and no «راسلني».
+7. One request only, shown at the end and never spoken (Saud, 2026-12-14, second message: "لا تذكر كل مره سعر، اذكر مثلا تابعني بدون ما ينذكر بصوت في نهايه فيديو"). The request is written on screen in the last scene and is the last line of the caption; the voice never says it, so the voiceover ends on the reel's point. It changes from post to post, and from 2026-12-20 it points at ordering in most posts: a comment keyword («سعر», «إعلان», «منتجي») in at least two of any three posts in a row, never the same keyword twice in a row; «تابعني» with the reason a brand owner would follow, or another single light request, in at most one post of three. Write the one you chose in the package as `cta:`; read the `cta:` lines of the last three packages in kit/plan14/ before choosing. No second request anywhere in the reel or caption, and no «راسلني».
 8. Instagram's interface must not cover anything: all words and key visuals stay between y 270 and y 1330, at least 70 px from the left and right edges, and nothing important sits in the right 150 px below y 1000 (the buttons column).
 
 Rules from before that still hold: no women, no women's products, no perfume, no faces or hands; no number or statistic without a named source; no promise of followers or sales; never present a drawing as a finished client ad or as a real before and after. Real work is shown only from files Saud put in kit/plan14/assets/<date>/. With no real footage, the reel proves the craft through its own design and motion.
