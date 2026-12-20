@@ -12,6 +12,10 @@ Post images are never stored on this branch.
 
 Before writing any new text, read `STYLE.md` and follow it: all copy is in Saud's own Kuwaiti dialect.
 
+## Carousels from 2026-12-20
+
+Saud adopted the skill `arabic-brand-carousel` (github.com/saoudphotos/arabic-brand-carousel). It is in `skills/arabic-brand-carousel/`: `SKILL.md` is the skill as published, `RENDERLAB.md` gives Render Lab's brand details and the build steps, `base.css` the identity, `render.sh` the renderer, `example/` one finished carousel. `build.py` above stays as the fallback.
+
 ## Scheduled reel tasks
 
 The four scheduled reel tasks (make, review, fix, publish) follow `TASK-REELS.md`. The independent reviewer's checklist is `REVIEW.md`. Change those two files to change what the tasks do. What every reel is for (goal, audience, fixed limits, the one CTA) is Saud's standing brief of 2026-12-14 in `BRIEF.md`.

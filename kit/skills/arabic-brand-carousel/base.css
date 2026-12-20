@@ -1,0 +1,29 @@
+/* Render Lab identity for the arabic-brand-carousel skill. Every slide is 1080 x 1350. */
+@font-face{font-family:Tajawal;font-weight:500;src:url(../../font/package/files/tajawal-arabic-500-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:500;src:url(../../font/package/files/tajawal-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Tajawal;font-weight:700;src:url(../../font/package/files/tajawal-arabic-700-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:700;src:url(../../font/package/files/tajawal-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Tajawal;font-weight:800;src:url(../../font/package/files/tajawal-arabic-800-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:800;src:url(../../font/package/files/tajawal-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Tajawal;font-weight:900;src:url(../../font/package/files/tajawal-arabic-900-normal.woff2) format("woff2")}
+@font-face{font-family:Tajawal;font-weight:900;src:url(../../font/package/files/tajawal-latin-900-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+:root{--base:#0C0B0A;--text:#F4F1EA;--gold:#E3C37C;--gold2:#C99A4A;--muted:#8F897C;--card:#17140F;--line:rgba(227,195,124,.28)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--base)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--base);color:var(--text);font-family:Tajawal,sans-serif;direction:rtl}
+/* brand bar: counter top left, category pill top right, handle bottom right, swipe cue bottom left */
+.count{position:absolute;left:80px;top:78px;font-size:34px;font-weight:700;color:var(--muted);direction:ltr}
+.pill{position:absolute;right:80px;top:66px;font-size:32px;font-weight:700;color:var(--gold);border:2px solid var(--line);border-radius:40px;padding:10px 28px 6px}
+.brand{position:absolute;right:80px;bottom:70px;display:flex;align-items:center;gap:18px;font-size:32px;font-weight:700;color:var(--muted);direction:ltr}
+.brand img{height:58px}
+.swipe{position:absolute;left:80px;bottom:76px;font-size:36px;font-weight:800;color:var(--gold)}
+/* text */
+.body{position:absolute;right:80px;left:80px}
+.label{font-size:40px;font-weight:700;color:var(--muted)}
+.h-cover{font-size:124px;font-weight:900;line-height:1.16;letter-spacing:-1px}
+.h{font-size:98px;font-weight:900;line-height:1.2}
+.h-s{font-size:76px;font-weight:900;line-height:1.25}
+.sub{font-size:46px;font-weight:500;line-height:1.5;color:#D9D4C8}
+.hl{color:var(--gold);position:relative;white-space:nowrap}
+.hl::after{content:"";position:absolute;right:-6px;left:-6px;bottom:-14px;height:22px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 22' preserveAspectRatio='none'><path d='M4 14 C 60 4, 120 20, 170 10 S 260 6, 296 13' fill='none' stroke='%23E3C37C' stroke-width='6' stroke-linecap='round'/></svg>") no-repeat center/100% 100%}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(201,154,74,.42),rgba(201,154,74,0) 66%)}

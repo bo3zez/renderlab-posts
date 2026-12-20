@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../base.css">
+<style>
+.arch{position:absolute;border:7px solid var(--gold);border-bottom:none;border-radius:230px 230px 0 0}
+.jar{position:absolute;background:linear-gradient(160deg,#F1DFAE,#C99A4A 60%,#8E6A2B);border-radius:26px 26px 34px 34px}
+.cap{position:absolute;background:#2A2319;border-radius:14px}
+.stripes{position:absolute;left:0;right:0;top:930px;height:250px;background:repeating-linear-gradient(135deg,rgba(227,195,124,.14) 0 34px,transparent 34px 78px)}
+.card{border-radius:34px;padding:42px 48px 36px;background:var(--card);border:2px solid rgba(255,255,255,.1)}
+.card.on{border-color:var(--gold);background:#1D1810}
+.card h3{font-size:54px;font-weight:900;margin-bottom:18px}
+.row{display:flex;align-items:center;gap:22px;font-size:42px;font-weight:700;line-height:1.75}
+.mk{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;flex:none;direction:ltr}
+.mk.x{background:rgba(255,255,255,.08);color:var(--muted)} .mk.v{background:var(--gold);color:#141210}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.chip{border:2px solid var(--line);border-radius:28px;padding:34px 30px 28px;font-size:46px;font-weight:800;text-align:center;background:var(--card)}
+.chip.g{background:var(--gold);color:#141210;border-color:var(--gold)}
+.step{display:flex;gap:34px;align-items:flex-start;padding:34px 0;border-bottom:2px solid rgba(255,255,255,.09)}
+.num{font-size:84px;font-weight:900;color:var(--gold);line-height:1;direction:ltr;flex:none;width:130px}
+.step b{display:block;font-size:54px;font-weight:900;line-height:1.3}
+.step span{display:block;font-size:40px;font-weight:500;color:#CFC9BC;line-height:1.5}
+.ring{position:absolute;border:3px solid var(--line);border-radius:50%}
+</style></head><body>
+
+<section class="slide" id="s1">
+  <div class="count">1 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="glow" style="left:-160px;top:700px;width:760px;height:760px"></div>
+  <div class="arch" style="left:96px;top:800px;width:360px;height:380px"></div>
+  <div class="cap" style="left:226px;top:920px;width:100px;height:42px"></div>
+  <div class="jar" style="left:196px;top:956px;width:160px;height:224px"></div>
+  <div class="body" style="top:226px">
+    <div class="label">صاحب براند بالخليج؟</div>
+    <div class="h-cover" style="margin-top:22px">إعلان منتجك<br>بدون يوم<br><span class="hl">تصوير</span></div>
+  </div>
+  <div class="body sub" style="top:820px;right:80px;left:520px">من صورة منتجك، أبنيه لك 3D وأحركه بكاميرا سينمائية.</div>
+  <div class="brand"><img src="../../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="count">2 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="stripes"></div>
+  <div class="body" style="top:300px">
+    <div class="label">التصوير العادي يبي</div>
+    <div class="h" style="margin-top:26px">استوديو،<br>مصوّر،<br>و<span class="hl">موعد</span>.</div>
+    <div class="sub" style="margin-top:64px">ومنتجك لازم يوصل لهم قبل أول لقطة.</div>
+  </div>
+  <div class="brand"><img src="../../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="count">3 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="body" style="top:200px">
+    <div class="h-s">نفس المنتج، <span class="hl">طريقين</span></div>
+    <div class="card" style="margin-top:64px">
+      <h3 style="color:var(--muted)">بالتصوير</h3>
+      <div class="row"><span class="mk x">✕</span>استوديو ومعدات</div>
+      <div class="row"><span class="mk x">✕</span>موعد وتنسيق</div>
+      <div class="row"><span class="mk x">✕</span>أي تغيير يبيله تصوير ثاني</div>
+    </div>
+    <div class="card on" style="margin-top:34px">
+      <h3 style="color:var(--gold)">بالـ 3D</h3>
+      <div class="row"><span class="mk v">✓</span>صورة منتجك تكفي</div>
+      <div class="row"><span class="mk v">✓</span>بدون استوديو ولا موعد</div>
+      <div class="row"><span class="mk v">✓</span>الخلفية والإضاءة تتغير بدون إعادة</div>
+    </div>
+  </div>
+  <div class="brand"><img src="../../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="count">4 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="glow" style="right:-260px;top:-240px;width:800px;height:800px"></div>
+  <div class="body" style="top:250px">
+    <div class="label">وين تستخدمه؟</div>
+    <div class="h" style="margin-top:20px">إعلان واحد،<br><span class="hl">أماكن</span> واجد</div>
+    <div class="chips" style="margin-top:84px">
+      <div class="chip g">إطلاق منتج يديد</div><div class="chip">عرض موسمي</div>
+      <div class="chip">إعلان دايم</div><div class="chip">ريلز</div>
+      <div class="chip">ستوري</div><div class="chip">بوست</div>
+    </div>
+  </div>
+  <div class="brand"><img src="../../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
+</section>
+
+<section class="slide" id="s5">
+  <div class="count">5 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="body" style="top:200px">
+    <div class="h-s">شنو أحتاج <span class="hl">منك</span>؟</div>
+    <div style="margin-top:50px">
+      <div class="step"><div class="num">01</div><div><b>صورة واضحة لمنتجك</b><span>من أي زاوية، حتى لو بالجوال.</span></div></div>
+      <div class="step"><div class="num">02</div><div><b>هدف الإعلان</b><span>إطلاق، عرض، ولا إعلان دايم.</span></div></div>
+      <div class="step" style="border-bottom:none"><div class="num">03</div><div><b>هوية براندك</b><span>ألوانك ولوقوك.</span></div></div>
+    </div>
+    <div class="sub" style="margin-top:30px;color:var(--gold);font-weight:700">والباقي علي: البناء، الحركة، والإضاءة.</div>
+  </div>
+  <div class="brand"><img src="../../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
+</section>
+
+<section class="slide" id="s6">
+  <div class="count">6 / 6</div><div class="pill">إعلان 3D</div>
+  <div class="glow" style="left:140px;top:210px;width:800px;height:800px"></div>
+  <div class="ring" style="left:240px;top:310px;width:600px;height:600px"></div>
+  <img src="../../../reel/logo.png" alt="" style="position:absolute;left:330px;top:444px;width:420px">
+  <div class="body" style="top:970px;text-align:center">
+    <div class="h-s">تابع <span class="hl" style="direction:ltr;display:inline-block">renderlab.kw</span></div>
+    <div class="sub" style="margin-top:46px">وشوف منتجات تتحول إعلانات 3D، بدون تصوير.</div>
+  </div>
+</section>
+
+<script>
+const s=new URLSearchParams(location.search).get('s');
+if(s){document.querySelectorAll('.slide').forEach((el,i)=>{if(i+1!=s)el.style.display='none'})}
+</script>
+</body></html>

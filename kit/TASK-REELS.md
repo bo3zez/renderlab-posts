@@ -111,17 +111,17 @@ Saud, 2026-12-14: "ما ابي كل يوم موشن قرافيك، ايام مح
 
 1. If today's package kit/plan14/<date>.md exists with `STATUS: READY` and a `video_url`, it is a CGI product ad that was made and approved in a chat session with Saud. Do nothing and report one line.
 2. Never generate video with Higgsfield in a scheduled task and spend no credits. A CGI ad is made in chat, where Saud sees the cost before any credit is spent (his project rule: review before spending any credit).
-3. Otherwise make a text carousel with the carousel kit (kit/README.md, `build.py`):
-   - Type: the one of أخطاء شائعة، قائمة تحقق، أهمية التصميم، معلومات تصميم that kit/POSTED.md shows was used longest ago. If kit/content/ holds a prepared JSON of that type that POSTED.md does not show as posted, rename it to start with today's date and bring its text in line with kit/BRIEF.md. Otherwise write a new one in the same structure, 5 to 7 slides, on a topic not posted before.
+3. Otherwise make a text carousel with the skill Saud adopted on 2026-12-20 («نزل هذه واعتمدها في شغلي»): read kit/skills/arabic-brand-carousel/SKILL.md and kit/skills/arabic-brand-carousel/RENDERLAB.md and follow both. The skill plans and designs the slides; RENDERLAB.md gives the brand details, so nothing is asked, and says how to render. The older builder (kit/README.md, `build.py`) is only the fallback when the renderer fails:
+   - Type: the one of أخطاء شائعة، قائمة تحقق، أهمية التصميم، معلومات تصميم that kit/POSTED.md shows was used longest ago. A prepared JSON of that type in kit/content/ that POSTED.md does not show as posted may give the topic and the points; the slides are still planned and designed by the skill, 5 to 7 slides, on a topic not posted before.
    - The text follows kit/BRIEF.md: it speaks to a Gulf brand owner about his own brand, shows what renderlab.kw does for him, and is not a general lesson. No price, no name of an AI tool, no «راسلني».
    - The caption has one question a brand owner can answer in a comment and ends with the one request of limit 7 of the brief (it changes from post to post; write it in the package as `cta:`). Three to five Gulf and brand hashtags.
-   - Build, open sheet.jpg and look at every slide: no cut text, nothing overflowing. Push the JPEGs on a branch named post-<date>.
-   - Write the package kit/plan14/<date>.md: title line, `STATUS: REVIEW` as the third line, `type: carousel`, `image_urls:` (the raw.githubusercontent.com URLs in order), `cta:`, the slides' text, the caption and hashtags, a story idea. Do NOT publish.
+   - Make `kit/content/<date>-<slug>/slides.html`, render it with `render.sh`, open sheet.jpg and then every slide at full size, and do the skill's Step 5 check and score as RENDERLAB.md says. Push the JPEGs on a branch named post-<date>.
+   - Write the package kit/plan14/<date>.md: title line, `STATUS: REVIEW` as the third line, `type: carousel`, `image_urls:` (the raw.githubusercontent.com URLs in order), `cta:`, `source: kit/content/<date>-<slug>/slides.html`, `score:` (out of 100, with the reason for each lost point), the slides' text, the caption and hashtags, a story idea. Do NOT publish.
 
 ### Non-motion REVIEW (16:36)
 
 Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Review" section. You did not make it. Open every image URL and look at it, then write a "## Review (round 1, <time>)" section with PASS or FAIL for each point and set `STATUS: APPROVED` or `STATUS: FIX`:
-1. Every slide opens (HTTP 200), is 1080x1350, and no text is cut or overflowing.
+1. Every slide opens (HTTP 200), is 1080x1350, and no text is cut or overflowing. The design follows kit/skills/arabic-brand-carousel (SKILL.md Step 4 and RENDERLAB.md): Render Lab's colours only, Tajawal, the brand bar in the same place on every slide, one highlighted word a slide, no shape touching a headline, the logo large on the last slide, and no two slides in a row with the same layout.
 2. Spelling and wording: spoken Kuwaiti, clear, no فصحى, speaking to a Gulf brand owner about his brand.
 3. It shows what renderlab.kw does for him; it is not a general lesson.
 4. No price, no AI tool name, no «راسلني», no woman, face, hand, women's product or perfume, no real brand's logo, no number without a named source.
@@ -130,7 +130,7 @@ Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Re
 
 ### Non-motion FIX (17:36)
 
-Runs when the status is `FIX` and the package has `type: carousel`. Apply the numbered FIXES of the latest review exactly, and nothing else, in the carousel's JSON in kit/content/. Build, open the changed slides and look at them, push all slides on the post-<date> branch, update `image_urls:` and the slide text in the package, add one line per fix under the review, and set `STATUS: REVIEW`. Do not publish.
+Runs when the status is `FIX` and the package has `type: carousel`. Apply the numbered FIXES of the latest review exactly, and nothing else, in the carousel's source (the package's `source:` slide file, or its JSON in kit/content/ for a carousel made with the older builder). Render, open the changed slides and look at them, push all slides on the post-<date> branch, update `image_urls:` and the slide text in the package, add one line per fix under the review, and set `STATUS: REVIEW`. Do not publish.
 
 ### Non-motion PUBLISH (18:36)
 
