@@ -1,5 +1,7 @@
 # Render Lab carousel kit
 
+NOTE (2026-12-20): the carousel builder described in the first section below (`build.py`, `bg.jpg`, the cream wall design) was cancelled by Saud and moved to `old-carousel/`. Do not use it. Carousels are made with `skills/arabic-brand-carousel/` (see "Carousels from 2026-12-20").
+
 Builds Instagram carousel slides (1080x1350 JPEG) in the Render Lab template.
 
     cd kit
