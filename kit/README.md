@@ -14,7 +14,7 @@ Before writing any new text, read `STYLE.md` and follow it: all copy is in Saud'
 
 ## Carousels from 2026-12-20
 
-Saud adopted the skill `arabic-brand-carousel` (github.com/saoudphotos/arabic-brand-carousel). It is in `skills/arabic-brand-carousel/`: `SKILL.md` is the skill as published, `RENDERLAB.md` gives Render Lab's brand details and the build steps, `base.css` the identity, `render.sh` the renderer, `example/` one finished carousel. `build.py` above stays as the fallback.
+Saud adopted the skill `arabic-brand-carousel` (github.com/saoudphotos/arabic-brand-carousel). It is in `skills/arabic-brand-carousel/`: `SKILL.md` is the skill as published, `RENDERLAB.md` gives Render Lab's brand details and the build steps, `base.css` the identity, `render.sh` the renderer, `example/` one finished carousel. The older carousel described above (the cream wall design, `build.py`, `bg.jpg`) was cancelled by Saud the same day and moved to `old-carousel/`; nothing uses it any more. The JSON files in `content/` remain only as topic material.
 
 ## Scheduled reel tasks
 

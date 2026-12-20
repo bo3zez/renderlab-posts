@@ -35,4 +35,4 @@ The skill decides the angle, the number of slides, the cover type and the layout
 5. Score the carousel out of 100 as the skill's Step 5 says, and write the score with one reason and one fix per lost point in the package under `score:`. Apply the fixes that cost points before handing over.
 6. Hand over as kit/TASK-REELS.md says (push the JPEGs on the post-<date> branch, write the package, `STATUS: REVIEW`). The skill's "send the PNG files to the user for review" is done by the independent reviewer: Saud gave standing approval and is not asked.
 
-If `render.sh` fails and cannot be made to work in the run, build the carousel with the older `kit/build.py` as kit/README.md describes, and say so in the report.
+The older carousel is cancelled (Saud, 2026-12-20: «اعتمد هذه وكنسل القديم كاروسيل»). Its builder and its cream wall background were moved to `kit/old-carousel/` and are never used, not even as a fallback. If `render.sh` fails and cannot be made to work in the run, make no carousel and report exactly what failed.

@@ -111,7 +111,7 @@ Saud, 2026-12-14: "ما ابي كل يوم موشن قرافيك، ايام مح
 
 1. If today's package kit/plan14/<date>.md exists with `STATUS: READY` and a `video_url`, it is a CGI product ad that was made and approved in a chat session with Saud. Do nothing and report one line.
 2. Never generate video with Higgsfield in a scheduled task and spend no credits. A CGI ad is made in chat, where Saud sees the cost before any credit is spent (his project rule: review before spending any credit).
-3. Otherwise make a text carousel with the skill Saud adopted on 2026-12-20 («نزل هذه واعتمدها في شغلي»): read kit/skills/arabic-brand-carousel/SKILL.md and kit/skills/arabic-brand-carousel/RENDERLAB.md and follow both. The skill plans and designs the slides; RENDERLAB.md gives the brand details, so nothing is asked, and says how to render. The older builder (kit/README.md, `build.py`) is only the fallback when the renderer fails:
+3. Otherwise make a text carousel with the skill Saud adopted on 2026-12-20 («نزل هذه واعتمدها في شغلي»): read kit/skills/arabic-brand-carousel/SKILL.md and kit/skills/arabic-brand-carousel/RENDERLAB.md and follow both. The skill plans and designs the slides; RENDERLAB.md gives the brand details, so nothing is asked, and says how to render. Saud cancelled the older carousel the same day («اعتمد هذه وكنسل القديم كاروسيل»): the cream wall design and its builder are never used again, not even as a fallback. If the renderer fails and cannot be made to work in the run, make no carousel, leave no package, and report what failed:
    - Type: the one of أخطاء شائعة، قائمة تحقق، أهمية التصميم، معلومات تصميم that kit/POSTED.md shows was used longest ago. A prepared JSON of that type in kit/content/ that POSTED.md does not show as posted may give the topic and the points; the slides are still planned and designed by the skill, 5 to 7 slides, on a topic not posted before.
    - The text follows kit/BRIEF.md: it speaks to a Gulf brand owner about his own brand, shows what renderlab.kw does for him, and is not a general lesson. No price, no name of an AI tool, no «راسلني».
    - The caption has one question a brand owner can answer in a comment and ends with the one request of limit 7 of the brief (it changes from post to post; write it in the package as `cta:`). Three to five Gulf and brand hashtags.
@@ -130,7 +130,7 @@ Runs when the status is `REVIEW`, the package has `type: carousel` and no "## Re
 
 ### Non-motion FIX (17:36)
 
-Runs when the status is `FIX` and the package has `type: carousel`. Apply the numbered FIXES of the latest review exactly, and nothing else, in the carousel's source (the package's `source:` slide file, or its JSON in kit/content/ for a carousel made with the older builder). Render, open the changed slides and look at them, push all slides on the post-<date> branch, update `image_urls:` and the slide text in the package, add one line per fix under the review, and set `STATUS: REVIEW`. Do not publish.
+Runs when the status is `FIX` and the package has `type: carousel`. Apply the numbered FIXES of the latest review exactly, and nothing else, in the carousel's source, the package's `source:` slide file. Render, open the changed slides and look at them, push all slides on the post-<date> branch, update `image_urls:` and the slide text in the package, add one line per fix under the review, and set `STATUS: REVIEW`. Do not publish.
 
 ### Non-motion PUBLISH (18:36)
 
