@@ -11,19 +11,18 @@
 .dots{position:absolute;background-image:radial-gradient(circle,rgba(227,195,124,.55) 5px,transparent 6px);background-size:44px 44px}
 /* slide 3: identical tiles */
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
-.tile{height:210px;border-radius:26px;background:var(--card);border:2px solid rgba(255,255,255,.12);position:relative}
-.tile i{position:absolute;left:50%;top:44px;width:70px;height:70px;margin-left:-35px;border-radius:50%;border:5px solid var(--muted)}
-.tile b{position:absolute;left:34px;right:34px;bottom:40px;height:14px;border-radius:7px;background:rgba(244,241,234,.18)}
+.tile{height:300px;border-radius:26px;background:var(--card);border:2px solid rgba(255,255,255,.12);position:relative}
+.tile i{position:absolute;left:50%;top:62px;width:104px;height:104px;margin-left:-52px;border-radius:50%;border:6px solid var(--muted)}
+.tile b{position:absolute;left:34px;right:34px;bottom:54px;height:20px;border-radius:10px;background:rgba(244,241,234,.18)}
 /* slide 4: chips */
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.chip{border:2px solid var(--line);border-radius:28px;padding:36px 20px 28px;font-size:42px;font-weight:800;text-align:center;background:var(--card)}
-.chip.g{background:var(--gold);color:#141210;border-color:var(--gold)}
+.chip{border:2px solid var(--line);border-radius:28px;padding:66px 16px 56px;font-size:46px;font-weight:800;text-align:center;background:var(--card)}
 /* slide 5: two columns */
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.col{border-radius:32px;padding:40px 34px 30px;background:var(--card);border:2px solid rgba(255,255,255,.1)}
+.col{border-radius:32px;padding:58px 34px 46px;background:var(--card);border:2px solid rgba(255,255,255,.1)}
 .col.on{border-color:var(--gold);background:#1D1810}
-.col h3{font-size:46px;font-weight:900;margin-bottom:22px}
-.row{display:flex;align-items:center;gap:16px;font-size:37px;font-weight:700;line-height:2.05;white-space:nowrap}
+.col h3{font-size:46px;font-weight:900;margin-bottom:30px}
+.row{display:flex;align-items:center;gap:16px;font-size:42px;font-weight:700;line-height:2.3;white-space:nowrap}
 .mk{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex:none;direction:ltr}
 .mk.x{background:rgba(255,255,255,.08);color:var(--muted)} .mk.v{background:var(--gold);color:#141210}
 </style></head><body>
@@ -41,7 +40,7 @@
     <div class="label">صاحب براند بالخليج؟</div>
     <div class="h-cover" style="margin-top:22px">منتجك أحلى<br>من <span class="hl">صورته</span></div>
   </div>
-  <div class="body sub" style="top:830px;right:80px;left:540px">ثلاث أخطاء تخلي زبونك يتجاوزه قبل لا يجربه.</div>
+  <div class="body sub" style="top:830px;right:80px;left:540px">ثلاث أخطاء بحسابك تظلم منتجك جدام زبونك.</div>
   <div class="brand"><img src="../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
 </section>
 
@@ -58,13 +57,13 @@
 
 <section class="slide" id="s3">
   <div class="count">3 / 6</div><div class="pill">أخطاء شائعة</div>
-  <div class="body" style="top:240px">
-    <div class="label">الخطأ الثاني</div>
-    <div class="h" style="margin-top:22px">نفس الزاوية<br>بكل <span class="hl">بوست</span></div>
-    <div class="tiles" style="margin-top:78px">
+  <div class="body" style="top:230px">
+    <div class="tiles">
       <div class="tile"><i></i><b></b></div><div class="tile"><i></i><b></b></div><div class="tile"><i></i><b></b></div><div class="tile"><i></i><b></b></div>
     </div>
-    <div class="sub" style="margin-top:62px">زبونك يفتح حسابك، ويحس إنه شافه كله من أول مرة.</div>
+    <div class="label" style="margin-top:96px">الخطأ الثاني</div>
+    <div class="h" style="margin-top:22px">نفس الزاوية<br>بكل <span class="hl">بوست</span></div>
+    <div class="sub" style="margin-top:56px">زبونك يفتح حسابك، ويحس إنه شافه كله من أول مرة.</div>
   </div>
   <div class="brand"><img src="../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
 </section>
@@ -77,7 +76,7 @@
     <div class="h" style="margin-top:22px">تنطر موعد<br><span class="hl">الاستوديو</span></div>
     <div class="sub" style="margin-top:62px">وعلى ما يترتب:</div>
     <div class="chips" style="margin-top:44px">
-      <div class="chip g">موسمك عدّى</div><div class="chip">منتجك اليديد تأخر</div>
+      <div class="chip">موسمك عدّى</div><div class="chip">منتجك اليديد تأخر</div>
       <div class="chip">منافسك نزّل قبلك</div><div class="chip">حسابك ساكت</div>
     </div>
   </div>
@@ -102,8 +101,7 @@
         <div class="row"><span class="mk v">✓</span>بدون موعد</div>
       </div>
     </div>
-    <div class="sub" style="margin-top:64px">إعلان 3D لمنتجك بشكله الحقيقي: نفس العبوة، نفس اللون، نفس اللوقو.</div>
-    <div class="sub" style="margin-top:26px;color:var(--gold);font-weight:700">بدون استوديو ولا يوم تصوير.</div>
+    <div class="sub" style="margin-top:70px">إعلان 3D يطلّع منتجك بحسابك مثل ما هو بالواقع.</div>
   </div>
   <div class="brand"><img src="../../reel/logo.png" alt="">@renderlab.kw</div><div class="swipe">اسحب ←</div>
 </section>
