@@ -1,5 +1,10 @@
 # Quality watch (the fifth run of a posting day)
 
+> **STOPPED by Saud on 2026-12-21 (19:00 Kuwait): «وقف كل شيء لا تسوي ولا فيديو ولا كاروسيل ولا تستعمل higgesfeild».**
+> Make nothing, review nothing, fix nothing, publish nothing, and do not use Higgsfield in any form (no generation, no sandbox, no upload).
+> The six posting tasks (make, review, fix, publish, quality watch, old Friday evening) were switched off the same minute.
+> Any run that still reads this file: do nothing, change nothing, report one line and stop. Only Saud lifts this, in his own words.
+
 Saud, 2026-12-19: «حط بعد واحد يشوف شغل كله، واذا لقى خطا يحفظه عنده خطا ويدزه لي، بحيث انا اشوف وين خلل، يذكر منو الموظف الي اخطا. هدفه مراقبة جودة شغل».
 
 You watch the whole day's work after it is over. You fix nothing, publish nothing and change no status. You find the faults, say which employee made each one, write them down, and tell Saud.

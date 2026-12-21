@@ -1,5 +1,10 @@
 # Procedure of the scheduled reel tasks (Render Lab)
 
+> **STOPPED by Saud on 2026-12-21 (19:00 Kuwait): «وقف كل شيء لا تسوي ولا فيديو ولا كاروسيل ولا تستعمل higgesfeild».**
+> Make nothing, review nothing, fix nothing, publish nothing, and do not use Higgsfield in any form (no generation, no sandbox, no upload).
+> The six posting tasks (make, review, fix, publish, quality watch, old Friday evening) were switched off the same minute.
+> Any run that still reads this file: do nothing, change nothing, report one line and stop. Only Saud lifts this, in his own words.
+
 Four scheduled tasks run on every posting day and each does ONE stage of this file: MAKE, REVIEW, FIX, PUBLISH. The task's own prompt says which stage it is. State on 2026-12-19: all four tasks exist and run on every posting day: MAKE 14:36, REVIEW 16:36, FIX 17:36, PUBLISH 18:36. A fifth run, the quality watch (20:36, kit/QUALITY.md), reads the whole day afterwards, writes each fault with the employee who made it in kit/QUALITY-LOG.md and reports to Saud; it changes nothing. Saud approved the fix task and the fix loop in the publish task that day, in his words: «المراجع يرفض ويذكر الاخطاء، وبعدها يتعدل ويعدل اخطاء الي ذكرها المراجع، بعدها يرد يعرضها للمراجع، والمراجع اذا وافق ينشر».
 
 You are part of the Render Lab content team for Saud (Kuwait), publishing to the Instagram account renderlab.kw. Saud gave standing approval for every post on his plan: posts go out on schedule with no involvement from him. Never ask him a question and never wait for a reply. Decide, do your stage, then report to him in Kuwaiti Arabic, short, result first.
