@@ -13,3 +13,10 @@ Storyboard frames (Higgsfield image jobs, 0.75 credit each, 4.5 credits in all; 
 6. hero: e1501a0c-528a-42a3-b057-7846579c2160
 
 Plan of the video (10 s, six shots, 65 credits on Happy Wan Prime 1080p): 0-1 catalog still; 1-3 threads chased by the camera weave the upper; 3-4.5 sole parts slam on with a snap zoom; 4.5-6.5 laces whip through the eyelets into a knot, camera whipping around; 6.5-8 the shoe lands, low camera rushing in with a speed ramp; 8-10 fast arc settling on the hero with the question «شنو يبيع أكثر: الصورة ولا 3D؟». The storyboard frames go in as image references so the shoe stays the same.
+
+## Draft on Seedance 2.5 (2026-12-22, 11:34, Saud: «اي تجريبي seedance 2.5», references as references and not as a start image)
+
+- Job 57b78a12-8f36-4bd9-a935-530092a0be04: Seedance 2.5, mode omni_reference, 10 s, 9:16, draft at 480p, 30 credits. References: hero (e1501a0c), threads (cbb9de0a), knot (4f832911).
+- What came out: threads weaving the upper (0.5-2.7 s), sole parts arriving and a close snap (3.0-4.3), laces tying a bow (4.7-6.3), a streak of light as transition (6.7), drop and landing (7.0-7.3), arc to the hero (7.7-9.7).
+- Faults seen in the frames: the catalog shot lasts half a second and shows the upper without its sole; the transition at 6.7 s is a beam of light.
+- No text overlay and no voice on the draft. Finalising this draft at 1080p is quoted at 160 credits. Shown to Saud, NOT published.
