@@ -11,7 +11,7 @@ Kept by the quality watch (kit/QUALITY.md). One line per fault, with the employe
 | المعدّل (FIX) | 0 | 0 |
 | الناشر (PUBLISH) | 0 | 0 |
 | النظام | 2 | 2 |
-| المحادثة | 2 | 2 |
+| المحادثة | 5 | 5 |
 
 ## Lessons by employee
 
@@ -46,6 +46,9 @@ Every fault in the log becomes one lesson here, for the employee who made it, on
 
 Entries before the watch existed were written on 2026-12-19 from the packages and the commit history of 13 to 19 December.
 
+- 2026-12-22 | المحادثة | sneaker 3D draft (Seedance 2.5) | the weaving shot showed a finished shoe with threads tangling around it instead of threads building the shoe: the reference image for that shot already showed a half-made shoe, the prompt gave the shot two seconds and never said the frame starts empty | Saud, 11:51 «اهني موجود حذاء والخيوط تتشابك بس» | 30 credits and a rejected draft
+- 2026-12-22 | المحادثة | sneaker 3D test (Happy Wan Prime) | a slow orbit around the product with a nearly static camera was delivered as a 3D ad | Saud, 11:12 «حركه جدا بسيطه… حركه كاميرا ثابته» | 65 credits and a rejected test
+- 2026-12-22 | المحادثة | flask video | «واقعي وسينمائي» was read as generated live-action footage (street, hand); Saud meant 3D work throughout | Saud, 10:52 «خله كله شغل 3d مو جذي ai» | 97.5 Higgsfield credits and 102 ElevenLabs credits, a rejected video
 - 2026-12-20 | no fault | reel «افتح حسابك الحين» (made 2026-12-15, approved 2026-12-16, published once at 18:40, media 18158609728476479) | on record, not counted: (1) scenes 4, 5 and 7 carry the labels STEP 01, STEP 02, STEP 03 and tell how the ad is made (phone photos, 3D build, motion), which the direction of 2026-12-20 bans; that direction was written in the kit at 18:48, after the publish, so no written rule forbade it at the time and nobody is named. (2) today's post is not confirmed on the account: the Windsor.ai read of the last 2 days returned only 2026-12-19. (3) that read shows a video dated 2026-12-19 (media 18065524076544783, caption «زبونك يقلّب بسرعة…») that is neither in POSTED.md nor in the Windsor.ai action history; there is no proof of who posted it, so nobody is named.
 - 2026-12-19 | الصانع | carousel معلومات تصميم | the cover said "four decisions that shape your product's video" while the first decision was "video or picture" | review round 1, point 2a | nothing (fixed 17:57, approved in round 2 at 18:00, published once at 18:37)
 - 2026-12-19 | الصانع | carousel معلومات تصميم | the caption's first sentence read badly («قبل فيديو منتجك في أربع قرارات») | review round 1, point 2b | nothing
