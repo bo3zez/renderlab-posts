@@ -22,6 +22,8 @@ Plan: three videos a week, each with a different product, problem and question. 
 
 Success: comments, shares, saves, account visits, new followers and «سعر» requests, not views alone. A video is worth a post if it reaches 450+ organic views within 72 hours with 5+ shares and real interaction.
 
+Correction of 2026-12-22, 10:52 (Saud, after watching the first video): the look is 3D work throughout (CGI product and set), not generated live-action footage with streets, hands or people. His words: «خله كله شغل 3d مو جذي ai هذه اشياء ما ابيها». The first video (`kit/drafts/2026-12-22-flask/`) is rejected.
+
 State on 2026-12-22: the scheduled posting tasks stay switched off (his stop of 2026-12-21). Videos of this format are made in chat. They need generated footage, so each one waits for credits and for his word before any spend. Video 1 is in `kit/drafts/2026-12-22-burger/`.
 Still in force from earlier: no women or any female element, no perfume, no name of an AI tool, no music, nothing sent to a client, no post deleted, no reply to comments without his approval each time.
 

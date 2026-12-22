@@ -1,6 +1,6 @@
 # Video 1 of the new format: the cold flask (made 2026-12-22 in chat, with Saud's word at each step)
 
-STATUS: shown to Saud on 2026-12-22, NOT published. Nothing is published without his word. The burger idea (`kit/drafts/2026-12-22-burger/`) and a honey idea were rejected by him the same morning.
+STATUS: REJECTED by Saud on 2026-12-22 after he watched it: «لا تسوي جذي… خله كله شغل 3d مو جذي ai هذه اشياء ما ابيها». Never publish it. It was shown to Saud and NOT published. Nothing is published without his word. The burger idea (`kit/drafts/2026-12-22-burger/`) and a honey idea were rejected by him the same morning.
 
 - Idea: «الميزة المكتوبة ما أحد يصدقها». A flask is filled with ice, left on the asphalt under the Kuwait noon sun, opened hours later: the ice is still there. Question: «شنو تصدق: المكتوب ولا اللي تشوفه؟»
 - Saud asked for it to be cinematic, with an idea and cinematic camera moves, in strong quality; he asked for the quote first, then a storyboard, then said «سو فيديو».
