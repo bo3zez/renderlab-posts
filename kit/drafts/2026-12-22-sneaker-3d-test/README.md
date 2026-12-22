@@ -1,6 +1,6 @@
 # 3D-look test: the sneaker (made 2026-12-22 in chat at Saud's request «ورني فيديو مدته 10 ثواني بفكره ثانيه مو مطاره»)
 
-STATUS: shown to Saud on 2026-12-22, NOT published. A test of the look, with no voice yet. Nothing is published without his word.
+STATUS: REJECTED by Saud on 2026-12-22 as too simple (static camera, slow orbit, no formation of the product). Never publish it. It was shown to Saud and NOT published. A test of the look, with no voice yet. Nothing is published without his word.
 
 - Why: Saud rejected the flask video for looking like generated live-action and asked for 3D work throughout, then asked whether generation in a 3D look still looks like AI.
 - Idea: «نفس صورة كل المتاجر؟» A catalog picture on white, then the same shoe in a dark 3D studio: it floats, separates into its layers (outsole, midsole, upper, laces), joins again and lands. Question: «شنو يبيع أكثر: الصورة ولا 3D؟»
