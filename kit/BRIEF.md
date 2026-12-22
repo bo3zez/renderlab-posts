@@ -1,5 +1,30 @@
 # Standing brief for every reel (given by Saud on 2026-12-14)
 
+## Direction of 2026-12-22 (Saud). It replaces the kinds of post and the end request below.
+
+His numbers for the last 30 days: 1,738 views, 17 likes, 6 shares, 10 saves, 0 comments. His reading: people watch and leave; general educational content brings neither interaction nor clients.
+
+Goal: turn a viewer into a comment, a share, a save, an account visit, then a request for a price. Audience: owners of brands and agencies in the Gulf, 25 to 44.
+
+Every video: a familiar product + a clear problem of the product's owner + a strong visual transformation + a two-choice question at the end. Product, idea and execution are chosen freely, no fixed field. The idea must have a meaning and a purpose, not just a nice shot; the idea comes before the look.
+
+Rules of every video:
+1. First two seconds: a problem or a shot that stops the viewer at once.
+2. The problem is shown, not only said.
+3. The transformation is shown: the same product before and after, or two different ways of showing it.
+4. The end is an easy two-choice question (his example: «شنو يبيع أكثر: الصورة ولا الحركة؟») so the viewer answers with one word.
+5. Vertical 1080x1920, realistic and cinematic, no fantasy effects, no ray, no halo.
+6. Kuwaiti speech, the same voice as the account's current videos.
+7. No prices, no packages, no promise of sales or followers.
+8. Never write «تعليق كويتي».
+
+Plan: three videos a week, each with a different product, problem and question. With each video: the final video; a short clear cover title; a short caption that ends with the same two-choice question, then «تبي إعلان لمنتجك؟ اكتب: سعر»; a pinned comment with the same question; a story question the same day with the same two choices.
+
+Success: comments, shares, saves, account visits, new followers and «سعر» requests, not views alone. A video is worth a post if it reaches 450+ organic views within 72 hours with 5+ shares and real interaction.
+
+State on 2026-12-22: the scheduled posting tasks stay switched off (his stop of 2026-12-21). Videos of this format are made in chat. They need generated footage, so each one waits for credits and for his word before any spend. Video 1 is in `kit/drafts/2026-12-22-burger/`.
+Still in force from earlier: no women or any female element, no perfume, no name of an AI tool, no music, nothing sent to a client, no post deleted, no reply to comments without his approval each time.
+
 Saud wrote this brief himself on 2026-12-14 and said to put it with the schedule. It is the newest instruction about what a reel is for, so it comes before the hooks, ideas and CTAs of kit/plan14/PLAN.md and before kit/reel/TOPICS.md. The posting days and times do not change. The rules about the look, the motions, the voice and the independent review do not change either: they are in kit/STYLE.md, kit/remotion/README.md and kit/REVIEW.md.
 
 ## Direction of 2026-12-20 (Saud's newest; it comes before everything below)
